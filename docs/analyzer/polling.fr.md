@@ -1,24 +1,24 @@
 ---
 title: Interrogation par l’observateur
-description: Un observateur interroge un répéteur voisin sur sa batterie et son état quand un utilisateur de Beacon le demande, puis envoie les réponses à Beacon. Expérimental.
+description: Un observateur interroge un répéteur voisin sur sa batterie et son état quand un utilisateur de Beacon le demande, puis envoie les réponses à Beacon. Bêta.
 audience:
   - observer-operators
 task: enable-observer-polling
 scope: canada-baseline
 status: draft
 owner: meshcore-canada
-last_reviewed: 2026-11-26
+last_reviewed: 2026-11-28
 review_by: 2027-02-24
 difficulty: intermediate
 estimated_time: 30 minutes
-destructive: true
+destructive: false
 ---
 
 # Interrogation par l’observateur
 
-!!! warning "Expérimental"
-    L’interrogation utilise un micrologiciel d’essai. Attendez-vous à des
-    bogues, et ne l’installez pas sur un observateur difficile d’accès.
+!!! warning "Bêta"
+    L’interrogation utilise un micrologiciel bêta. Ne l’installez pas sur une
+    radio difficile d’accès.
 
 Quand l’interrogation est activée, un observateur s’inscrit auprès de Beacon de
 MeshCore Canada (live.meshcore.ca). Il n’interroge un répéteur que si une
@@ -33,12 +33,19 @@ une fois par heure, puis envoie les réponses à Beacon par Internet.
 ## Pourquoi c’est utile
 
 Aujourd’hui, pour vérifier la batterie d’un répéteur éloigné, vous vous
-connectez depuis chez vous. Votre requête est relayée par tous les répéteurs
-entre vous et lui, et la réponse aussi. Ça occupe une bonne partie du réseau
-maillé, et ça échoue souvent.
+connectez depuis chez vous. Votre compagnon inonde d’abord le réseau maillé
+pour trouver un chemin. Ensuite, votre requête est relayée par tous les
+répéteurs entre vous et lui, et la réponse aussi. Ça occupe une bonne partie
+du réseau maillé, et ça échoue souvent.
+
+Certaines personnes utilisent Home Assistant pour vérifier à intervalles
+réguliers. Il réinitialise souvent son chemin, donc il inonde le réseau encore
+plus souvent pour retrouver une route.
 
 Avec l’interrogation, un observateur qui entend le répéteur directement lui
-pose la question à votre place. Il suffit d’un court échange radio.
+pose la question à votre place. Beacon et le micrologiciel d’interrogation ne
+font que du zéro saut et n’inondent jamais le réseau, donc il suffit d’un
+court échange radio. Les relevés sont partagés avec la communauté dans Beacon.
 
 ## Comment ça fonctionne
 
@@ -172,11 +179,3 @@ reçoit l’étiquette Poller.
   puis envoyez `poll enable <clé publique du répéteur>`.
 
 Plus d’aide : [Dépanner un observateur](troubleshooting.md).
-
-## Retour au micrologiciel habituel
-
-Désactivez l’interrogation avec `set poll off`.
-
-Le micrologiciel d’interrogation se met à jour lui-même à partir du canal
-d’essai. Pour revenir au micrologiciel d’observateur habituel, envoyez
-`ota branch beta`, puis `ota update`.

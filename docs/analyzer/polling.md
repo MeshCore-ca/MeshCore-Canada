@@ -1,24 +1,24 @@
 ---
 title: Observer polling
-description: An observer polls a nearby repeater for battery and status when a Beacon user asks for it, and sends the answers to Beacon. Experimental.
+description: An observer polls a nearby repeater for battery and status when a Beacon user asks for it, and sends the answers to Beacon. Beta.
 audience:
   - observer-operators
 task: enable-observer-polling
 scope: canada-baseline
 status: draft
 owner: meshcore-canada
-last_reviewed: 2026-11-26
+last_reviewed: 2026-11-28
 review_by: 2027-02-24
 difficulty: intermediate
 estimated_time: 30 minutes
-destructive: true
+destructive: false
 ---
 
 # Observer polling
 
-!!! warning "Experimental"
-    Polling runs on test firmware. Expect bugs, and don't put it on an observer
-    you can't easily get to.
+!!! warning "Beta"
+    Polling runs on beta firmware. Don't put it on a radio that's hard to
+    reach.
 
 With polling on, an observer registers with MeshCore Canada Beacon
 (live.meshcore.ca). It only polls a repeater when someone with a Beacon account
@@ -33,11 +33,17 @@ internet.
 ## Why it helps
 
 Today, to check the battery on a far-away repeater, you log in from home. Your
-request is passed along by every repeater in between, and so is the answer.
-That keeps a lot of the mesh busy, and it often fails.
+companion first floods the mesh to find a path. Then your request is passed
+along by every repeater in between, and so is the answer. That keeps a lot of
+the mesh busy, and it often fails.
 
-With polling, an observer that hears the repeater directly asks it for you. It
-takes one short radio exchange.
+Some people use Home Assistant to check on a schedule. It often resets its
+path, so it floods even more often to find a route again.
+
+With polling, an observer that hears the repeater directly asks it for you.
+Beacon and the polling firmware only ever go zero hops and never flood, so it
+takes one short radio exchange. The readings are shared with the community on
+Beacon.
 
 ## How it works
 
@@ -159,10 +165,3 @@ Poller tag.
   repeater's passwords, then send `poll enable <repeater public key>`.
 
 More help: [Troubleshoot an observer](troubleshooting.md).
-
-## Undo: go back to the regular firmware
-
-Turn polling off with `set poll off`.
-
-The polling firmware updates itself from the polling test channel. To go back
-to the regular observer firmware, send `ota branch beta`, then `ota update`.
