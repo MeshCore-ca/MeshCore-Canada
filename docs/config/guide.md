@@ -84,7 +84,7 @@ It works in one of two ways:
 On an ESP32 board with PSRAM (extra memory), such as a Station G2, Station G3,
 Heltec V4 or T-Beam S3 Supreme, it can also poll a nearby repeater for its
 battery and status when a Beacon user asks for it. That's [observer polling](../analyzer/polling.md), which is
-experimental.
+in beta.
 
 Either way it reports what it hears. Listen only is handy indoors or next to
 another repeater, where repeating would only add noise. You can switch later
@@ -525,7 +525,7 @@ These lines are only for a repeater observer.
 ### Observer polling
 
 These lines are only for a repeater observer with polling turned on. Polling is
-experimental and needs its own test firmware:
+in beta and needs its own beta firmware:
 [Observer polling](../analyzer/polling.md) explains it.
 
 `set poll.url https://live.meshcore.ca`

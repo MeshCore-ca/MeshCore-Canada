@@ -88,7 +88,7 @@ test("the setup tool erases only new boards and warns to back up a running one f
   assert.ok(askedStatus >= 0 && askedStatus < flow.indexOf('steps.push("flash")'), "the status question comes before the flash step");
 });
 
-// The one exception: the polling test firmware changed the partition table, so its first flash needs Erase device.
+// The one exception: the polling beta firmware changed the partition table, so its first flash needs Erase device.
 test("a running board is erased only to become an observer or to get the polling firmware, and is told to save its key first", () => {
   const erase = { en: /^Tick Erase device the first time you flash the polling firmware\. It wipes every setting/, fr: /^Cochez Erase device la première fois que vous programmez le micrologiciel d’interrogation\. Tous les réglages/ };
   const alreadyOn = { en: /already runs the polling firmware, leave it unticked/, fr: /a déjà ce micrologiciel, laissez la case décochée/ };
@@ -100,7 +100,7 @@ test("a running board is erased only to become an observer or to get the polling
     assert.match(setupText.t("flash.erase.poll", lang), alreadyOn[lang], lang);
     const key = setupText.t("flash.poll-key", lang);
     for (const rule of [save, keep, putBack]) assert.match(key, rule[lang], lang);
-    assert.match(setupText.t("poll.yes.detail", lang), lang === "en" ? /^Test firmware\./ : /^Micrologiciel d’essai\./, lang);
+    assert.match(setupText.t("poll.yes.detail", lang), lang === "en" ? /^Beta firmware\./ : /^Micrologiciel bêta\./, lang);
   }
   // Leaving the regular repeater firmware for the observer firmware needs Erase device too, and says to save the key.
   const switching = { en: /^Tick Erase device\. Moving from the regular repeater firmware to the observer firmware needs it\..*save its private key first/, fr: /^Cochez Erase device\. Le passage du micrologiciel de répéteur habituel au micrologiciel d’observateur l’exige\..*sauvegardez d’abord sa clé privée/ };

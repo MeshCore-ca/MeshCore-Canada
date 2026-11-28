@@ -2349,7 +2349,7 @@ for (const lang of LANGS) {
   });
 }
 
-// Observer polling (experimental): offered only to a repeater observer on an ESP32 board with PSRAM.
+// Observer polling (beta): offered only to a repeater observer on an ESP32 board with PSRAM.
 for (const lang of LANGS) {
   test(`${lang} a new observer on an ESP32 with PSRAM is asked about polling, flashes the polling build and gets the polling lines`, async ({ page }) => {
     await mockGeocoder(page);
@@ -2370,7 +2370,7 @@ for (const lang of LANGS) {
     await page.locator("[data-setup-step] [data-setup-help]").click();
     await expect(page.locator("[data-setup-help-text]")).toContainText(T("poll.help", lang));
     await expect(page.locator("[data-setup-help-text] a")).toHaveAttribute("href", /analyzer\/polling\/$/);
-    // Yes says on its card that it's test firmware, and the answer goes in the address.
+    // Yes says on its card that it's beta firmware, and the answer goes in the address.
     await expect(page.locator('[data-setup-card="yes"]')).toContainText(T("poll.yes.detail", lang));
     await expect(page.locator('[data-setup-card="no"]')).toContainText(T("poll.no.detail", lang));
     await choose(page, "yes");

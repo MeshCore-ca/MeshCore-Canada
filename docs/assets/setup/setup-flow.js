@@ -10,7 +10,7 @@
   // PSRAM, so those are their own kind. The flasher itself asks for the exact board.
   var KINDS = ["nrf52", "esp32", "esp32-psram"];
 
-  // The observer flasher's version for observer polling, a test build while polling is experimental.
+  // The observer flasher's version for observer polling, a beta build while polling is in beta.
   var POLL_VERSION = "v1.18.0.1-poll";
 
   // Share links made while the step listed every board carry a board id; each one maps
@@ -113,7 +113,7 @@
   function route(answers) {
     var a = answers || {};
     if (a.status !== "running") return "flash";
-    // Polling needs its own test firmware, so the board is always flashed.
+    // Polling needs its own beta firmware, so the board is always flashed.
     if (polling(a)) return "flash";
     if (a.type === "repeater" && a.reflash === false) return "phone";
     if (a.type === "observer" && a.observerFirmware === "yes") return "phone";

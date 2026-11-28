@@ -90,7 +90,7 @@ une Station G3, une Heltec V4 ou une T-Beam S3 Supreme, il peut aussi
 interroger un répéteur voisin sur sa batterie et son état quand un utilisateur
 de Beacon le demande. C’est
 l’[interrogation par l’observateur](../analyzer/polling.md), qui est
-expérimentale.
+en version bêta.
 
 Dans les deux cas, il rapporte ce qu’il entend. L’écoute seule est utile à
 l’intérieur ou près d’un autre répéteur, là où relayer ne ferait qu’ajouter du
@@ -568,8 +568,8 @@ Ces lignes concernent seulement un répéteur observateur.
 ### Interrogation par l’observateur
 
 Ces lignes ne concernent qu’un répéteur observateur dont l’interrogation est
-activée. L’interrogation est expérimentale et exige son propre micrologiciel
-d’essai : [Interrogation par l’observateur](../analyzer/polling.md) l’explique.
+activée. L’interrogation est en version bêta et exige son propre micrologiciel
+bêta : [Interrogation par l’observateur](../analyzer/polling.md) l’explique.
 
 `set poll.url https://live.meshcore.ca`
 :   Envoie ses relevés à Beacon, à live.meshcore.ca.
