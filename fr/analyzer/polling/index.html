@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Un observateur interroge un répéteur voisin sur sa batterie et son état quand un utilisateur de Beacon le demande, puis envoie les réponses à Beacon. Expérimental.">
+        <meta name="description" content="Un observateur interroge un répéteur voisin sur sa batterie et son état quand un utilisateur de Beacon le demande, puis envoie les réponses à Beacon. Bêta.">
       
       
       
@@ -73,7 +73,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MeshCore Canada">
     <meta property="og:title" content="Interrogation par l’observateur">
-    <meta property="og:description" content="Un observateur interroge un répéteur voisin sur sa batterie et son état quand un utilisateur de Beacon le demande, puis envoie les réponses à Beacon. Expérimental.">
+    <meta property="og:description" content="Un observateur interroge un répéteur voisin sur sa batterie et son état quand un utilisateur de Beacon le demande, puis envoie les réponses à Beacon. Bêta.">
     <meta property="og:url" content="https://meshcore.ca/fr/analyzer/polling/">
     <meta property="og:image" content="https://meshcore.ca/assets/MeshCore-Canada-Logo.png">
     <meta name="twitter:card" content="summary">
@@ -82,7 +82,7 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Interrogation par l\u2019observateur",
-        "description": "Un observateur interroge un r\u00e9p\u00e9teur voisin sur sa batterie et son \u00e9tat quand un utilisateur de Beacon le demande, puis envoie les r\u00e9ponses \u00e0 Beacon. Exp\u00e9rimental.",
+        "description": "Un observateur interroge un r\u00e9p\u00e9teur voisin sur sa batterie et son \u00e9tat quand un utilisateur de Beacon le demande, puis envoie les r\u00e9ponses \u00e0 Beacon. B\u00eata.",
         "url": "https://meshcore.ca/fr/analyzer/polling/",
         "isPartOf": {
           "@type": "WebSite",
@@ -2140,6 +2140,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reglages-facultatifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Réglages facultatifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#verifier-que-ca-fonctionne" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2155,17 +2166,6 @@
     <span class="md-ellipsis">
       
         Si rien ne se passe
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#retour-au-micrologiciel-habituel" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Retour au micrologiciel habituel
       
     </span>
   </a>
@@ -2921,6 +2921,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reglages-facultatifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Réglages facultatifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#verifier-que-ca-fonctionne" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2936,17 +2947,6 @@
     <span class="md-ellipsis">
       
         Si rien ne se passe
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#retour-au-micrologiciel-habituel" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Retour au micrologiciel habituel
       
     </span>
   </a>
@@ -3067,48 +3067,58 @@
 
   
 <div class="admonition warning">
-<p class="admonition-title">Expérimental</p>
-<p>L’interrogation utilise un micrologiciel d’essai. Attendez-vous à des
-bogues, et ne l’installez pas sur un observateur difficile d’accès.</p>
+<p class="admonition-title">Bêta</p>
+<p>L’interrogation utilise un micrologiciel bêta. Ne l’installez pas sur une
+radio difficile d’accès.</p>
 </div>
-<p>Quand l’interrogation est activée, un observateur s’inscrit auprès de Beacon de
-MeshCore Canada (live.meshcore.ca). Il n’interroge un répéteur que si une
-personne qui a un compte Beacon demande que ce répéteur soit interrogé. Beacon
-décide quel observateur s’en charge : celui dont l’interrogation est activée et
-qui entend le répéteur directement (zéro saut) avec le meilleur signal. Cet
-observateur demande au répéteur sa batterie, sa température et son état environ
-une fois par heure, puis envoie les réponses à Beacon par Internet.</p>
+<p>L’interrogation vous permet de voir la batterie, la température et l’état d’un
+répéteur dans Beacon de MeshCore Canada (live.meshcore.ca) sans vous y
+connecter par le réseau maillé. Un observateur qui entend le répéteur
+directement lui demande ces relevés environ une fois par heure, puis les envoie
+à Beacon par Internet.</p>
 <p><img alt="Deux cartes. Aujourd’hui, une question sur la batterie d’un répéteur éloigné est relayée par six répéteurs, et la réponse aussi. Avec Beacon, l’observateur le plus proche du répéteur l’interroge par un seul court lien radio, et tout le reste passe par Internet." src="../../../assets/images/observer-polling.png" /></p>
 <h2 id="pourquoi-cest-utile">Pourquoi c’est utile<a class="headerlink" href="#pourquoi-cest-utile" title="Permanent link">&para;</a></h2>
-<p>Aujourd’hui, pour vérifier la batterie d’un répéteur éloigné, vous vous
-connectez depuis chez vous. Votre requête est relayée par tous les répéteurs
-entre vous et lui, et la réponse aussi. Ça occupe une bonne partie du réseau
-maillé, et ça échoue souvent.</p>
+<p>Aujourd’hui, pour vérifier la batterie d’un répéteur éloigné, vous vous y
+connectez depuis chez vous. Votre compagnon inonde d’abord le réseau maillé
+pour trouver un chemin. Ensuite, votre requête est relayée par tous les
+répéteurs entre vous et lui, et la réponse aussi. Ça occupe une bonne partie
+du réseau maillé, et ça échoue souvent.</p>
+<p>Certaines personnes utilisent Home Assistant pour vérifier à intervalles
+réguliers. Il réinitialise souvent son chemin, donc il inonde le réseau encore
+plus souvent pour retrouver une route.</p>
 <p>Avec l’interrogation, un observateur qui entend le répéteur directement lui
-pose la question à votre place. Il suffit d’un court échange radio.</p>
+pose la question à votre place. Beacon et le micrologiciel d’interrogation ne
+font que du zéro saut (aucun répéteur entre les deux) et n’inondent jamais le
+réseau, donc il suffit d’un court échange radio. Les relevés sont partagés
+avec la communauté dans Beacon.</p>
 <h2 id="comment-ca-fonctionne">Comment ça fonctionne<a class="headerlink" href="#comment-ca-fonctionne" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Un observateur dont l’interrogation est activée s’inscrit auprès de Beacon de
-   MeshCore Canada.</li>
-<li>Une personne qui a un compte Beacon enregistré demande qu’on interroge son
-   répéteur, et tape son mot de passe invité dans Beacon au moment de la
-   demande. Le mot de passe est conservé chiffré et n’est envoyé qu’à
+<li>Un observateur dont l’interrogation est activée s’inscrit auprès de Beacon.</li>
+<li>Le propriétaire d’un répéteur, qui a un compte Beacon, demande à Beacon de
+   faire interroger son répéteur et lui donne le mot de passe invité du
+   répéteur. Le mot de passe est conservé chiffré et n’est envoyé qu’à
    l’observateur chargé de la tâche.</li>
-<li>Beacon regarde quels observateurs entendent ce répéteur directement (zéro
-   saut), choisit celui qui a le meilleur signal et lui confie la tâche.</li>
+<li>Beacon regarde quels observateurs entendent ce répéteur directement,
+   choisit celui qui a le meilleur signal et lui confie la tâche.</li>
 <li>Environ une fois par heure, cet observateur demande au répéteur sa batterie,
    sa température et son état, puis envoie les réponses à Beacon.</li>
 </ol>
-<p>Si vous avez un observateur qui interroge, il peut donc interroger un voisin à
-zéro saut pour quelqu’un d’autre. Si vous avez un répéteur, vous n’avez pas
-besoin de votre propre observateur : il suffit qu’il y en ait un à proximité.</p>
+<p>Ce que ça veut dire pour vous :</p>
+<ul>
+<li><strong>Si vous avez un répéteur,</strong> vous n’avez pas besoin de votre propre
+  observateur. Il suffit qu’il y en ait un à proximité : demandez dans Beacon
+  que votre répéteur soit interrogé.</li>
+<li><strong>Si vous avez un observateur,</strong> activer l’interrogation veut dire qu’il
+  peut interroger un répéteur voisin pour quelqu’un d’autre. Le reste de cette
+  page explique comment l’activer.</li>
+</ul>
+<p>Trois limites sont intégrées :</p>
 <ul>
 <li><strong>Mots de passe invité seulement.</strong> Un mot de passe invité permet de lire les
   statistiques sans rien modifier. Les mots de passe administrateur ne sont
   jamais acceptés.</li>
 <li><strong>Voisins directs seulement.</strong> L’observateur ne s’adresse qu’aux répéteurs
-  qu’il entend directement (zéro saut), donc rien ne s’ajoute au reste du
-  réseau maillé.</li>
+  qu’il entend directement, donc rien ne s’ajoute au reste du réseau maillé.</li>
 <li><strong>Peu de trafic.</strong> Au plus deux interrogations par répéteur par heure, une à
   la fois.</li>
 </ul>
@@ -3123,22 +3133,22 @@ besoin de votre propre observateur : il suffit qu’il y en ait un à proximité
 <li>Chrome ou Edge sur un ordinateur, et un câble de données USB.</li>
 </ul>
 <h2 id="avant-de-commencer">Avant de commencer<a class="headerlink" href="#avant-de-commencer" title="Permanent link">&para;</a></h2>
-<p>La première programmation du micrologiciel d’interrogation exige
-<strong>Erase device</strong>, qui efface tous les réglages de la carte ainsi que son
-identité.</p>
+<p>La première fois que vous programmez le micrologiciel d’interrogation, vous
+devez cocher <strong>Erase device</strong>. Ça efface tous les réglages de la carte, ainsi
+que son identité.</p>
 <ul>
 <li>Notez ses réglages radio, son nom et son mot de passe administrateur.</li>
 <li>Si la carte est déjà en service, sauvegardez sa clé privée pour qu’elle garde
   son identité : envoyez <code>get prv.key</code> et gardez la réponse dans votre
-  gestionnaire de mots de passe.
+  gestionnaire de mots de passe. Vous la remettrez après la programmation.
   <a href="../../config/guide/#back-up">Sauvegarder un répéteur en service</a> donne les
   étapes.</li>
 </ul>
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
-<p>L’<a href="../../config/?type=observer">outil de configuration</a> fait tout ça pour
-vous. Choisissez <strong>Répéteur observateur</strong>, puis <strong>ESP32 avec PSRAM</strong>, puis
-répondez <strong>Oui</strong> quand il demande s’il faut activer l’interrogation. Il vous
-donne les étapes de programmation et toutes les commandes à coller.</p>
+<p>Le plus simple est l’<a href="../../config/?type=observer">outil de configuration</a>.
+Choisissez <strong>Répéteur observateur</strong>, puis <strong>ESP32 avec PSRAM</strong>, puis répondez
+<strong>Oui</strong> quand il demande s’il faut activer l’interrogation. Il vous donne les
+étapes de programmation et toutes les commandes à coller.</p>
 <p>Pour le faire à la main :</p>
 <ol>
 <li>Ouvrez l’<a href="https://observer.gessaman.com/">outil de programmation des observateurs</a>
@@ -3146,34 +3156,44 @@ donne les étapes de programmation et toutes les commandes à coller.</p>
 <li>Choisissez <strong>MQTT Observer Firmware</strong>, votre carte, puis <strong>Repeater</strong>.</li>
 <li>Sous <strong>Version</strong>, choisissez <code>v1.18.0.1-poll</code>. Ce n’est pas la plus récente
    de la liste.</li>
-<li>La première fois, cochez <strong>Erase device</strong>. Les mises à jour suivantes
-   gardent vos réglages.</li>
+<li>Cochez <strong>Erase device</strong> si la carte reçoit le micrologiciel d’interrogation
+   pour la première fois. Laissez la case décochée pour les mises à jour
+   suivantes, afin de garder vos réglages.</li>
 <li>Programmez la carte et attendez qu’elle redémarre.</li>
+<li>Si vous avez sauvegardé une clé privée, remettez-la maintenant, tant que la
+   carte est encore branchée. Dans la Console de l’outil de programmation,
+   envoyez <code>set prv.key &lt;clé sauvegardée&gt;</code>, puis <code>reboot</code>.</li>
 <li>Configurez-la comme répéteur observateur : radio, nom, Wi-Fi et les deux
    serveurs de MeshCore Canada.
    <a href="../../config/guide/#settings">Ce que fait chaque réglage</a> donne ces lignes.</li>
 <li>
-<p>Activez l’interrogation :</p>
+<p>Activez l’interrogation. Envoyez ces lignes dans la Console de l’outil de
+   programmation, ou dans la Command Line de l’application MeshCore :</p>
 <div class="highlight"><pre><span></span><code>set poll.url https://live.meshcore.ca
 set poll.requests on
 set poll on
 </code></pre></div>
-<p><code>set poll.requests on</code> laisse Beacon confier à votre observateur les
-répéteurs que des utilisateurs de Beacon demandent d’interroger.</p>
+<p>La première ligne indique à l’observateur où se trouve Beacon. La deuxième
+laisse Beacon lui confier les répéteurs que des utilisateurs de Beacon
+demandent d’interroger. La troisième active l’interrogation.</p>
 </li>
 </ol>
 <p>Ne touchez pas à <code>poll.slot</code> ni à <code>poll.consent</code>. L’observateur trouve lui-même
 le bon emplacement MQTT.</p>
-<p>Beacon fixe le temps minimal entre deux interrogations; <code>set poll.interval</code>
-(60 minutes par défaut) ne peut que les espacer davantage. La valeur va de 30 à
-1440 minutes.</p>
-<p>Pour toujours interroger un de vos répéteurs, peu importe ce que Beacon
-demande, ajoutez-le par sa clé publique (64 caractères). L’observateur doit
-l’entendre directement, et il en garde jusqu’à 8 :</p>
+<h2 id="reglages-facultatifs">Réglages facultatifs<a class="headerlink" href="#reglages-facultatifs" title="Permanent link">&para;</a></h2>
+<p>L’interrogation fonctionne sans aucun de ces réglages.</p>
+<p><strong>Interroger moins souvent.</strong> Beacon décide à quelle fréquence un répéteur est
+interrogé. <code>set poll.interval &lt;minutes&gt;</code> ne peut que ralentir votre
+observateur. La valeur va de 30 à 1440 minutes, et elle est de 60 par défaut.</p>
+<p><strong>Toujours interroger un de vos répéteurs.</strong> Ajoutez-le par sa clé publique
+(64 caractères), et l’observateur l’interroge peu importe ce que Beacon
+demande. L’observateur doit entendre le répéteur directement. Vous pouvez en
+ajouter jusqu’à 8.</p>
 <div class="highlight"><pre><span></span><code>poll add &lt;clé publique du répéteur&gt;
 </code></pre></div>
-<p>Par défaut, l’observateur essaie un mot de passe invité vide, puis <code>hello</code>. Si
-un répéteur utilise un autre mot de passe invité, indiquez-le :</p>
+<p><strong>Utiliser un autre mot de passe invité.</strong> Par défaut, l’observateur essaie un
+mot de passe invité vide, puis <code>hello</code>. Si un répéteur en utilise un autre,
+indiquez-le :</p>
 <div class="highlight"><pre><span></span><code>poll pw &lt;clé publique du répéteur&gt; set &lt;mot de passe invité&gt;
 </code></pre></div>
 <h2 id="verifier-que-ca-fonctionne">Vérifier que ça fonctionne<a class="headerlink" href="#verifier-que-ca-fonctionne" title="Permanent link">&para;</a></h2>
@@ -3207,30 +3227,29 @@ un répéteur utilise un autre mot de passe invité, indiquez-le :</p>
 </tr>
 </tbody>
 </table>
-<p>Les relevés apparaissent sur la page du répéteur dans Beacon, et l’observateur
-reçoit l’étiquette Poller.</p>
+<p>La liste des répéteurs reste vide tant que Beacon n’en confie pas un à votre
+observateur, ou que vous n’en ajoutez pas un vous-même. Une fois
+l’interrogation commencée, les relevés apparaissent sur la page du répéteur
+dans Beacon, et l’observateur reçoit l’étiquette Poller.</p>
 <h2 id="si-rien-ne-se-passe">Si rien ne se passe<a class="headerlink" href="#si-rien-ne-se-passe" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong><code>get poll</code> indique le mode <code>unknown</code> :</strong> Beacon n’a pas encore répondu.
   Vérifiez <code>poll.url</code> et que le Wi-Fi fonctionne. Rien n’est interrogé tant que
   l’observateur n’a pas réglé son horloge par Wi-Fi.</li>
-<li><strong>Aucun emplacement :</strong> aucun emplacement MQTT ne correspond aux serveurs de
-  Beacon. Vérifiez les serveurs de MeshCore Canada dans <code>get mqtt.status</code>.</li>
+<li><strong><code>get poll</code> n’indique aucun emplacement :</strong> aucun emplacement MQTT ne
+  correspond aux serveurs de Beacon. Vérifiez les serveurs de MeshCore Canada
+  dans <code>get mqtt.status</code>.</li>
 <li><strong><code>not_direct</code> :</strong> l’observateur n’a pas entendu ce répéteur directement
   depuis un jour.</li>
 <li><strong><code>login failed</code> :</strong> le répéteur n’accepte ni un mot de passe invité vide ni
   <code>hello</code>. Indiquez son mot de passe invité avec <code>poll pw</code>.</li>
-<li><strong>L’interrogation s’est arrêtée pour un répéteur :</strong> si un répéteur laisse
-  entrer l’observateur comme administrateur, l’observateur cesse de
-  l’interroger et renonce à cet accès. Corrigez les mots de passe du répéteur,
+<li><strong>L’interrogation s’est arrêtée pour un répéteur :</strong> le répéteur a laissé
+  entrer l’observateur comme administrateur. L’observateur refuse l’accès
+  administrateur, donc il cesse d’interroger ce répéteur. Corrigez les mots de
+  passe du répéteur pour qu’une connexion invité reste une connexion invité,
   puis envoyez <code>poll enable &lt;clé publique du répéteur&gt;</code>.</li>
 </ul>
 <p>Plus d’aide : <a href="../troubleshooting/">Dépanner un observateur</a>.</p>
-<h2 id="retour-au-micrologiciel-habituel">Retour au micrologiciel habituel<a class="headerlink" href="#retour-au-micrologiciel-habituel" title="Permanent link">&para;</a></h2>
-<p>Désactivez l’interrogation avec <code>set poll off</code>.</p>
-<p>Le micrologiciel d’interrogation se met à jour lui-même à partir du canal
-d’essai. Pour revenir au micrologiciel d’observateur habituel, envoyez
-<code>ota branch beta</code>, puis <code>ota update</code>.</p>
 
 
 

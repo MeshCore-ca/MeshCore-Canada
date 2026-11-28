@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="An observer polls a nearby repeater for battery and status when a Beacon user asks for it, and sends the answers to Beacon. Experimental.">
+        <meta name="description" content="An observer polls a nearby repeater for battery and status when a Beacon user asks for it, and sends the answers to Beacon. Beta.">
       
       
       
@@ -73,7 +73,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MeshCore Canada">
     <meta property="og:title" content="Observer polling">
-    <meta property="og:description" content="An observer polls a nearby repeater for battery and status when a Beacon user asks for it, and sends the answers to Beacon. Experimental.">
+    <meta property="og:description" content="An observer polls a nearby repeater for battery and status when a Beacon user asks for it, and sends the answers to Beacon. Beta.">
     <meta property="og:url" content="https://meshcore.ca/analyzer/polling/">
     <meta property="og:image" content="https://meshcore.ca/assets/MeshCore-Canada-Logo.png">
     <meta name="twitter:card" content="summary">
@@ -82,7 +82,7 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Observer polling",
-        "description": "An observer polls a nearby repeater for battery and status when a Beacon user asks for it, and sends the answers to Beacon. Experimental.",
+        "description": "An observer polls a nearby repeater for battery and status when a Beacon user asks for it, and sends the answers to Beacon. Beta.",
         "url": "https://meshcore.ca/analyzer/polling/",
         "isPartOf": {
           "@type": "WebSite",
@@ -2140,6 +2140,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#optional-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#check-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2155,17 +2166,6 @@
     <span class="md-ellipsis">
       
         If nothing happens
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#undo-go-back-to-the-regular-firmware" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Undo: go back to the regular firmware
       
     </span>
   </a>
@@ -2921,6 +2921,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#optional-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#check-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2936,17 +2947,6 @@
     <span class="md-ellipsis">
       
         If nothing happens
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#undo-go-back-to-the-regular-firmware" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Undo: go back to the regular firmware
       
     </span>
   </a>
@@ -3067,44 +3067,51 @@
 
   
 <div class="admonition warning">
-<p class="admonition-title">Experimental</p>
-<p>Polling runs on test firmware. Expect bugs, and don't put it on an observer
-you can't easily get to.</p>
+<p class="admonition-title">Beta</p>
+<p>Polling runs on beta firmware. Don't put it on a radio that's hard to
+reach.</p>
 </div>
-<p>With polling on, an observer registers with MeshCore Canada Beacon
-(live.meshcore.ca). It only polls a repeater when someone with a Beacon account
-asks for that repeater to be polled. Beacon decides which observer does it: the
-polling observer that hears the repeater directly (zero hops) with the
-strongest signal. That observer asks the repeater for its battery, temperature
-and status about once an hour, and sends the answers to Beacon over the
-internet.</p>
+<p>Polling lets you see a repeater's battery, temperature and status on MeshCore
+Canada Beacon (live.meshcore.ca) without logging in to it over the mesh. An
+observer that hears the repeater directly asks it for those readings about once
+an hour, and sends them to Beacon over the internet.</p>
 <p><img alt="Two maps. Today, a question about a far-away repeater's battery is passed along by six repeaters and so is the answer. With Beacon, the observer nearest the repeater asks it over one short radio link and everything else travels over the internet." src="../../assets/images/observer-polling.png" /></p>
 <h2 id="why-it-helps">Why it helps<a class="headerlink" href="#why-it-helps" title="Permanent link">&para;</a></h2>
-<p>Today, to check the battery on a far-away repeater, you log in from home. Your
-request is passed along by every repeater in between, and so is the answer.
-That keeps a lot of the mesh busy, and it often fails.</p>
-<p>With polling, an observer that hears the repeater directly asks it for you. It
-takes one short radio exchange.</p>
+<p>Today, to check the battery on a far-away repeater, you log in to it from home.
+Your companion first floods the mesh to find a path. Then your request is
+passed along by every repeater in between, and so is the answer. That keeps a
+lot of the mesh busy, and it often fails.</p>
+<p>Some people use Home Assistant to check on a schedule. It often resets its
+path, so it floods even more often to find a route again.</p>
+<p>With polling, an observer that hears the repeater directly asks it for you.
+Beacon and the polling firmware only ever go zero hops (no repeater in between)
+and never flood, so it takes one short radio exchange. The readings are shared
+with the community on Beacon.</p>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
 <ol>
-<li>An observer with polling on registers with MeshCore Canada Beacon.</li>
-<li>Someone with a registered Beacon account asks to have their repeater polled,
-   and types its guest password into Beacon as part of the request. The
-   password is stored encrypted and only sent to the observer that gets the
-   job.</li>
-<li>Beacon looks at the polling observers that hear that repeater directly (zero
-   hops), picks the one with the strongest signal, and gives it the job.</li>
+<li>An observer with polling turned on registers with Beacon.</li>
+<li>A repeater owner with a Beacon account asks Beacon to have their repeater
+   polled, and gives Beacon the repeater's guest password. The password is
+   stored encrypted and only sent to the observer that gets the job.</li>
+<li>Beacon looks at the polling observers that hear that repeater directly,
+   picks the one with the strongest signal, and gives it the job.</li>
 <li>About once an hour, that observer asks the repeater for its battery,
    temperature and status, and uploads the answers to Beacon.</li>
 </ol>
-<p>So if you run a polling observer, it may poll a zero-hop neighbour for someone
-else. If you run a repeater, you don't need a polling observer of your own:
-one nearby is enough.</p>
+<p>What that means for you:</p>
+<ul>
+<li><strong>If you run a repeater,</strong> you don't need a polling observer of your own. One
+  nearby is enough: ask for your repeater to be polled in Beacon.</li>
+<li><strong>If you run an observer,</strong> turning polling on means it may poll a
+  neighbouring repeater for someone else. The rest of this page shows you how
+  to turn it on.</li>
+</ul>
+<p>Three limits are built in:</p>
 <ul>
 <li><strong>Guest passwords only.</strong> A guest password can read stats and change nothing.
   Admin passwords are never accepted.</li>
 <li><strong>Direct neighbours only.</strong> The observer only talks to repeaters it hears
-  directly (zero hops), so nothing is added to the rest of the mesh.</li>
+  directly, so nothing is added to the rest of the mesh.</li>
 <li><strong>A light touch.</strong> At most two polls per repeater per hour, one at a time.</li>
 </ul>
 <h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h2>
@@ -3117,51 +3124,61 @@ one nearby is enough.</p>
 <li>Chrome or Edge on a computer, and a USB data cable.</li>
 </ul>
 <h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
-<p>The first flash of the polling firmware needs <strong>Erase device</strong>, which wipes
-every setting on the board and its identity.</p>
+<p>The first time you flash the polling firmware, you have to tick <strong>Erase
+device</strong>. That wipes every setting on the board, and its identity.</p>
 <ul>
 <li>Write down its radio settings, name and admin password.</li>
 <li>If the board is already in service, save its private key so it keeps its
   identity: send <code>get prv.key</code> and keep the reply in your password manager.
+  You put it back after flashing.
   <a href="../../config/guide/#back-up">Back up a running repeater</a> has the steps.</li>
 </ul>
 <h2 id="set-it-up">Set it up<a class="headerlink" href="#set-it-up" title="Permanent link">&para;</a></h2>
-<p>The <a href="../../config/?type=observer">setup tool</a> does all of this for you.
-Pick <strong>Repeater observer</strong>, then <strong>ESP32 with PSRAM</strong>, then answer <strong>Yes</strong> when
-it asks about observer polling. It gives you the flashing steps and every
-command to paste.</p>
+<p>The easy way is the <a href="../../config/?type=observer">setup tool</a>. Pick
+<strong>Repeater observer</strong>, then <strong>ESP32 with PSRAM</strong>, then answer <strong>Yes</strong> when it
+asks about observer polling. It gives you the flashing steps and every command
+to paste.</p>
 <p>To do it by hand:</p>
 <ol>
 <li>Open the <a href="https://observer.gessaman.com/">observer flasher</a> in Chrome or
    Edge.</li>
 <li>Choose <strong>MQTT Observer Firmware</strong>, your board, then <strong>Repeater</strong>.</li>
 <li>In <strong>Version</strong>, choose <code>v1.18.0.1-poll</code>. It isn't the newest in the list.</li>
-<li>The first time, tick <strong>Erase device</strong>. Later updates keep your settings.</li>
+<li>Tick <strong>Erase device</strong> if this is the board's first time on the polling
+   firmware. Leave it unticked for later updates, so your settings are kept.</li>
 <li>Flash it and wait for the board to restart.</li>
+<li>If you saved a private key, put it back now, while the board is still
+   plugged in. In the flasher's Console, send <code>set prv.key &lt;saved key&gt;</code>, then
+   <code>reboot</code>.</li>
 <li>Set it up as a repeater observer: radio, name, Wi-Fi and the two MeshCore
    Canada servers. <a href="../../config/guide/#settings">What each setting does</a> lists
    those lines.</li>
 <li>
-<p>Turn polling on:</p>
+<p>Turn polling on. Send these lines in the flasher's Console, or in the
+   MeshCore app's Command Line:</p>
 <div class="highlight"><pre><span></span><code>set poll.url https://live.meshcore.ca
 set poll.requests on
 set poll on
 </code></pre></div>
-<p><code>set poll.requests on</code> lets Beacon give your observer the repeaters that
-Beacon users ask to have polled.</p>
+<p>The first line tells the observer where Beacon is. The second lets Beacon
+give it the repeaters that Beacon users ask to have polled. The third
+turns polling on.</p>
 </li>
 </ol>
 <p>Leave <code>poll.slot</code> and <code>poll.consent</code> alone. The observer finds the right MQTT
 slot by itself.</p>
-<p>Beacon sets the minimum time between polls; <code>set poll.interval</code> (default 60
-minutes) can only make it slower. It takes 30 to 1440 minutes.</p>
-<p>To always poll a repeater of your own, whatever Beacon asks for, add it by its
-public key (64 characters). The observer has to hear it directly, and it holds
-up to 8:</p>
+<h2 id="optional-settings">Optional settings<a class="headerlink" href="#optional-settings" title="Permanent link">&para;</a></h2>
+<p>You don't need any of these for polling to work.</p>
+<p><strong>Poll less often.</strong> Beacon decides how often a repeater is polled.
+<code>set poll.interval &lt;minutes&gt;</code> can only make your observer slower than that. It
+takes 30 to 1440 minutes, and the default is 60.</p>
+<p><strong>Always poll a repeater of your own.</strong> Add it by its public key (64
+characters), and the observer polls it whatever Beacon asks for. The observer
+has to hear the repeater directly. You can add up to 8.</p>
 <div class="highlight"><pre><span></span><code>poll add &lt;repeater public key&gt;
 </code></pre></div>
-<p>By default the observer tries a blank guest password, then <code>hello</code>. If a
-repeater uses another guest password, set it:</p>
+<p><strong>Use a different guest password.</strong> By default the observer tries a blank
+guest password, then <code>hello</code>. If a repeater uses another one, set it:</p>
 <div class="highlight"><pre><span></span><code>poll pw &lt;repeater public key&gt; set &lt;guest password&gt;
 </code></pre></div>
 <h2 id="check-it-works">Check it works<a class="headerlink" href="#check-it-works" title="Permanent link">&para;</a></h2>
@@ -3195,28 +3212,26 @@ repeater uses another guest password, set it:</p>
 </tr>
 </tbody>
 </table>
-<p>Readings show up on the repeater's page in Beacon, and the observer gets a
-Poller tag.</p>
+<p>The list of repeaters stays empty until Beacon gives your observer one, or you
+add one yourself. Once it polls, the readings show up on the repeater's page in
+Beacon, and the observer gets a Poller tag.</p>
 <h2 id="if-nothing-happens">If nothing happens<a class="headerlink" href="#if-nothing-happens" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong><code>get poll</code> shows mode <code>unknown</code>:</strong> Beacon hasn't answered yet. Check
   <code>poll.url</code> and that Wi-Fi is up. Nothing is polled until the observer has set
   its clock over Wi-Fi.</li>
-<li><strong>No slot:</strong> no MQTT slot matches Beacon's servers. Check the MeshCore Canada
-  servers in <code>get mqtt.status</code>.</li>
+<li><strong><code>get poll</code> shows no slot:</strong> no MQTT slot matches Beacon's servers. Check
+  the MeshCore Canada servers in <code>get mqtt.status</code>.</li>
 <li><strong><code>not_direct</code>:</strong> the observer hasn't heard that repeater directly in the
   last day.</li>
 <li><strong><code>login failed</code>:</strong> the repeater doesn't accept a blank or <code>hello</code> guest
   login. Set its guest password with <code>poll pw</code>.</li>
-<li><strong>Polling stopped for one repeater:</strong> if a repeater lets the observer in as
-  admin, the observer stops polling it and gives up that access. Fix the
-  repeater's passwords, then send <code>poll enable &lt;repeater public key&gt;</code>.</li>
+<li><strong>Polling stopped for one repeater:</strong> the repeater let the observer in as
+  admin. The observer refuses admin access, so it stops polling that repeater.
+  Fix the repeater's passwords so a guest login is only a guest, then send
+  <code>poll enable &lt;repeater public key&gt;</code>.</li>
 </ul>
 <p>More help: <a href="../troubleshooting/">Troubleshoot an observer</a>.</p>
-<h2 id="undo-go-back-to-the-regular-firmware">Undo: go back to the regular firmware<a class="headerlink" href="#undo-go-back-to-the-regular-firmware" title="Permanent link">&para;</a></h2>
-<p>Turn polling off with <code>set poll off</code>.</p>
-<p>The polling firmware updates itself from the polling test channel. To go back
-to the regular observer firmware, send <code>ota branch beta</code>, then <code>ota update</code>.</p>
 
 
 
