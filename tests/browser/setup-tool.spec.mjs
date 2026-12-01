@@ -63,8 +63,8 @@ for (const lang of LANGS) {
     await expect(progress(page)).toHaveText(T("nav.progress", lang, { n: 10, total: 11, label: T("step.commands", lang) }));
     await expect(codes(page)).toHaveText(BELLEVILLE_COMMANDS(lang));
     // Each line has Done; the password line is typed by hand, so it has no Copy.
-    await expect(page.locator("[data-setup-command] [data-done]")).toHaveCount(14);
-    await expect(page.locator("[data-setup-command] [data-copy]")).toHaveCount(13);
+    await expect(page.locator("[data-setup-command] [data-done]")).toHaveCount(15);
+    await expect(page.locator("[data-setup-command] [data-copy]")).toHaveCount(14);
     await expect(page.locator('[data-setup-command="password"] [data-copy]')).toHaveCount(0);
     await expect(page.locator('[data-setup-command="password"]')).toContainText(T("commands.type-yourself", lang));
     // Where to paste: the flasher's Console.
@@ -1293,7 +1293,7 @@ test("copy works on plain HTTP", async ({ page }) => {
   await done.click();
   await expect(done).toHaveAttribute("aria-pressed", "true");
   await expect(done).toContainText(T("commands.done-ticked", "en"));
-  await expect(page.locator("[data-setup-done-count]")).toHaveText(T("commands.progress", "en", { done: 1, total: 14 }));
+  await expect(page.locator("[data-setup-done-count]")).toHaveText(T("commands.progress", "en", { done: 1, total: 15 }));
   await page.locator("[data-setup-back]").click();
   await expectStep(page, "location");
   await next(page);
