@@ -193,7 +193,8 @@
     "path.hash.mode": "hash",
     "advert.interval": "advert",
     "flood.advert.interval": "flood-advert",
-    "flood.max": "flood-max"
+    "flood.max": "flood-max",
+    "loop.detect": "loop-detect"
   };
 
   function canada(s, lang) {

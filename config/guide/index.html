@@ -4013,7 +4013,7 @@ out, so maps won't show it.</p>
 <dd>Change the admin password, or skip this line to keep the current one. Keep it in your password manager.</dd>
 </dl>
 <h3 id="meshcore-canada-settings">MeshCore Canada settings<a class="headerlink" href="#meshcore-canada-settings" title="Permanent link">&para;</a></h3>
-<p>The tool gives these four to every repeater, so repeaters across the mesh behave
+<p>The tool gives these settings to every repeater, so repeaters across the mesh behave
 the same way. An <em>announcement</em> (advert) is how a device tells others it exists.
 These save by themselves.</p>
 <dl>
@@ -4025,6 +4025,8 @@ These save by themselves.</p>
 <dd>Announce itself across the wider mesh every 47 hours.</dd>
 <dt><code>set flood.max 16</code></dt>
 <dd>Never pass on a message after 16 hops (each repeater that passes it on is one hop).</dd>
+<dt><code>set loop.detect moderate</code></dt>
+<dd>Drop messages that keep coming back through this repeater, so a loop can't flood the mesh. Firmware 1.14 and newer; see <a href="#loop-detection">loop detection</a>.</dd>
 </dl>
 <h3 id="scopes">Scopes<a class="headerlink" href="#scopes" title="Permanent link">&para;</a></h3>
 <p>The scope lines for a Belleville city repeater on firmware 1.16 or newer:</p>
@@ -4170,12 +4172,11 @@ its announcements until it's set. Send it from the MeshCore app. It doesn't work
 from the Console: there the repeater only answers that its clock can't go
 backwards.</p>
 <h3 id="loop-detection">Loop detection<a class="headerlink" href="#loop-detection" title="Permanent link">&para;</a></h3>
-<p>The tool doesn't change this setting. Firmware 1.14 and newer can drop packets
-that keep coming back through the same repeater, which can calm a flood of
-repeated packets. Change it only with your local operators: write down the
-current value with <code>get loop.detect</code>, set it with, for example,
-<code>set loop.detect moderate</code>, and put the old value back if messages start going
-missing. See the
+<p>Firmware 1.14 and newer can drop packets that keep coming back through the
+same repeater, which calms a flood of repeated packets. MeshCore Canada sets
+every repeater on 1.14 or newer to <code>moderate</code>, so the tool gives it
+<code>set loop.detect moderate</code> with the other MeshCore Canada settings. Check it with
+<code>get loop.detect</code>. See the
 <a href="https://docs.meshcore.io/cli_commands/#view-or-change-this-nodes-loop-detection">MeshCore command reference</a>.</p>
 <h2 id="city-or-edge">City or edge repeater<a class="headerlink" href="#city-or-edge" title="Permanent link">&para;</a></h2>
 <p>Edge repeaters regularly hear repeaters in another region, for example one
@@ -4579,7 +4580,7 @@ Labrador is census divisions 10 and 11; Newfoundland is the rest of the province
     
   
     
-      <script src="../../assets/regions/modules/iata-scopes.js?v=20261013-1" defer></script>
+      <script src="../../assets/regions/modules/iata-scopes.js?v=20261130-1" defer></script>
     
       <script src="../../assets/setup/scope-demo.js?v=20261102-1" defer></script>
     

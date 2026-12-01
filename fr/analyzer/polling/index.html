@@ -2151,6 +2151,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#extra-sensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capteurs supplémentaires sur un répéteur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#verifier-que-ca-fonctionne" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2932,6 +2943,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#extra-sensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capteurs supplémentaires sur un répéteur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#verifier-que-ca-fonctionne" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3196,6 +3218,34 @@ mot de passe invité vide, puis <code>hello</code>. Si un répéteur en utilise 
 indiquez-le :</p>
 <div class="highlight"><pre><span></span><code>poll pw &lt;clé publique du répéteur&gt; set &lt;mot de passe invité&gt;
 </code></pre></div>
+<h2 id="extra-sensors">Capteurs supplémentaires sur un répéteur<a class="headerlink" href="#extra-sensors" title="Permanent link">&para;</a></h2>
+<p>Une connexion invité ne lit que la batterie et la température de la carte d’un
+répéteur. Si le répéteur a d’autres capteurs, comme un moniteur d’alimentation
+(un INA3221) ou un capteur météo, l’observateur a besoin d’un accès en lecture
+seule (Read Only) pour les lire. La lecture seule ne permet de rien modifier
+non plus.</p>
+<ol>
+<li>Sur l’observateur, envoyez <code>get poll.key</code>. Il répond par <code>&gt;</code> et 64
+   caractères. C’est sa clé d’interrogation. S’il répond
+   <code>Error: no polling key yet (set poll on)</code>, activez d’abord l’interrogation.</li>
+<li>
+<p>Connectez-vous au répéteur comme administrateur et envoyez :</p>
+<div class="highlight"><pre><span></span><code>setperm &lt;clé d’interrogation&gt; 1
+</code></pre></div>
+</li>
+</ol>
+<p>L’observateur se connecte d’abord avec un mot de passe vide. Le répéteur trouve
+la clé d’interrogation dans sa liste et lui donne la lecture seule, sans mot de
+passe. Après l’interrogation suivante, les capteurs apparaissent sous forme de
+graphiques sur la page du répéteur dans Beacon.</p>
+<div class="admonition warning">
+<p class="admonition-title">Utilisez la clé d’interrogation, pas la clé publique</p>
+<p>L’observateur interroge avec sa propre clé d’interrogation. Ce n’est pas la
+clé publique que l’application MeshCore affiche pour lui. Ajouter la clé
+publique au répéteur ne sert à rien pour l’interrogation.</p>
+</div>
+<p>Ça ne fonctionne que si <code>get poll</code> indique <code>key own</code>. Avec une clé partagée, le
+répéteur ne la reconnaîtra pas.</p>
 <h2 id="verifier-que-ca-fonctionne">Vérifier que ça fonctionne<a class="headerlink" href="#verifier-que-ca-fonctionne" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3225,6 +3275,10 @@ indiquez-le :</p>
 <td><code>get mqtt.status</code></td>
 <td>Se termine par <code>poll:</code> et le nombre de répéteurs qui ont répondu</td>
 </tr>
+<tr>
+<td><code>get poll.key</code></td>
+<td>La clé avec laquelle l’observateur interroge</td>
+</tr>
 </tbody>
 </table>
 <p>La liste des répéteurs reste vide tant que Beacon n’en confie pas un à votre
@@ -3248,6 +3302,11 @@ dans Beacon, et l’observateur reçoit l’étiquette Poller.</p>
   administrateur, donc il cesse d’interroger ce répéteur. Corrigez les mots de
   passe du répéteur pour qu’une connexion invité reste une connexion invité,
   puis envoyez <code>poll enable &lt;clé publique du répéteur&gt;</code>.</li>
+<li><strong>Seules la batterie et la température s’affichent, mais le répéteur a des
+  capteurs :</strong> la clé d’interrogation n’est pas dans la liste du répéteur en
+  lecture seule. Ajoutez la clé donnée par <code>get poll.key</code>, pas la clé publique
+  de l’observateur. Voir
+  <a href="#extra-sensors">Capteurs supplémentaires sur un répéteur</a>.</li>
 </ul>
 <p>Plus d’aide : <a href="../troubleshooting/">Dépanner un observateur</a>.</p>
 

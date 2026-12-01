@@ -4046,7 +4046,7 @@ cartes ne l’afficheront pas.</p>
 <dd>Change le mot de passe administrateur. Si vous sautez cette ligne, le répéteur conserve l’actuel. Gardez le nouveau dans votre gestionnaire de mots de passe.</dd>
 </dl>
 <h3 id="reglages-de-meshcore-canada">Réglages de MeshCore Canada<a class="headerlink" href="#reglages-de-meshcore-canada" title="Permanent link">&para;</a></h3>
-<p>L’outil donne ces quatre réglages à chaque répéteur, pour que les répéteurs du
+<p>L’outil donne ces réglages à chaque répéteur, pour que les répéteurs du
 réseau se comportent tous de la même façon. Une <em>annonce</em> (advert) est la façon
 dont un appareil signale aux autres qu’il existe. Ces réglages s’enregistrent
 d’eux-mêmes.</p>
@@ -4059,6 +4059,8 @@ d’eux-mêmes.</p>
 <dd>S’annonce dans l’ensemble du réseau maillé toutes les 47 heures.</dd>
 <dt><code>set flood.max 16</code></dt>
 <dd>Ne relaie jamais un message après 16 sauts (chaque répéteur qui le relaie compte pour un saut).</dd>
+<dt><code>set loop.detect moderate</code></dt>
+<dd>Rejette les messages qui repassent sans cesse par ce répéteur, pour qu’une boucle ne puisse pas inonder le réseau maillé. Micrologiciel 1.14 ou plus récent; voir la <a href="#loop-detection">détection des boucles</a>.</dd>
 </dl>
 <h3 id="portees">Portées<a class="headerlink" href="#portees" title="Permanent link">&para;</a></h3>
 <p>Les lignes de portée d’un répéteur de ville de Belleville, avec le
@@ -4214,12 +4216,11 @@ ses annonces tant qu’elle n’est pas réglée. Envoyez-la depuis l’applicat
 MeshCore. Elle ne fonctionne pas depuis la Console : le répéteur y répond
 seulement que son horloge ne peut pas reculer.</p>
 <h3 id="loop-detection">Détection des boucles<a class="headerlink" href="#loop-detection" title="Permanent link">&para;</a></h3>
-<p>L’outil ne change pas ce réglage. À partir de la version 1.14, le micrologiciel
-peut rejeter les paquets qui repassent sans cesse par le même répéteur, ce qui
-peut calmer une avalanche de paquets répétés. Changez-le seulement avec les
-opérateurs de votre secteur : notez la valeur actuelle avec <code>get loop.detect</code>,
-réglez-la, par exemple, avec <code>set loop.detect moderate</code>, et remettez l’ancienne
-valeur si des messages commencent à se perdre. Consultez la
+<p>À partir de la version 1.14, le micrologiciel peut rejeter les paquets qui
+repassent sans cesse par le même répéteur, ce qui calme une avalanche de paquets
+répétés. MeshCore Canada règle chaque répéteur en 1.14 ou plus récent à
+<code>moderate</code> : l’outil donne donc <code>set loop.detect moderate</code> avec les autres
+réglages de MeshCore Canada. Vérifiez-le avec <code>get loop.detect</code>. Consultez la
 <a href="https://docs.meshcore.io/cli_commands/#view-or-change-this-nodes-loop-detection">référence des commandes MeshCore (en anglais)</a>.</p>
 <h2 id="city-or-edge">Répéteur de ville ou de bordure<a class="headerlink" href="#city-or-edge" title="Permanent link">&para;</a></h2>
 <p>Un répéteur de bordure entend régulièrement des répéteurs d’une autre région,
@@ -4638,7 +4639,7 @@ Statistique Canada. Le Labrador correspond aux divisions de recensement 10 et
     
   
     
-      <script src="../../../assets/regions/modules/iata-scopes.js?v=20261013-1" defer></script>
+      <script src="../../../assets/regions/modules/iata-scopes.js?v=20261130-1" defer></script>
     
       <script src="../../../assets/setup/scope-demo.js?v=20261102-1" defer></script>
     

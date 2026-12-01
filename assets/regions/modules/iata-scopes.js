@@ -135,7 +135,10 @@
   function standardCommands(firmware, includeHash) {
     if (["1.10", "1.14", "1.15", "1.16"].indexOf(firmware) === -1) throw new Error("Choose a supported firmware version.");
     var lines = includeHash !== false && firmware !== "1.10" ? ["set path.hash.mode 2"] : [];
-    return lines.concat(["set advert.interval 240", "set flood.advert.interval 47", "set flood.max 16"]);
+    lines = lines.concat(["set advert.interval 240", "set flood.advert.interval 47", "set flood.max 16"]);
+    // Loop detection arrived in firmware 1.14.
+    if (firmware !== "1.10") lines.push("set loop.detect moderate");
+    return lines;
   }
 
   function pointInRing(point, ring) {

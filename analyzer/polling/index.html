@@ -2151,6 +2151,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#extra-sensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extra sensors on a repeater
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#check-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2932,6 +2943,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#extra-sensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extra sensors on a repeater
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#check-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3181,6 +3203,32 @@ has to hear the repeater directly. You can add up to 8.</p>
 guest password, then <code>hello</code>. If a repeater uses another one, set it:</p>
 <div class="highlight"><pre><span></span><code>poll pw &lt;repeater public key&gt; set &lt;guest password&gt;
 </code></pre></div>
+<h2 id="extra-sensors">Extra sensors on a repeater<a class="headerlink" href="#extra-sensors" title="Permanent link">&para;</a></h2>
+<p>A guest login only reads a repeater's battery and board temperature. If the
+repeater has more sensors, such as a power monitor (an INA3221) or a weather
+sensor, the observer needs Read Only access to read them. Read Only can't
+change anything either.</p>
+<ol>
+<li>On the observer, send <code>get poll.key</code>. It answers with <code>&gt;</code> and 64
+   characters. That's its polling key. If it answers
+   <code>Error: no polling key yet (set poll on)</code>, turn polling on first.</li>
+<li>
+<p>Log in to the repeater as admin and send:</p>
+<div class="highlight"><pre><span></span><code>setperm &lt;polling key&gt; 1
+</code></pre></div>
+</li>
+</ol>
+<p>The observer logs in with a blank password first. The repeater finds the
+polling key in its list and gives it Read Only, with no password. After the
+next poll, the sensors show up as charts on the repeater's page in Beacon.</p>
+<div class="admonition warning">
+<p class="admonition-title">Use the polling key, not the public key</p>
+<p>The observer polls with its own polling key. That isn't the public key the
+MeshCore app shows for it. Adding the public key to the repeater does
+nothing for polling.</p>
+</div>
+<p>This only works when <code>get poll</code> shows <code>key own</code>. With a shared key, the
+repeater won't match it.</p>
 <h2 id="check-it-works">Check it works<a class="headerlink" href="#check-it-works" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3210,6 +3258,10 @@ guest password, then <code>hello</code>. If a repeater uses another one, set it:
 <td><code>get mqtt.status</code></td>
 <td>Ends with <code>poll:</code> and how many repeaters answered</td>
 </tr>
+<tr>
+<td><code>get poll.key</code></td>
+<td>The key the observer polls with</td>
+</tr>
 </tbody>
 </table>
 <p>The list of repeaters stays empty until Beacon gives your observer one, or you
@@ -3230,6 +3282,10 @@ Beacon, and the observer gets a Poller tag.</p>
   admin. The observer refuses admin access, so it stops polling that repeater.
   Fix the repeater's passwords so a guest login is only a guest, then send
   <code>poll enable &lt;repeater public key&gt;</code>.</li>
+<li><strong>Only battery and temperature show, but the repeater has sensors:</strong> the
+  polling key isn't in the repeater's list as Read Only. Add the key from
+  <code>get poll.key</code>, not the observer's public key. See
+  <a href="#extra-sensors">Extra sensors on a repeater</a>.</li>
 </ul>
 <p>More help: <a href="../troubleshooting/">Troubleshoot an observer</a>.</p>
 
