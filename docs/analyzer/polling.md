@@ -7,7 +7,7 @@ task: enable-observer-polling
 scope: canada-baseline
 status: draft
 owner: meshcore-canada
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-01
 review_by: 2027-02-24
 difficulty: intermediate
 estimated_time: 30 minutes
@@ -150,6 +150,34 @@ guest password, then `hello`. If a repeater uses another one, set it:
 poll pw <repeater public key> set <guest password>
 ```
 
+## Extra sensors on a repeater { #extra-sensors }
+
+A guest login only reads a repeater's battery and board temperature. If the
+repeater has more sensors, such as a power monitor (an INA3221) or a weather
+sensor, the observer needs Read Only access to read them. Read Only can't
+change anything either.
+
+1. On the observer, send `get poll.key`. It answers with `>` and 64
+   characters. That's its polling key. If it answers
+   `Error: no polling key yet (set poll on)`, turn polling on first.
+2. Log in to the repeater as admin and send:
+
+    ```text
+    setperm <polling key> 1
+    ```
+
+The observer logs in with a blank password first. The repeater finds the
+polling key in its list and gives it Read Only, with no password. After the
+next poll, the sensors show up as charts on the repeater's page in Beacon.
+
+!!! warning "Use the polling key, not the public key"
+    The observer polls with its own polling key. That isn't the public key the
+    MeshCore app shows for it. Adding the public key to the repeater does
+    nothing for polling.
+
+This only works when `get poll` shows `key own`. With a shared key, the
+repeater won't match it.
+
 ## Check it works
 
 | Command | What you should see |
@@ -159,6 +187,7 @@ poll pw <repeater public key> set <guest password>
 | `get poll.status 1` | Details for the first repeater: battery, temperature, next poll |
 | `poll now <repeater public key>` | One poll right away (at most one a minute) |
 | `get mqtt.status` | Ends with `poll:` and how many repeaters answered |
+| `get poll.key` | The key the observer polls with |
 
 The list of repeaters stays empty until Beacon gives your observer one, or you
 add one yourself. Once it polls, the readings show up on the repeater's page in
@@ -179,5 +208,9 @@ Beacon, and the observer gets a Poller tag.
   admin. The observer refuses admin access, so it stops polling that repeater.
   Fix the repeater's passwords so a guest login is only a guest, then send
   `poll enable <repeater public key>`.
+- **Only battery and temperature show, but the repeater has sensors:** the
+  polling key isn't in the repeater's list as Read Only. Add the key from
+  `get poll.key`, not the observer's public key. See
+  [Extra sensors on a repeater](#extra-sensors).
 
 More help: [Troubleshoot an observer](troubleshooting.md).

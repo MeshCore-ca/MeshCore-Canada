@@ -7,7 +7,7 @@ task: enable-observer-polling
 scope: canada-baseline
 status: draft
 owner: meshcore-canada
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-01
 review_by: 2027-02-24
 difficulty: intermediate
 estimated_time: 30 minutes
@@ -165,6 +165,36 @@ indiquez-le :
 poll pw <clé publique du répéteur> set <mot de passe invité>
 ```
 
+## Capteurs supplémentaires sur un répéteur { #extra-sensors }
+
+Une connexion invité ne lit que la batterie et la température de la carte d’un
+répéteur. Si le répéteur a d’autres capteurs, comme un moniteur d’alimentation
+(un INA3221) ou un capteur météo, l’observateur a besoin d’un accès en lecture
+seule (Read Only) pour les lire. La lecture seule ne permet de rien modifier
+non plus.
+
+1. Sur l’observateur, envoyez `get poll.key`. Il répond par `>` et 64
+   caractères. C’est sa clé d’interrogation. S’il répond
+   `Error: no polling key yet (set poll on)`, activez d’abord l’interrogation.
+2. Connectez-vous au répéteur comme administrateur et envoyez :
+
+    ```text
+    setperm <clé d’interrogation> 1
+    ```
+
+L’observateur se connecte d’abord avec un mot de passe vide. Le répéteur trouve
+la clé d’interrogation dans sa liste et lui donne la lecture seule, sans mot de
+passe. Après l’interrogation suivante, les capteurs apparaissent sous forme de
+graphiques sur la page du répéteur dans Beacon.
+
+!!! warning "Utilisez la clé d’interrogation, pas la clé publique"
+    L’observateur interroge avec sa propre clé d’interrogation. Ce n’est pas la
+    clé publique que l’application MeshCore affiche pour lui. Ajouter la clé
+    publique au répéteur ne sert à rien pour l’interrogation.
+
+Ça ne fonctionne que si `get poll` indique `key own`. Avec une clé partagée, le
+répéteur ne la reconnaîtra pas.
+
 ## Vérifier que ça fonctionne
 
 | Commande | Ce que vous devriez voir |
@@ -174,6 +204,7 @@ poll pw <clé publique du répéteur> set <mot de passe invité>
 | `get poll.status 1` | Les détails du premier répéteur : batterie, température, prochaine interrogation |
 | `poll now <clé publique du répéteur>` | Une interrogation immédiate (au plus une par minute) |
 | `get mqtt.status` | Se termine par `poll:` et le nombre de répéteurs qui ont répondu |
+| `get poll.key` | La clé avec laquelle l’observateur interroge |
 
 La liste des répéteurs reste vide tant que Beacon n’en confie pas un à votre
 observateur, ou que vous n’en ajoutez pas un vous-même. Une fois
@@ -197,5 +228,10 @@ dans Beacon, et l’observateur reçoit l’étiquette Poller.
   administrateur, donc il cesse d’interroger ce répéteur. Corrigez les mots de
   passe du répéteur pour qu’une connexion invité reste une connexion invité,
   puis envoyez `poll enable <clé publique du répéteur>`.
+- **Seules la batterie et la température s’affichent, mais le répéteur a des
+  capteurs :** la clé d’interrogation n’est pas dans la liste du répéteur en
+  lecture seule. Ajoutez la clé donnée par `get poll.key`, pas la clé publique
+  de l’observateur. Voir
+  [Capteurs supplémentaires sur un répéteur](#extra-sensors).
 
 Plus d’aide : [Dépanner un observateur](troubleshooting.md).
