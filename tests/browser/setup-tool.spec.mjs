@@ -15,7 +15,7 @@ const LANGS = ["en", "fr"];
 const BELLEVILLE = "town=Belleville&lat=44.1628&lon=-77.3832&tag=ytr&province=on";
 
 const BELLEVILLE_COMMANDS = (lang) => ["set radio 910.525,62.5,7,5", "set name Belleville_R1", "set lat 44.1628", "set lon -77.3832",
-  `password <${T("ph.password", lang)}>`, "set path.hash.mode 2", "set advert.interval 240", "set flood.advert.interval 47", "set flood.max 16",
+  `password <${T("ph.password", lang)}>`, "set path.hash.mode 2", "set advert.interval 240", "set flood.advert.interval 47", "set flood.max 16", "set loop.detect moderate",
   "region def ytr|* on|* onqc|* can|* na", "region allowf *", "region default ytr", "region save", "reboot"];
 
 for (const lang of LANGS) {

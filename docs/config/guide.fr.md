@@ -18,7 +18,7 @@ destructive: false
 page_styles:
   - assets/setup/scope-demo.css?v=20261102-1
 page_scripts:
-  - assets/regions/modules/iata-scopes.js?v=20261013-1
+  - assets/regions/modules/iata-scopes.js?v=20261130-1
   - assets/setup/scope-demo.js?v=20261102-1
 ---
 
@@ -391,7 +391,7 @@ connexion que vous utilisez.
 
 ### Réglages de MeshCore Canada
 
-L’outil donne ces quatre réglages à chaque répéteur, pour que les répéteurs du
+L’outil donne ces réglages à chaque répéteur, pour que les répéteurs du
 réseau se comportent tous de la même façon. Une *annonce* (advert) est la façon
 dont un appareil signale aux autres qu’il existe. Ces réglages s’enregistrent
 d’eux-mêmes.
@@ -407,6 +407,9 @@ d’eux-mêmes.
 
 `set flood.max 16`
 :   Ne relaie jamais un message après 16 sauts (chaque répéteur qui le relaie compte pour un saut).
+
+`set loop.detect moderate`
+:   Rejette les messages qui repassent sans cesse par ce répéteur, pour qu’une boucle ne puisse pas inonder le réseau maillé. Micrologiciel 1.14 ou plus récent; voir la [détection des boucles](#loop-detection).
 
 ### Portées
 
@@ -595,12 +598,11 @@ seulement que son horloge ne peut pas reculer.
 
 ### Détection des boucles { #loop-detection }
 
-L’outil ne change pas ce réglage. À partir de la version 1.14, le micrologiciel
-peut rejeter les paquets qui repassent sans cesse par le même répéteur, ce qui
-peut calmer une avalanche de paquets répétés. Changez-le seulement avec les
-opérateurs de votre secteur : notez la valeur actuelle avec `get loop.detect`,
-réglez-la, par exemple, avec `set loop.detect moderate`, et remettez l’ancienne
-valeur si des messages commencent à se perdre. Consultez la
+À partir de la version 1.14, le micrologiciel peut rejeter les paquets qui
+repassent sans cesse par le même répéteur, ce qui calme une avalanche de paquets
+répétés. MeshCore Canada règle chaque répéteur en 1.14 ou plus récent à
+`moderate` : l’outil donne donc `set loop.detect moderate` avec les autres
+réglages de MeshCore Canada. Vérifiez-le avec `get loop.detect`. Consultez la
 [référence des commandes MeshCore (en anglais)](https://docs.meshcore.io/cli_commands/#view-or-change-this-nodes-loop-detection).
 
 ## Répéteur de ville ou de bordure { #city-or-edge }

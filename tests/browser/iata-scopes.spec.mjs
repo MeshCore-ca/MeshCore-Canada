@@ -111,7 +111,7 @@ for (const locale of ["", "fr/"]) {
     await location(page);
     await expectStep(page, "commands");
     const lines = await commandLines(page);
-    for (const command of ["set path.hash.mode 2", "set advert.interval 240", "set flood.advert.interval 47", "set flood.max 16"]) {
+    for (const command of ["set path.hash.mode 2", "set advert.interval 240", "set flood.advert.interval 47", "set flood.max 16", "set loop.detect moderate"]) {
       expect(lines).toContain(command);
     }
     expect(lines).toContain("region def yow|* on|* onqc|* can|* na");

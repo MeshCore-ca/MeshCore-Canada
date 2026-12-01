@@ -15,13 +15,13 @@ estimated_time: 20-40 minutes
 page_styles:
   - assets/setup/setup.css?v=20261105-1
 page_scripts:
-  - assets/regions/modules/iata-scopes.js?v=20261013-1
+  - assets/regions/modules/iata-scopes.js?v=20261130-1
   - assets/regions/modules/scope-migration.js?v=20260926-2
   - assets/javascripts/place-search.js?v=20261102-9
-  - assets/setup/setup-text.js?v=20261126-7
+  - assets/setup/setup-text.js?v=20261130-1
   - assets/setup/setup-flow.js?v=20261126-1
   - assets/setup/setup-place.js?v=20261103-12
-  - assets/setup/setup-commands.js?v=20261126-2
+  - assets/setup/setup-commands.js?v=20261130-1
   - assets/setup/setup-ui.js?v=20261126-3
 hide:
   - navigation
@@ -41,7 +41,7 @@ Avant de commencer : choisissez une [carte compatible](../hardware/recommended-r
 
 - Vérifiez qu’un compagnon à proximité reçoit son annonce. Chaque fois qu’il redémarre, réglez de nouveau son horloge avec `clock sync` depuis l’application MeshCore. Après un redémarrage, son horloge est souvent fausse, et les téléphones peuvent ignorer ses annonces tant qu’elle n’est pas réglée.
 - Choisissez une [antenne](../hardware/recommended-antenna.md) et un [support](../hardware/repeater-mounting-options.md).
-- Avec le micrologiciel 1.14 ou plus récent, lisez la section sur la [détection des boucles](guide.md#loop-detection) avant de modifier un répéteur communautaire.
+- Avec le micrologiciel 1.14 ou plus récent, l’outil règle la [détection des boucles](guide.md#loop-detection) à `moderate`, comme sur chaque répéteur de MeshCore Canada.
 - Un problème? [Obtenez de l’aide](../start/get-help.md).
 
 <small>[Données des régions : sources et licences](../assets/regions/NOTICE.txt)</small>

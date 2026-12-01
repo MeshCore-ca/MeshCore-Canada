@@ -18,7 +18,7 @@ destructive: false
 page_styles:
   - assets/setup/scope-demo.css?v=20261102-1
 page_scripts:
-  - assets/regions/modules/iata-scopes.js?v=20261013-1
+  - assets/regions/modules/iata-scopes.js?v=20261130-1
   - assets/setup/scope-demo.js?v=20261102-1
 ---
 
@@ -358,7 +358,7 @@ using.
 
 ### MeshCore Canada settings
 
-The tool gives these four to every repeater, so repeaters across the mesh behave
+The tool gives these settings to every repeater, so repeaters across the mesh behave
 the same way. An *announcement* (advert) is how a device tells others it exists.
 These save by themselves.
 
@@ -373,6 +373,9 @@ These save by themselves.
 
 `set flood.max 16`
 :   Never pass on a message after 16 hops (each repeater that passes it on is one hop).
+
+`set loop.detect moderate`
+:   Drop messages that keep coming back through this repeater, so a loop can't flood the mesh. Firmware 1.14 and newer; see [loop detection](#loop-detection).
 
 ### Scopes
 
@@ -551,12 +554,11 @@ backwards.
 
 ### Loop detection {#loop-detection}
 
-The tool doesn't change this setting. Firmware 1.14 and newer can drop packets
-that keep coming back through the same repeater, which can calm a flood of
-repeated packets. Change it only with your local operators: write down the
-current value with `get loop.detect`, set it with, for example,
-`set loop.detect moderate`, and put the old value back if messages start going
-missing. See the
+Firmware 1.14 and newer can drop packets that keep coming back through the
+same repeater, which calms a flood of repeated packets. MeshCore Canada sets
+every repeater on 1.14 or newer to `moderate`, so the tool gives it
+`set loop.detect moderate` with the other MeshCore Canada settings. Check it with
+`get loop.detect`. See the
 [MeshCore command reference](https://docs.meshcore.io/cli_commands/#view-or-change-this-nodes-loop-detection).
 
 ## City or edge repeater {#city-or-edge}

@@ -34,7 +34,7 @@ const belleville = { type: "repeater", board: "nrf52", status: "new", place: { n
   tag: "ytr", province: "on", radio: "canada", role: "city", name: "Belleville_R1", shareLocation: true };
 test("a new Belleville city repeater gets the full rollup", () => {
   assert.deepEqual(flat(cmds.rollup(belleville, data, "en")), ["set radio 910.525,62.5,7,5","set name Belleville_R1","set lat 44.1628","set lon -77.3832",
-    "password <your new admin password>","set path.hash.mode 2","set advert.interval 240","set flood.advert.interval 47","set flood.max 16",
+    "password <your new admin password>","set path.hash.mode 2","set advert.interval 240","set flood.advert.interval 47","set flood.max 16","set loop.detect moderate",
     "region def ytr|* on|* onqc|* can|* na","region allowf *","region default ytr","region save","reboot"]);
 });
 test("a running repeater keeps the name the person typed", () => {
@@ -208,7 +208,7 @@ test("every command line gets its own id, and the explanations use why. keys", (
     assert.equal(new Set(ids).size, ids.length, ids.join(","));
   }
   const whyKeys = text.keys().filter((key) => key.startsWith("why."));
-  for (const key of ["why.radio", "why.name", "why.lat", "why.lon", "why.password", "why.hash", "why.advert", "why.flood-advert", "why.flood-max",
+  for (const key of ["why.radio", "why.name", "why.lat", "why.lon", "why.password", "why.hash", "why.advert", "why.flood-advert", "why.flood-max", "why.loop-detect",
     "why.region-show", "why.remove", "why.def", "why.allow", "why.deny", "why.default", "why.save", "why.ssid", "why.wifi-pwd", "why.reboot"]) {
     assert.ok(whyKeys.includes(key), key);
   }

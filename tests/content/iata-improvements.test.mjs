@@ -94,6 +94,7 @@ test("setup tool builds firmware-specific scope and standard commands, and the z
   assert.doesNotMatch(read("docs/assets/setup/zone-map.js"),/IataScopes[")]*\.(standardCommands|commands)\(/);
   assert.deepEqual(plain(scope.standardCommands("1.10")),["set advert.interval 240","set flood.advert.interval 47","set flood.max 16"]);
   assert.equal(scope.standardCommands("1.16")[0],"set path.hash.mode 2");
+  assert.equal(scope.standardCommands("1.14").at(-1),"set loop.detect moderate");
 });
 
 test("profiles do not confuse directory contact checks with radio approval or appointment", () => {
