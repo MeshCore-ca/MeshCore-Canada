@@ -64,7 +64,6 @@ other sites below.
 | Beacon (`live.meshcore.ca`) | MeshCore Canada operators | Public observer, packet, node and map tools |
 | Beacon API (`dev.meshcore.ca`) | MeshCore Canada operators | Network totals and repeater ID checks on this site |
 | [Canadaverse](https://canadaverse.org/) | [n30nex@gmail.com](mailto:n30nex@gmail.com) | GTA Regional Tools & CartoLive map |
-| [Quinte Mesh](https://quintemesh.ca/) | hansimgamr | Quinte-region community network services |
 
 Infrastructure administrators update this table whenever they create or remove a read-only account. [Report a missing or outdated entry](https://github.com/MeshCore-ca/MeshCore-Canada/issues/new/choose).
 

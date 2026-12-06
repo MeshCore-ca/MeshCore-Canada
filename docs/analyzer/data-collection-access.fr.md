@@ -66,7 +66,6 @@ de même publiques par Beacon et les autres sites ci-dessous.
 | Beacon (`live.meshcore.ca`) | Exploitants de MeshCore Canada | Outils publics pour les observateurs, les paquets, les nœuds et la carte |
 | API Beacon (`dev.meshcore.ca`) | Exploitants de MeshCore Canada | Totaux du réseau et vérification des identifiants de répéteur sur ce site |
 | [Canadaverse](https://canadaverse.org/) | [n30nex@gmail.com](mailto:n30nex@gmail.com) | Outils régionaux du Grand Toronto et carte CartoLive |
-| [Quinte Mesh](https://quintemesh.ca/) | hansimgamr | Services du réseau communautaire de la région de Quinte |
 
 Les administrateurs de l’infrastructure doivent mettre ce tableau à jour chaque
 fois qu’ils créent ou retirent un compte en lecture seule. [Signalez une entrée manquante ou périmée](https://github.com/MeshCore-ca/MeshCore-Canada/issues/new/choose).
