@@ -27,8 +27,22 @@ votre [communauté locale](../provinces/index.md) avant d’acheter.
 ## Tout-en-un
 
 Le **SenseCAP Solar Node P1** est un appareil solaire tout-en-un qui demande le
-moins de montage. Vérifiez ce qui est inclus : la pile et l’antenne peuvent être
-vendues séparément. [RobotShop Canada](https://ca.robotshop.com/products/sensecap-solar-node-p1-meshtastic-w-o-gps-battery)
+moins de montage. Les piles, l’antenne et le câble d’antenne sont vendus
+séparément.
+
+<div class="mc-table-wrap" markdown>
+
+| Pièce | Notes | Lien |
+|---|---|---|
+| **SenseCAP Solar Node P1** (sans GPS ni pile) | Panneau solaire et boîtier inclus | [RobotShop Canada](https://ca.robotshop.com/products/sensecap-solar-node-p1-meshtastic-w-o-gps-battery) |
+| **Piles** | Quatre piles 18650 à borne saillante (button-top) | [Motion Power & Witt Supply Co.](https://mpandw.ca/products/button-top-eve-35v-house-made) |
+| **Antenne** | ALFA AOA-915-5ACM (type N) | [Amazon.ca](https://www.amazon.ca/dp/B08H8J6ZV6) |
+| **Câble adaptateur** | RP-SMA vers type N. Choisissez **Type 2 (RP-SMA)** et **30 cm** | [AliExpress](https://www.aliexpress.com/item/1005004652556159.html) |
+
+</div>
+
+Le connecteur d’antenne du P1 est un RP-SMA, pas un SMA : la version SMA du
+câble ne s’y branche pas.
 
 ## À construire soi-même
 

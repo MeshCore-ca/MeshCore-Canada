@@ -27,8 +27,20 @@ about the site before you buy.
 ## Ready-made
 
 The **SenseCAP Solar Node P1** is a packaged solar unit and needs the least
-building. Check the listing for what's included: the battery and antenna may be
-separate. [RobotShop Canada](https://ca.robotshop.com/products/sensecap-solar-node-p1-meshtastic-w-o-gps-battery)
+building. The batteries, antenna and antenna cable are sold separately.
+
+<div class="mc-table-wrap" markdown>
+
+| Part | Notes | Link |
+|---|---|---|
+| **SenseCAP Solar Node P1** (without GPS and battery) | Solar panel and enclosure included | [RobotShop Canada](https://ca.robotshop.com/products/sensecap-solar-node-p1-meshtastic-w-o-gps-battery) |
+| **Batteries** | Four button-top 18650 cells | [Motion Power & Witt Supply Co.](https://mpandw.ca/products/button-top-eve-35v-house-made) |
+| **Antenna** | ALFA AOA-915-5ACM (N-type) | [Amazon.ca](https://www.amazon.ca/dp/B08H8J6ZV6) |
+| **Adapter cable** | RP-SMA to N-type. Choose **Type 2 (RP-SMA)** and **30 cm** | [AliExpress](https://www.aliexpress.com/item/1005004652556159.html) |
+
+</div>
+
+The P1's antenna port is RP-SMA, not SMA: the SMA version of the cable won't fit.
 
 ## Build your own
 
