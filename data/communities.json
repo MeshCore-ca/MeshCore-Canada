@@ -180,7 +180,7 @@
         "overrides": {
           "radio_preset": "Custom",
           "raw_radio": {
-            "frequency_mhz": 910.425,
+            "frequency_mhz": 909.0,
             "bandwidth_khz": 62.5,
             "spreading_factor": 7,
             "coding_rate": 5
