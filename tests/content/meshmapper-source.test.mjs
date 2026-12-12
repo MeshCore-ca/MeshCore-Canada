@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { join, resolve } from "node:path";
+import { tmpdir } from "node:os";
 import { canadianZones, directoryUrl, requestJson, verifyDirectoryCoverage, zoneFeature } from "../../scripts/fetch-meshmapper-regions.mjs";
 
 function client(fetcher) {
@@ -172,4 +175,46 @@ test("partial geographic authorization cannot masquerade as national region remo
   assert.match(workflow, /promote-meshmapper-snapshot\.mjs \S+ --auto --baseline \S+reviewed-map\.geojson/);
   assert.match(workflow, /fetch-depth: 0/);
   assert.match(workflow, /if: steps\.decide\.outputs\.result == 'published'/);
+});
+
+test("nightly omissions create a review, never a partial candidate; API errors still fail", (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), "mcc-coverage-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const approved = join(cwd, "docs/assets/regions/meshmapper-iata-boundaries.geojson");
+  const output = join(cwd, ".tmp/meshmapper-review/candidate.geojson");
+  const status = join(cwd, "step-output");
+  mkdirSync(join(cwd, "docs/assets/regions"), { recursive: true });
+  const snapshot = tags => writeFileSync(approved, JSON.stringify({ features: tags.map(tag => ({ properties: { tag } })) }));
+  // Stub only the network. Run the same CLI entry points and inspect their real files.
+  writeFileSync(join(cwd, "offline.mjs"), `
+    globalThis.fetch = async url => process.env.MCC_TEST_REFUSE_DIRECTORY
+      ? new Response(null, { status: 403 })
+      : Response.json(url === ${JSON.stringify(directoryUrl)} ? ${JSON.stringify(directory())} : ${JSON.stringify(boundary())});
+  `);
+  const env = { ...process.env, MESHMAPPER_API_KEY: "fixture-coverage-key-not-a-secret", GITHUB_OUTPUT: status };
+  const run = (script, ...args) => spawnSync(process.execPath,
+    ["--import", "./offline.mjs", resolve("scripts", script), ...args], { cwd, env, encoding: "utf8", timeout: 15000 });
+  snapshot(["yow", "yqy"]);
+  const fetchScript = "fetch-meshmapper-regions.mjs";
+  const strict = run(fetchScript, output);
+  assert.equal(strict.status, 1);
+  assert.match(strict.stderr, /Directory omits approved regions: yqy/);
+  const held = run(fetchScript, output, "--review-missing");
+  assert.equal(held.status, 0, held.stderr);
+  assert.equal(readFileSync(status, "utf8"), "coverage=review\n");
+  assert.equal(existsSync(output), false);
+  const report = run("check-meshmapper-changes.mjs", "--directory-report", ".tmp/meshmapper-review/coverage.json");
+  assert.equal(report.status, 0, report.stderr);
+  assert.match(report.stdout, /missing from the Canadian directory: `yqy`/);
+  assert.doesNotMatch(report.stdout, /promote-meshmapper|fixture-coverage|Removed:/);
+  snapshot(["yow"]);
+  const complete = run(fetchScript, output, "--review-missing");
+  assert.equal(complete.status, 0, complete.stderr);
+  assert.equal(JSON.parse(readFileSync(output, "utf8")).features.length, 1);
+  env.MESHMAPPER_API_KEY = "another-credential-for-a-cold-cache";
+  env.MCC_TEST_REFUSE_DIRECTORY = "yes";
+  const refused = run(fetchScript, output, "--review-missing");
+  assert.equal(refused.status, 1);
+  assert.match(refused.stderr, /HTTP 403/);
+  assert.equal(readFileSync(status, "utf8"), "coverage=review\ncoverage=complete\n");
 });

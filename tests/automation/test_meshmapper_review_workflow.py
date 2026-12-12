@@ -17,6 +17,20 @@ MAP = "docs/assets/regions/iata-boundaries.geojson"
 
 
 class MeshMapperReviewWorkflowTests(unittest.TestCase):
+    def test_missing_zones_can_only_trigger_review(self):
+        steps = {step["name"]: step for step in WORKFLOW["jobs"]["check"]["steps"] if "name" in step}
+        fetch = steps["Fetch the official zones API"]
+        self.assertEqual(fetch["id"], "fetch")
+        self.assertIn("--review-missing", fetch["run"])
+        review = steps["Report missing zones without changing the map"]
+        self.assertEqual(review["if"], "steps.fetch.outputs.coverage == 'review'")
+        self.assertIn("--directory-report .tmp/meshmapper-review/coverage.json --publish-issue", review["run"])
+        for name in ("Check candidate geometry", "Find the last map a person approved",
+                     "Decide whether to publish", "Prepare, update or close the review issue"):
+            self.assertEqual(steps[name]["if"], "steps.fetch.outputs.coverage == 'complete'", name)
+        for name in ("Validate and commit simple changes", "Publish simple changes"):
+            self.assertEqual(steps[name]["if"], "steps.decide.outputs.result == 'published'", name)
+
     def run_step(self, history, failure=""):
         # Exercise the actual workflow block without credentials or publishing.
         # A large stream makes an early-exiting consumer break the producer pipe.

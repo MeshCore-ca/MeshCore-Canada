@@ -49,6 +49,13 @@ export function compareSnapshots(before, after, starterTags = []) {
 
 export function reviewText(result, runId = process.env.GITHUB_RUN_ID) {
   const list = values => values.map(tag => "`" + tag + "`").join(", ") || "None";
+  if (result.missing) {
+    return `<!-- meshmapper-review:start -->\n<!-- digest:${result.digest} -->\n## MeshMapper directory needs review\n\n` +
+      `Approved zones missing from the Canadian directory: ${list(result.missing)}.\n\n` +
+      "The approved map is unchanged. No candidate was built or published. A missing zone can mean the key has partial access, not that the zone was retired.\n\n" +
+      "Confirm Canada-wide access with MeshMapper, then check each missing code with its zone owner. " +
+      "Restore access or review a confirmed retirement in a separate PR. See `maintenance/iata-region-review.md`.\n<!-- meshmapper-review:end -->";
+  }
   const download = "gh run download " + (/^\d+$/.test(runId || "") ? runId : "<run id>") + " -n meshmapper-review -D .tmp/meshmapper-review";
   return `<!-- meshmapper-review:start -->\n<!-- digest:${result.digest} -->\n## MeshMapper snapshot needs review\n\n` +
     `Added: ${list(result.added)}\n\nRemoved: ${list(result.removed)}\n\nChanged: ${result.changed.map(item => "`" + item.tag + "` (" + item.fields.join(", ") + ")").join(", ") || "None"}\n\n` +
@@ -101,7 +108,7 @@ export async function publish(report, result, { fetcher = fetch, env = process.e
   } else await request("/issues", "POST", { title: "Review MeshMapper region changes", body: report + run });
 }
 
-async function main() {
+async function snapshotReport() {
   const load = async path => JSON.parse(await readFile(path, "utf8"));
   const result = compareSnapshots(await load("docs/assets/regions/meshmapper-iata-boundaries.geojson"), await load(process.argv[2]), (await load("data/iata-starter-regions.json")).regions.map(region => region.tag));
   const geometryArgument = process.argv.indexOf("--geometry-report");
@@ -123,6 +130,20 @@ async function main() {
     assert.ok(["published", "unchanged", "review"].includes(auto.result) && Array.isArray(auto.reasons));
     if (auto.result === "review") result.autoReasons = auto.reasons;
     result.autoPublished = auto.result === "published";
+  }
+  return result;
+}
+
+async function main() {
+  let result;
+  if (process.argv[2] === "--directory-report") {
+    const { missing } = JSON.parse(await readFile(process.argv[3], "utf8"));
+    assert.ok(Array.isArray(missing) && missing.length > 0 && missing.length <= 500);
+    for (const tag of missing) assert.match(tag, /^[a-z0-9]{2,6}$/);
+    const digest = createHash("sha256").update(JSON.stringify({ missing })).digest("hex");
+    result = { missing, digest, needsReview: true };
+  } else {
+    result = await snapshotReport();
   }
   await mkdir(".tmp/meshmapper-review", { recursive: true });
   await writeFile(".tmp/meshmapper-review/changes.json", JSON.stringify(result, null, 2) + "\n");
