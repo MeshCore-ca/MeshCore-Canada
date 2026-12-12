@@ -317,13 +317,14 @@ test("under the tool there is only the region data credit, linked to the notice"
   }
 });
 
-test("the pages set scopes now: no phase, preparation or activation wording", () => {
+test("the pages set scopes now: no waiting phase, preparation or activation wording", () => {
   for (const path of Object.values(pages)) {
     const source = read(path);
-    assert.doesNotMatch(source, /phase/i, path);
+    // Only the reminder that scoping Public is the final phase may use the word.
+    assert.doesNotMatch(source, /(?<!final |dernière )phase/i, path);
     assert.doesNotMatch(source, /pr[ée]par/i, path);
     assert.doesNotMatch(source, /activat/i, path);
-    assert.doesNotMatch(source, /January 2027|janvier 2027|proposals\/onqc-scopes/, path);
+    assert.doesNotMatch(source, /proposals\/onqc-scopes/, path);
   }
 });
 

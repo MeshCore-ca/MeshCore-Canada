@@ -132,9 +132,12 @@ The screenshots use `onqc`; type your own scope if you're elsewhere.
     [![Settings showing onqc as the default region scope and a Settings Saved message](../assets/images/onqc-scopes/companion-06-saved.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-06-saved.webp)
 
 - Find your city code on the [Find your zone](../config/map.md) page.
-- **Ontario and Québec:** also use `onqc` on the Public channel, and your city
-  scope (such as `yow`) on test channels. Open the channel, tap **⋮** and choose
-  **Set Region Scope**.
+- **Then set the Public channel to your city code**, such as `yow`, and test
+  channels too. Open the channel, tap **⋮** and choose **Set Region Scope**.
+  Otherwise Public uses your default scope and goes far beyond your area.
+  [Scope a channel](../config/guide.md#scope-a-channel) shows each step.
+- **Ontario and Québec:** to talk across both provinces, use the `#onqc`
+  channel with the scope `onqc`, not Public.
 - Leave `can` and `na` for future use.
 - Running a bot or MeshMapper? Follow the
   [bot and MeshMapper instructions](../config/guide.md#bots-and-meshmapper).

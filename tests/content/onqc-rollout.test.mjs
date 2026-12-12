@@ -19,7 +19,7 @@ test("every personal companion entry point tells people to set a default scope n
     for (const page of companionPages) {
       const path = `docs/${page}${french ? ".fr" : ""}.md`;
       const source = readFileSync(path, "utf8");
-      assert.doesNotMatch(source, /Phase 2|phase 2|January 2027|janvier 2027|Default Region Scope\*\* (empty|vide)/, path);
+      assert.doesNotMatch(source, /Phase 2|phase 2|Default Region Scope\*\* (empty|vide)/, path);
       const note = scopeNote(source, path);
       assert.match(note, french ? /^!!! note "Réglez dès maintenant votre portée par défaut"/ : /^!!! note "Set your default scope now"/, path);
       assert.match(note, french
@@ -33,6 +33,22 @@ test("every personal companion entry point tells people to set a default scope n
         ? /Les répéteurs de bordure ne relaient pas les messages sans portée : sans portée par défaut, vos messages risquent de ne pas dépasser votre secteur/
         : /Edge repeaters don['’]t pass on messages that have no scope, so without a default scope your messages may not reach beyond your own area/, path);
     }
+  }
+});
+
+test("Public is scoped to the region, and #onqc is the channel for both provinces", () => {
+  for (const french of [false, true]) {
+    const guide = readFileSync(`docs/config/guide${french ? ".fr" : ""}.md`, "utf8");
+    assert.match(guide, french ? /^\| `Public` \| Votre région, par exemple `yow` \|$/m : /^\| `Public` \| Your region, such as `yow` \|$/m);
+    assert.match(guide, /^\| `#onqc` \| `onqc` ?:/m);
+    assert.match(guide, french ? /^!!! warning "Réglez ensuite Public sur votre région"$/m : /^!!! warning "Then set Public to your region"$/m);
+    assert.match(guide, french ? /dernière phase[\s\S]{0,80}janvier 2027/ : /final\s+phase[\s\S]{0,80}January 2027/);
+    const companion = readFileSync(`docs/start/companion${french ? ".fr" : ""}.md`, "utf8");
+    assert.match(companion, french ? /Réglez ensuite le canal Public sur votre code de ville/ : /Then set the Public channel to your city code/);
+    assert.match(companion, /guide\.md#scope-a-channel/);
+    assert.match(companion, /`#onqc`/);
+    // Public on onqc is what flooded both provinces.
+    assert.doesNotMatch(guide + companion, /`onqc` (on the Public|pour le canal Public)|`Public` \| `onqc`/);
   }
 });
 

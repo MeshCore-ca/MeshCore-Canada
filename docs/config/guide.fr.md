@@ -699,6 +699,11 @@ d’accord.
 
 Votre appareil compagnon met une portée sur ce que vous envoyez. Chaque canal
 peut avoir la sienne, et tout le reste utilise votre **portée par défaut**.
+Réglez deux choses :
+
+1. **Votre portée par défaut**, pour que les messages privés passent d’une
+   ville à l’autre.
+2. **Votre région sur `Public`**, pour que `Public` reste local.
 
 !!! note "Réglez dès maintenant votre portée par défaut"
     Les répéteurs configurés avec l’[outil de configuration de meshcore.ca](index.md)
@@ -715,8 +720,8 @@ sous **Settings → Network Settings → Default Region Scope**. Le
 [guide de l’appareil compagnon](../start/companion.md#regler-votre-portee-par-defaut)
 montre chaque étape avec des captures d’écran.
 
-**Pourquoi `onqc`?** On ne peut pas donner sa propre portée à un seul message
-privé. Le premier message à un contact utilise votre portée par défaut, et la
+**Pourquoi `onqc`?** La portée par défaut sert aux messages privés : on ne peut
+pas donner sa propre portée à un seul d’entre eux. Le premier message à un contact utilise votre portée par défaut, et la
 réponse qui établit le chemin utilise celle de votre contact (voir
 [Comment les messages trouvent leur chemin d’une ville à l’autre](#route-discovery)).
 `onqc` est relayée dans les deux provinces : elle fonctionne donc entre
@@ -724,7 +729,14 @@ n’importe quelles villes de l’Ontario et du Québec. Ailleurs, aucune étiqu
 n’est partagée entre provinces : le code de votre province est donc la plus
 large en usage. N’utilisez pas encore `can` ni `na`.
 
-### Donner une portée à un canal
+!!! warning "Réglez ensuite Public sur votre région"
+    Un canal sans portée propre utilise votre portée par défaut. Si vous vous
+    arrêtez après la portée par défaut, tout ce que vous dites sur `Public`
+    traverse toute la province, ou tout l’Ontario et le Québec. `Public` sert
+    aux échanges locaux : [donnez-lui le code de votre région](#scope-a-channel),
+    comme `yow`.
+
+### Donner une portée à un canal { #scope-a-channel }
 
 Un canal sans portée propre utilise votre portée par défaut. Pour donner sa
 propre portée à un canal, choisissez son étiquette dans ce tableau, puis suivez
@@ -732,10 +744,21 @@ les étapes ci-dessous.
 
 | Canal | Portée |
 | --- | --- |
-| `Public` | `onqc` en Ontario et au Québec; le code de votre province ailleurs |
-| Canaux de test, comme `#testing` | Votre région, par exemple `ytr` |
+| `Public` | Votre région, par exemple `yow` |
+| `#onqc` | `onqc` : le canal pour parler à tout l’Ontario et au Québec |
+| Canaux de test, comme `#testing` | Votre région |
 | Canaux de robots, comme `#bots` | Votre région |
 | Vos propres canaux | Votre région, votre province ou `onqc`, selon l’entente entre les personnes qui les utilisent |
+
+**Pourquoi garder `Public` local?** Avec Ottawa, Montréal et Québec sur un seul
+`Public`, les conversations étaient impossibles à suivre et les répéteurs
+émettaient beaucoup plus. Pour parler au-delà de votre région, utilisez un canal
+plus large, comme `#onqc`.
+
+Aucun canal n’a d’administrateur : personne ne peut le régler à votre place.
+Donner une portée à `Public` est la dernière phase du déploiement des portées :
+à partir de janvier 2027, attendez-vous à des rappels sur le réseau et sur
+[Discord](https://discord.gg/GBCP4xdgNv).
 
 Faites-le pour chaque canal. Les captures d’écran règlent `#testing` sur `yow`;
 utilisez plutôt votre propre étiquette.

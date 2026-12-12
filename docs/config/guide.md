@@ -648,7 +648,10 @@ your local operators agree.
 ## Companion scopes {#companions}
 
 Your companion puts a scope on what you send. Each channel can have its own,
-and everything else uses your **default scope**.
+and everything else uses your **default scope**. Set two things:
+
+1. **Your default scope**, so direct messages get through between cities.
+2. **Your region on `Public`**, so `Public` stays local.
 
 !!! note "Set your default scope now"
     Repeaters set up with the [meshcore.ca setup tool](index.md) pass messages
@@ -664,25 +667,41 @@ In the MeshCore app, version 1.43 or newer, it's under
 [companion guide](../start/companion.md#set-your-default-scope) shows each step
 with screenshots.
 
-**Why `onqc`?** You can't give a single direct message its own scope. The first
-one to a contact uses your default scope, and the reply that sets up the path
-uses your contact's (see
+**Why `onqc`?** The default scope is there for direct messages: you can't give
+a single one its own scope. The first one to a contact uses your default scope,
+and the reply that sets up the path uses your contact's (see
 [How messages find their way between cities](#route-discovery)). `onqc` is
 passed on across both provinces, so it works between any two cities there.
 Elsewhere there's no label shared between provinces, so your province's code is
 the widest one in use. Don't use `can` or `na` yet.
 
-### Scope a channel
+!!! warning "Then set Public to your region"
+    A channel with no scope of its own uses your default scope. If you stop
+    after the default scope, everything you say on `Public` crosses the whole
+    province, or all of Ontario and Québec. `Public` is for local chatter:
+    [give it your region code](#scope-a-channel), such as `yow`.
+
+### Scope a channel {#scope-a-channel}
 
 A channel with no scope of its own uses your default scope. To give a channel
 its own, pick its label from this table, then follow the steps below.
 
 | Channel | Scope |
 | --- | --- |
-| `Public` | `onqc` in Ontario and Québec; your province's code elsewhere |
-| Test channels, such as `#testing` | Your region, such as `ytr` |
+| `Public` | Your region, such as `yow` |
+| `#onqc` | `onqc`: the channel for talking across Ontario and Québec |
+| Test channels, such as `#testing` | Your region |
 | Bot channels, such as `#bots` | Your region |
 | Your own channels | Your region, your province or `onqc`, as the people using it agree |
+
+**Why keep `Public` local?** With Ottawa, Montréal and Québec City all on one
+`Public`, conversations were impossible to follow and repeaters spent far more
+time transmitting. To talk beyond your region, use a wider channel such as
+`#onqc`.
+
+No channel has an admin, so nobody can set this for you. Scoping `Public` is the
+final phase of the scopes rollout: from January 2027, expect reminders on the
+mesh and on [Discord](https://discord.gg/GBCP4xdgNv).
 
 Do this for each channel. The screenshots set `#testing` to `yow`; use your
 own label instead.
