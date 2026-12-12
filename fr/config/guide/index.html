@@ -2263,7 +2263,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#donner-une-portee-a-un-canal" class="md-nav__link">
+  <a href="#scope-a-channel" class="md-nav__link">
     <span class="md-ellipsis">
       
         Donner une portée à un canal
@@ -3520,7 +3520,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#donner-une-portee-a-un-canal" class="md-nav__link">
+  <a href="#scope-a-channel" class="md-nav__link">
     <span class="md-ellipsis">
       
         Donner une portée à un canal
@@ -4011,7 +4011,7 @@ passe, donc il ne peut pas les copier pour vous.</p>
 <dl>
 <dt><code>set radio 910.525,62.5,7,5</code></dt>
 <dd>Utilise les réglages radio canadiens : 910,525 MHz, 62,5 kHz, facteur d’étalement 7, taux de codage 5. Tous les appareils des environs doivent avoir les mêmes.</dd>
-<dt><code>set radio 910.425,62.5,7,5</code></dt>
+<dt><code>set radio 909,62.5,7,5</code></dt>
 <dd>
 <p>Utilise les réglages radio de BC Mesh : 910,425 MHz, 62,5 kHz, facteur d’étalement 7, taux de codage 5. Tous les appareils des environs doivent avoir les mêmes.</p>
 <p>L’outil demande quels réglages utiliser seulement là où un groupe local,
@@ -4296,7 +4296,14 @@ cette ligne : utilisez-la seulement si les opérateurs de votre secteur sont
 d’accord.</p>
 <h2 id="companions">Portées des appareils compagnons<a class="headerlink" href="#companions" title="Permanent link">&para;</a></h2>
 <p>Votre appareil compagnon met une portée sur ce que vous envoyez. Chaque canal
-peut avoir la sienne, et tout le reste utilise votre <strong>portée par défaut</strong>.</p>
+peut avoir la sienne, et tout le reste utilise votre <strong>portée par défaut</strong>.
+Réglez deux choses :</p>
+<ol>
+<li><strong>Votre portée par défaut</strong>, pour que les messages privés passent d’une
+   ville à l’autre.</li>
+<li><strong>Votre région sur chaque canal</strong>, pour que les échanges locaux restent
+   locaux.</li>
+</ol>
 <div class="admonition note">
 <p class="admonition-title">Réglez dès maintenant votre portée par défaut</p>
 <p>Les répéteurs configurés avec l’<a href="../">outil de configuration de meshcore.ca</a>
@@ -4313,18 +4320,24 @@ messages risquent de ne pas dépasser votre secteur.</p>
 sous <strong>Settings → Network Settings → Default Region Scope</strong>. Le
 <a href="../../start/companion/#regler-votre-portee-par-defaut">guide de l’appareil compagnon</a>
 montre chaque étape avec des captures d’écran.</p>
-<p><strong>Pourquoi <code>onqc</code>?</strong> On ne peut pas donner sa propre portée à un seul message
-privé. Le premier message à un contact utilise votre portée par défaut, et la
+<p><strong>Pourquoi <code>onqc</code>?</strong> La portée par défaut sert aux messages privés : on ne peut
+pas donner sa propre portée à un seul d’entre eux. Le premier message à un contact utilise votre portée par défaut, et la
 réponse qui établit le chemin utilise celle de votre contact (voir
 <a href="#route-discovery">Comment les messages trouvent leur chemin d’une ville à l’autre</a>).
 <code>onqc</code> est relayée dans les deux provinces : elle fonctionne donc entre
 n’importe quelles villes de l’Ontario et du Québec. Ailleurs, aucune étiquette
 n’est partagée entre provinces : le code de votre province est donc la plus
 large en usage. N’utilisez pas encore <code>can</code> ni <code>na</code>.</p>
-<h3 id="donner-une-portee-a-un-canal">Donner une portée à un canal<a class="headerlink" href="#donner-une-portee-a-un-canal" title="Permanent link">&para;</a></h3>
-<p>Un canal sans portée propre utilise votre portée par défaut. Pour donner sa
-propre portée à un canal, choisissez son étiquette dans ce tableau, puis suivez
-les étapes ci-dessous.</p>
+<div class="admonition warning">
+<p class="admonition-title">Réglez ensuite Public et tous vos autres canaux sur votre région</p>
+<p>Un canal sans portée propre utilise votre portée par défaut. Vos messages
+peuvent alors circuler dans toute la province ou, avec <code>onqc</code>, en Ontario et
+au Québec. Dès que vous avez une portée par défaut,
+<a href="#scope-a-channel">donnez à chaque canal le code de votre région</a>, par
+exemple <code>yow</code>.</p>
+</div>
+<h3 id="scope-a-channel">Donner une portée à un canal<a class="headerlink" href="#scope-a-channel" title="Permanent link">&para;</a></h3>
+<p>Chaque canal reçoit le code de votre région, sauf s’il doit aller plus loin :</p>
 <table>
 <thead>
 <tr>
@@ -4335,24 +4348,24 @@ les étapes ci-dessous.</p>
 <tbody>
 <tr>
 <td><code>Public</code></td>
-<td><code>onqc</code> en Ontario et au Québec; le code de votre province ailleurs</td>
+<td>Votre région, par exemple <code>yow</code></td>
 </tr>
 <tr>
-<td>Canaux de test, comme <code>#testing</code></td>
-<td>Votre région, par exemple <code>ytr</code></td>
-</tr>
-<tr>
-<td>Canaux de robots, comme <code>#bots</code></td>
+<td>Tous les autres canaux, comme <code>#testing</code>, <code>#bots</code> ou les vôtres</td>
 <td>Votre région</td>
 </tr>
 <tr>
-<td>Vos propres canaux</td>
-<td>Votre région, votre province ou <code>onqc</code>, selon l’entente entre les personnes qui les utilisent</td>
+<td><code>#onqc</code></td>
+<td><code>onqc</code> : le canal pour échanger avec des gens de l’Ontario et du Québec</td>
+</tr>
+<tr>
+<td>Un autre canal qui doit aller plus loin</td>
+<td>Votre province ou <code>onqc</code>, selon l’entente entre les personnes qui l’utilisent</td>
 </tr>
 </tbody>
 </table>
-<p>Faites-le pour chaque canal. Les captures d’écran règlent <code>#testing</code> sur <code>yow</code>;
-utilisez plutôt votre propre étiquette.</p>
+<p>Répétez ces étapes pour chaque canal. Dans les captures d’écran, le canal
+<code>#testing</code> a la portée <code>yow</code>; utilisez plutôt votre propre étiquette.</p>
 <ol>
 <li>
 <p>Touchez <strong>Channels</strong> dans la barre du bas et ouvrez le canal.</p>
@@ -4378,6 +4391,14 @@ utilisez plutôt votre propre étiquette.</p>
 <p><a href="../../../assets/images/onqc-scopes/companion-17-testing-scoped.webp"><img alt="En-tête du canal #testing affichant Region: yow" height="652" loading="lazy" src="../../../assets/images/onqc-scopes/companion-17-testing-scoped.webp" width="300" /></a></p>
 </li>
 </ol>
+<p><strong>Pourquoi garder les canaux locaux?</strong> Avec Ottawa, Montréal et Québec sur un seul
+<code>Public</code>, les conversations étaient impossibles à suivre et les répéteurs
+passaient beaucoup plus de temps à émettre. Pour parler au-delà de votre région, utilisez un canal
+plus large, comme <code>#onqc</code>.</p>
+<p>Aucun canal n’a d’administrateur : personne ne peut le régler à votre place.
+Donner une portée à vos canaux est la dernière phase du déploiement des portées :
+à partir de janvier 2027, attendez-vous à des rappels sur le réseau et sur
+<a href="https://discord.gg/GBCP4xdgNv">Discord</a>.</p>
 <p>Les messages avec portée sont un peu plus courts : l’application permet moins
 de caractères par message. Sur <code>Public</code>, la limite est passée de 137 à 127
 caractères lors de nos essais.</p>

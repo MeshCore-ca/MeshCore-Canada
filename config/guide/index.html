@@ -3980,9 +3980,9 @@ for your passwords, so it can't copy them for you.</p>
 <dl>
 <dt><code>set radio 910.525,62.5,7,5</code></dt>
 <dd>Use the Canada radio settings: 910.525 MHz, 62.5 kHz, spreading factor 7, coding rate 5. Every device nearby has to match.</dd>
-<dt><code>set radio 910.425,62.5,7,5</code></dt>
+<dt><code>set radio 909,62.5,7,5</code></dt>
 <dd>
-<p>Use the BC Mesh radio settings: 910.425 MHz, 62.5 kHz, spreading factor 7, coding rate 5. Every device nearby has to match.</p>
+<p>Use the BC Mesh radio settings: 909 MHz, 62.5 kHz, spreading factor 7, coding rate 5. Every device nearby has to match.</p>
 <p>The tool asks which settings to use only where a local group, such as BC
 Mesh in British Columbia, uses its own.</p>
 </dd>
@@ -4246,7 +4246,11 @@ messages keep the 16-hop limit. The tool doesn't add this line: only use it if
 your local operators agree.</p>
 <h2 id="companions">Companion scopes<a class="headerlink" href="#companions" title="Permanent link">&para;</a></h2>
 <p>Your companion puts a scope on what you send. Each channel can have its own,
-and everything else uses your <strong>default scope</strong>.</p>
+and everything else uses your <strong>default scope</strong>. Set two things:</p>
+<ol>
+<li><strong>Your default scope</strong>, so direct messages get through between cities.</li>
+<li><strong>Your region on every channel</strong>, so local chatter stays local.</li>
+</ol>
 <div class="admonition note">
 <p class="admonition-title">Set your default scope now</p>
 <p>Repeaters set up with the <a href="../">meshcore.ca setup tool</a> pass messages
@@ -4262,16 +4266,22 @@ without a default scope your messages may not reach beyond your own area.</p>
 <strong>Settings → Network Settings → Default Region Scope</strong>. The
 <a href="../../start/companion/#set-your-default-scope">companion guide</a> shows each step
 with screenshots.</p>
-<p><strong>Why <code>onqc</code>?</strong> You can't give a single direct message its own scope. The first
-one to a contact uses your default scope, and the reply that sets up the path
-uses your contact's (see
+<p><strong>Why <code>onqc</code>?</strong> The default scope is there for direct messages: you can't give
+a single one its own scope. The first one to a contact uses your default scope,
+and the reply that sets up the path uses your contact's (see
 <a href="#route-discovery">How messages find their way between cities</a>). <code>onqc</code> is
 passed on across both provinces, so it works between any two cities there.
 Elsewhere there's no label shared between provinces, so your province's code is
 the widest one in use. Don't use <code>can</code> or <code>na</code> yet.</p>
+<div class="admonition warning">
+<p class="admonition-title">Then set Public and every other channel to your region</p>
+<p>A channel without its own scope uses your default scope. Your messages can
+then travel across the province or, with <code>onqc</code>, across Ontario and Québec.
+Once you have a default scope,
+<a href="#scope-a-channel">give each channel your region code</a>, such as <code>yow</code>.</p>
+</div>
 <h3 id="scope-a-channel">Scope a channel<a class="headerlink" href="#scope-a-channel" title="Permanent link">&para;</a></h3>
-<p>A channel with no scope of its own uses your default scope. To give a channel
-its own, pick its label from this table, then follow the steps below.</p>
+<p>Every channel gets your region code, unless it's meant to reach further:</p>
 <table>
 <thead>
 <tr>
@@ -4282,24 +4292,24 @@ its own, pick its label from this table, then follow the steps below.</p>
 <tbody>
 <tr>
 <td><code>Public</code></td>
-<td><code>onqc</code> in Ontario and Québec; your province's code elsewhere</td>
+<td>Your region, such as <code>yow</code></td>
 </tr>
 <tr>
-<td>Test channels, such as <code>#testing</code></td>
-<td>Your region, such as <code>ytr</code></td>
-</tr>
-<tr>
-<td>Bot channels, such as <code>#bots</code></td>
+<td>Every other channel, such as <code>#testing</code>, <code>#bots</code> or your own</td>
 <td>Your region</td>
 </tr>
 <tr>
-<td>Your own channels</td>
-<td>Your region, your province or <code>onqc</code>, as the people using it agree</td>
+<td><code>#onqc</code></td>
+<td><code>onqc</code>: the channel for talking across Ontario and Québec</td>
+</tr>
+<tr>
+<td>Another channel meant to reach further</td>
+<td>Your province or <code>onqc</code>, as the people using it agree</td>
 </tr>
 </tbody>
 </table>
-<p>Do this for each channel. The screenshots set <code>#testing</code> to <code>yow</code>; use your
-own label instead.</p>
+<p>Repeat these steps for each channel. The screenshots show <code>#testing</code> with the
+scope <code>yow</code>; use your own label instead.</p>
 <ol>
 <li>
 <p>Tap <strong>Channels</strong> in the bottom menu bar and open the channel.</p>
@@ -4325,6 +4335,13 @@ own label instead.</p>
 <p><a href="../../assets/images/onqc-scopes/companion-17-testing-scoped.webp"><img alt="#testing channel header showing Region: yow" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-17-testing-scoped.webp" width="300" /></a></p>
 </li>
 </ol>
+<p><strong>Why keep channels local?</strong> With Ottawa, Montréal and Québec City all on one
+<code>Public</code>, conversations were impossible to follow and repeaters spent far more
+time transmitting. To talk beyond your region, use a wider channel such as
+<code>#onqc</code>.</p>
+<p>No channel has an admin, so nobody can set this for you. Scoping your channels
+is the final phase of the scopes rollout: from January 2027, expect reminders on the
+mesh and on <a href="https://discord.gg/GBCP4xdgNv">Discord</a>.</p>
 <p>Scoped messages are a little shorter: the app allows fewer characters per
 message. On <code>Public</code>, the limit dropped from 137 to 127 characters in our
 testing.</p>
