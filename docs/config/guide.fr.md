@@ -159,18 +159,19 @@ De la plus petite à la plus grande :
 | Région | `ytr`, `yow`, `yhz` | Un secteur, nommé d’après son code d’aéroport |
 | Province ou territoire | `on`, `qc`, `ns` | La province où se trouve le répéteur |
 | Ontario + Québec | `onqc` | Les deux provinces, comme un seul réseau partagé |
-| Canada | `can` | Tout le Canada. Dans chaque liste, pas encore utilisée |
-| Amérique du Nord | `na` | Le Canada et les États-Unis. Dans chaque liste, pas encore utilisée |
+| Canada | `can` | Tout le Canada. Dans chaque liste |
+| Amérique du Nord | `na` | Le Canada et les États-Unis. Dans chaque liste |
 
 Un répéteur de Belleville a `ytr`, `on`, `onqc`, `can` et `na`. Un répéteur de
 Halifax a `yhz`, `ns`, `can` et `na` : `onqc` est réservée à l’Ontario et au
 Québec.
 
 `can` et `na` sont dans chaque liste pour que des messages pancanadiens ou
-transfrontaliers puissent un jour fonctionner sans que personne ait à
-reconfigurer son répéteur. Ne les utilisez pas encore sur votre appareil
-compagnon ni dans vos canaux : à elles seules, elles ne permettent pas à un
-message d’atteindre une autre province ou un autre pays.
+transfrontaliers puissent fonctionner sans que personne ait à reconfigurer son
+répéteur. À elles seules, elles ne permettent pas à un message d’atteindre une
+autre province ou un autre pays : chaque répéteur sur le trajet doit les avoir.
+Utilisez-les là où votre communauté en a convenu; l’Ontario et le Québec
+utilisent plutôt `onqc` pour l’instant.
 
 **Chaque étiquette est indépendante.** Les étiquettes vont de la plus petite à
 la plus grande, mais elles ne s’emboîtent pas : avoir `on` ne veut pas dire
@@ -721,14 +722,19 @@ sous **Settings → Network Settings → Default Region Scope**. Le
 [guide de l’appareil compagnon](../start/companion.md#regler-votre-portee-par-defaut)
 montre chaque étape avec des captures d’écran.
 
-**Pourquoi `onqc`?** La portée par défaut sert aux messages privés : on ne peut
-pas donner sa propre portée à un seul d’entre eux. Le premier message à un contact utilise votre portée par défaut, et la
-réponse qui établit le chemin utilise celle de votre contact (voir
+**Pourquoi une portée par défaut large?** La portée par défaut sert aux
+messages privés : on ne peut pas donner sa propre portée à un seul d’entre eux.
+Le premier message à un contact utilise votre portée par défaut, et la réponse
+qui établit le chemin utilise celle de votre contact (voir
 [Comment les messages trouvent leur chemin d’une ville à l’autre](#route-discovery)).
-`onqc` est relayée dans les deux provinces : elle fonctionne donc entre
-n’importe quelles villes de l’Ontario et du Québec. Ailleurs, aucune étiquette
-n’est partagée entre provinces : le code de votre province est donc la plus
-large en usage. N’utilisez pas encore `can` ni `na`.
+La portée par défaut doit donc être une étiquette relayée partout où vous
+voulez joindre quelqu’un.
+
+- **Ontario et Québec :** `onqc` est relayée dans les deux provinces : elle
+  fonctionne donc entre n’importe quelles villes de l’Ontario et du Québec.
+- **Ailleurs :** utilisez ce que votre communauté a décidé. C’est souvent le
+  code de votre province, et ce peut être `can`, `na` ou une autre étiquette que
+  votre réseau a convenu de relayer.
 
 !!! warning "Réglez ensuite Public et tous vos autres canaux sur votre région"
     Un canal sans portée propre utilise votre portée par défaut. Vos messages

@@ -142,7 +142,8 @@ and travels far beyond your area.
   [Scope a channel](../config/guide.md#scope-a-channel) shows each step.
 - **Ontario and Québec:** to talk across both provinces, use the `#onqc`
   channel with the scope `onqc`, not Public.
-- Leave `can` and `na` for future use.
+- **Elsewhere:** if your community has agreed on `can`, `na` or another scope,
+  use that.
 - Running a bot or MeshMapper? Follow the
   [bot and MeshMapper instructions](../config/guide.md#bots-and-meshmapper).
 

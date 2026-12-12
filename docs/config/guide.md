@@ -150,16 +150,17 @@ From smallest to largest:
 | Region | `ytr`, `yow`, `yhz` | One area, named after its airport code |
 | Province or territory | `on`, `qc`, `ns` | The province the repeater is in |
 | Ontario + Québec | `onqc` | Both provinces, as one shared mesh |
-| Canada | `can` | All of Canada. On every list, not used yet |
-| North America | `na` | Canada and the US. On every list, not used yet |
+| Canada | `can` | All of Canada. On every list |
+| North America | `na` | Canada and the US. On every list |
 
 A Belleville repeater has `ytr`, `on`, `onqc`, `can` and `na`. A Halifax repeater
 has `yhz`, `ns`, `can` and `na`: `onqc` is only for Ontario and Québec.
 
 `can` and `na` are on every list so that Canada-wide or cross-border messages
-can work one day without anyone setting up their repeater again. Don't use them
-on your companion or channels yet: on their own, they don't make a message reach
-another province or country.
+can work without anyone setting up their repeater again. On their own, they
+don't make a message reach another province or country: every repeater along
+the way has to have them. Use them where your community has agreed to; Ontario
+and Québec use `onqc` instead for now.
 
 **Each label stands alone.** The labels go from small to large, but they don't
 sit inside each other: having `on` doesn't mean having `ytr`. Each label has
@@ -667,13 +668,17 @@ In the MeshCore app, version 1.43 or newer, it's under
 [companion guide](../start/companion.md#set-your-default-scope) shows each step
 with screenshots.
 
-**Why `onqc`?** The default scope is there for direct messages: you can't give
-a single one its own scope. The first one to a contact uses your default scope,
-and the reply that sets up the path uses your contact's (see
-[How messages find their way between cities](#route-discovery)). `onqc` is
-passed on across both provinces, so it works between any two cities there.
-Elsewhere there's no label shared between provinces, so your province's code is
-the widest one in use. Don't use `can` or `na` yet.
+**Why a wide default scope?** The default scope is there for direct messages:
+you can't give a single one its own scope. The first one to a contact uses your
+default scope, and the reply that sets up the path uses your contact's (see
+[How messages find their way between cities](#route-discovery)). So the default
+has to be a label passed on everywhere you want to reach.
+
+- **Ontario and Québec:** `onqc` is passed on across both provinces, so it works
+  between any two cities there.
+- **Elsewhere:** use what your community has decided on. That's often your
+  province's code, and it can be `can`, `na` or another label your mesh has
+  agreed to carry.
 
 !!! warning "Then set Public and every other channel to your region"
     A channel without its own scope uses your default scope. Your messages can

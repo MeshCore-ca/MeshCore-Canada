@@ -152,7 +152,8 @@ et circule bien au-delà de votre secteur.
   chaque étape.
 - **Ontario et Québec :** pour échanger avec des gens des deux provinces,
   utilisez le canal `#onqc` avec la portée `onqc`, pas Public.
-- Réservez `can` et `na` à un usage futur.
+- **Ailleurs :** si votre communauté a convenu de `can`, de `na` ou d’une autre
+  portée, utilisez-la.
 - Vous exploitez un robot ou MeshMapper? Suivez les
   [consignes pour les robots et MeshMapper](../config/guide.md#bots-and-meshmapper).
 
