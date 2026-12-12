@@ -41,7 +41,7 @@ card lists different local settings.
 <p class="mc-community-area">Lower Mainland and Vancouver Island</p>
 <dl class="mc-community-facts">
 <div><dt>Radio settings</dt>
-<dd>Radio preset: <code>Custom</code>; Raw radio values: <code>910.425 MHz / 62.5 kHz / SF7 / CR5</code></dd></div>
+<dd>Radio preset: <code>Custom</code>; Raw radio values: <code>909 MHz / 62.5 kHz / SF7 / CR5</code></dd></div>
 </dl>
 <div class="mc-community-override" role="note">
 <strong>Local settings override</strong>

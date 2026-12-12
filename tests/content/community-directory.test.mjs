@@ -365,7 +365,7 @@ test("BC Mesh documents the issue 79 frequency override in both languages", () =
   assert.deepEqual(bcMesh.settings.overrides, {
     radio_preset: "Custom",
     raw_radio: {
-      frequency_mhz: 910.425,
+      frequency_mhz: 909,
       bandwidth_khz: 62.5,
       spreading_factor: 7,
       coding_rate: 5,
@@ -383,7 +383,7 @@ test("BC Mesh documents the issue 79 frequency override in both languages", () =
     "utf8",
   );
   for (const markdown of [britishColumbia, britishColumbiaFr]) {
-    assert.match(markdown, /<h3>BC Mesh<\/h3>[\s\S]*?910\.425 MHz \/ 62\.5 kHz \/ SF7 \/ CR5/);
+    assert.match(markdown, /<h3>BC Mesh<\/h3>[\s\S]*?909 MHz \/ 62\.5 kHz \/ SF7 \/ CR5/);
     assert.match(markdown, /https:\/\/ridgeline\.ve7kod\.ca\/about/);
     assert.doesNotMatch(markdown, /910\.525/);
   }

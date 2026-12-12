@@ -323,8 +323,8 @@ for your passwords, so it can't copy them for you.
 `set radio 910.525,62.5,7,5`
 :   Use the Canada radio settings: 910.525 MHz, 62.5 kHz, spreading factor 7, coding rate 5. Every device nearby has to match.
 
-`set radio 910.425,62.5,7,5`
-:   Use the BC Mesh radio settings: 910.425 MHz, 62.5 kHz, spreading factor 7, coding rate 5. Every device nearby has to match.
+`set radio 909,62.5,7,5`
+:   Use the BC Mesh radio settings: 909 MHz, 62.5 kHz, spreading factor 7, coding rate 5. Every device nearby has to match.
 
     The tool asks which settings to use only where a local group, such as BC
     Mesh in British Columbia, uses its own.

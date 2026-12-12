@@ -354,7 +354,7 @@ passe, donc il ne peut pas les copier pour vous.
 `set radio 910.525,62.5,7,5`
 :   Utilise les réglages radio canadiens : 910,525 MHz, 62,5 kHz, facteur d’étalement 7, taux de codage 5. Tous les appareils des environs doivent avoir les mêmes.
 
-`set radio 910.425,62.5,7,5`
+`set radio 909,62.5,7,5`
 :   Utilise les réglages radio de BC Mesh : 910,425 MHz, 62,5 kHz, facteur d’étalement 7, taux de codage 5. Tous les appareils des environs doivent avoir les mêmes.
 
     L’outil demande quels réglages utiliser seulement là où un groupe local,
