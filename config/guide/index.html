@@ -3799,21 +3799,22 @@ up with the Government of Canada's place search (geo.ca).</p>
 <tr>
 <td>Canada</td>
 <td><code>can</code></td>
-<td>All of Canada. On every list, not used yet</td>
+<td>All of Canada. On every list</td>
 </tr>
 <tr>
 <td>North America</td>
 <td><code>na</code></td>
-<td>Canada and the US. On every list, not used yet</td>
+<td>Canada and the US. On every list</td>
 </tr>
 </tbody>
 </table>
 <p>A Belleville repeater has <code>ytr</code>, <code>on</code>, <code>onqc</code>, <code>can</code> and <code>na</code>. A Halifax repeater
 has <code>yhz</code>, <code>ns</code>, <code>can</code> and <code>na</code>: <code>onqc</code> is only for Ontario and Québec.</p>
 <p><code>can</code> and <code>na</code> are on every list so that Canada-wide or cross-border messages
-can work one day without anyone setting up their repeater again. Don't use them
-on your companion or channels yet: on their own, they don't make a message reach
-another province or country.</p>
+can work without anyone setting up their repeater again. On their own, they
+don't make a message reach another province or country: every repeater along
+the way has to have them. Use them where your community has agreed to; Ontario
+and Québec use <code>onqc</code> instead for now.</p>
 <p><strong>Each label stands alone.</strong> The labels go from small to large, but they don't
 sit inside each other: having <code>on</code> doesn't mean having <code>ytr</code>. Each label has
 to be on the list by itself, which is why the setup tool puts every one that
@@ -4266,13 +4267,18 @@ without a default scope your messages may not reach beyond your own area.</p>
 <strong>Settings → Network Settings → Default Region Scope</strong>. The
 <a href="../../start/companion/#set-your-default-scope">companion guide</a> shows each step
 with screenshots.</p>
-<p><strong>Why <code>onqc</code>?</strong> The default scope is there for direct messages: you can't give
-a single one its own scope. The first one to a contact uses your default scope,
-and the reply that sets up the path uses your contact's (see
-<a href="#route-discovery">How messages find their way between cities</a>). <code>onqc</code> is
-passed on across both provinces, so it works between any two cities there.
-Elsewhere there's no label shared between provinces, so your province's code is
-the widest one in use. Don't use <code>can</code> or <code>na</code> yet.</p>
+<p><strong>Why a wide default scope?</strong> The default scope is there for direct messages:
+you can't give a single one its own scope. The first one to a contact uses your
+default scope, and the reply that sets up the path uses your contact's (see
+<a href="#route-discovery">How messages find their way between cities</a>). So the default
+has to be a label passed on everywhere you want to reach.</p>
+<ul>
+<li><strong>Ontario and Québec:</strong> <code>onqc</code> is passed on across both provinces, so it works
+  between any two cities there.</li>
+<li><strong>Elsewhere:</strong> use what your community has decided on. That's often your
+  province's code, and it can be <code>can</code>, <code>na</code> or another label your mesh has
+  agreed to carry.</li>
+</ul>
 <div class="admonition warning">
 <p class="admonition-title">Then set Public and every other channel to your region</p>
 <p>A channel without its own scope uses your default scope. Your messages can
