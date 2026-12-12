@@ -131,14 +131,14 @@ The screenshots use `onqc`; type your own scope if you're elsewhere.
 
     [![Settings showing onqc as the default region scope and a Settings Saved message](../assets/images/onqc-scopes/companion-06-saved.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-06-saved.webp)
 
-### Keep Public local {#keep-public-local}
+### Keep your channels local {#keep-public-local}
 
-You're not done yet: without its own scope, Public uses your default scope and
-travels far beyond your area.
+You're not done yet: a channel without its own scope uses your default scope
+and travels far beyond your area.
 
 - Find your region code on the [Find your zone](../config/map.md) page.
-- Set Public and your test channels to that code (for example, `yow`). Open the
-  channel, tap **⋮** and choose **Set Region Scope**.
+- Set Public and every other channel to that code (for example, `yow`). Open
+  the channel, tap **⋮** and choose **Set Region Scope**.
   [Scope a channel](../config/guide.md#scope-a-channel) shows each step.
 - **Ontario and Québec:** to talk across both provinces, use the `#onqc`
   channel with the scope `onqc`, not Public.

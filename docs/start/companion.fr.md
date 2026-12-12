@@ -140,14 +140,14 @@ ailleurs.
 
     [![Settings avec onqc comme portée par défaut et le message Settings Saved](../assets/images/onqc-scopes/companion-06-saved.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-06-saved.webp)
 
-### Garder Public local {#keep-public-local}
+### Garder vos canaux locaux {#keep-public-local}
 
-Ce n’est pas fini : sans portée propre, Public utilise votre portée par défaut
+Ce n’est pas fini : un canal sans portée propre utilise votre portée par défaut
 et circule bien au-delà de votre secteur.
 
 - Trouvez le code de votre région sur la page [Trouver votre zone](../config/map.md).
-- Utilisez ce code (par exemple `yow`) pour le canal Public et vos canaux de
-  test. Ouvrez le canal, touchez **⋮** et choisissez **Set Region Scope**.
+- Utilisez ce code (par exemple `yow`) pour le canal Public et tous vos autres
+  canaux. Ouvrez le canal, touchez **⋮** et choisissez **Set Region Scope**.
   [Donner une portée à un canal](../config/guide.md#scope-a-channel) montre
   chaque étape.
 - **Ontario et Québec :** pour échanger avec des gens des deux provinces,
