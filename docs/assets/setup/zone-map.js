@@ -41,6 +41,8 @@
     "card.title": "{code} · {name}",
     "card.where": "{place} · {province}",
     "badge.mesh": "MeshMapper zone",
+    "badge.hold": "Last approved outline",
+    "line.hold": "MeshMapper no longer lists {code}. This map keeps the last approved outline while operators check the change. Confirm the code locally.",
     "badge.starter": "Placeholder",
     "badge.extension": "Placeholder · planning extension",
     "line.mesh": "A published MeshMapper zone. Repeaters and observers here use the code {code}.",
@@ -93,6 +95,8 @@
     "card.title": "{code} · {name}",
     "card.where": "{place} · {province}",
     "badge.mesh": "Zone MeshMapper",
+    "badge.hold": "Dernier tracé approuvé",
+    "line.hold": "MeshMapper ne répertorie plus {code}. La carte conserve le dernier tracé approuvé pendant la vérification. Confirmez le code auprès des opérateurs locaux.",
     "badge.starter": "Zone provisoire",
     "badge.extension": "Zone provisoire · extension proposée",
     "line.mesh": "Une zone MeshMapper publiée. Les répéteurs et les observateurs de cette zone utilisent le code {code}.",
@@ -497,6 +501,7 @@
     var to = links(tag, choice.province, lang);
     var province = provinceName(choice.province);
     var profile = has(data.catalog.profiles, tag) ? data.catalog.profiles[tag] : {};
+    var held = profile.directoryHold === true;
 
     var groupsLine;
     var communities = Array.isArray(profile.communities) ? profile.communities : [];
@@ -515,11 +520,11 @@
     return el("section", { class: "zm-card", "aria-labelledby": "zm-card-title", "data-zone-card": tag, "data-zone-kind": what }, [
       el("h2", { id: "zm-card-title", class: "zm-card__title", tabindex: "-1", text: say("card.title", { code: code, name: zoneName(tag) }) }),
       el("p", { class: "zm-card__where", "data-zone-where": "", text: choice.place ? say("card.where", { place: choice.place, province: province }) : province }),
-      el("p", { class: "zm-card__badge" }, el("span", { class: "zm-badge zm-badge--" + (mesh ? "mesh" : "placeholder"), "data-zone-badge": what, text: say("badge." + what) })),
-      el("p", { class: "zm-card__line", "data-zone-line": "", text: mesh ? say("line.mesh", { code: code }) : say("line.placeholder") }),
+      el("p", { class: "zm-card__badge" }, el("span", { class: "zm-badge zm-badge--" + (mesh && !held ? "mesh" : "placeholder"), "data-zone-badge": what, text: say("badge." + (mesh && held ? "hold" : what)) })),
+      el("p", { class: "zm-card__line", "data-zone-line": "", text: say(held ? "line.hold" : mesh ? "line.mesh" : "line.placeholder", { code: code }) }),
       el("p", { class: "zm-card__actions" }, [
         el("a", { class: "md-button md-button--primary", href: to.setup, "data-zone-setup": "", text: say("action.setup") }),
-        meshmapper ? newTab(say("action.meshmapper"), meshmapper, { class: "md-button", "data-zone-meshmapper": "" }) : null
+        meshmapper && !held ? newTab(say("action.meshmapper"), meshmapper, { class: "md-button", "data-zone-meshmapper": "" }) : null
       ]),
       el("p", { class: "zm-card__tell" }, withLink("tell", to.boundary)),
       el("details", { class: "zm-card__more zm-fold", "data-zone-more": "" }, [

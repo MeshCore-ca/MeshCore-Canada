@@ -2,7 +2,7 @@
 // Fetch a review candidate, never replace the website's approved boundaries.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -72,9 +72,13 @@ export function zoneFeature(zone, data) {
   };
 }
 
-export function verifyDirectoryCoverage(zones, approved, allowRemovals = false) {
+function missingRegions(zones, approved) {
   const returned = new Set(zones.map(zone => zone.code.toLowerCase()));
-  const missing = approved.features.map(feature => feature.properties.tag).filter(tag => !returned.has(tag));
+  return approved.features.map(feature => feature.properties.tag).filter(tag => !returned.has(tag)).sort();
+}
+
+export function verifyDirectoryCoverage(zones, approved, allowRemovals = false) {
+  const missing = missingRegions(zones, approved);
   assert.ok(allowRemovals || !missing.length,
     "Directory omits approved regions: " + missing.join(", ") +
     ". Confirm Canada-wide key access; use --allow-region-removals only after reviewing actual removals.");
@@ -170,6 +174,17 @@ async function main() {
     const directory = await requestJson(directoryUrl, cache);
     const zones = canadianZones(directory), features = [];
     const approved = JSON.parse(await readFile("docs/assets/regions/meshmapper-iata-boundaries.geojson", "utf8"));
+    const review = process.argv.includes("--review-missing");
+    if (review) {
+      const missing = missingRegions(zones, approved);
+      if (missing.length) {
+        // A regional key can look like a removal. Never produce a partial candidate.
+        await saveJson(resolve(dirname(output), "coverage.json"), { missing });
+        console.log("::warning::Approved zones missing from the API directory: " + missing.join(", ") + ". Holding the approved map for review.");
+        if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, "coverage=review\n");
+        return;
+      }
+    }
     verifyDirectoryCoverage(zones, approved, process.argv.includes("--allow-region-removals"));
     for (const zone of zones) {
       const url = new URL("get_geojson.php", siteUrl(zone.url)).href;
@@ -187,6 +202,7 @@ async function main() {
       featureCount: features.length, features,
     });
     console.log("Wrote " + features.length + " Canadian regions to " + output);
+    if (review && process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, "coverage=complete\n");
   } finally {
     // Retain private parsed data and cooldowns even if a later endpoint fails. Never publish this cache.
     await saveJson(cachePath, cache);

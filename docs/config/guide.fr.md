@@ -125,8 +125,8 @@ Les mêmes codes courts apparaissent à deux endroits :
 - **Sur un répéteur, les étiquettes qu’il relaie sont ses régions**, gardées
   dans sa liste de régions.
 
-Une région, c’est aussi le secteur que dessert un répéteur. Les régions portent
-le nom du code d’aéroport le plus proche : Belleville est dans `ytr`, Quinte
+Une région, c’est aussi le secteur que dessert un répéteur. Utilisez le code de la
+carte, pas celui de l’aéroport le plus proche : Belleville est dans `ytr`, Quinte
 West. La région d’un répéteur décide quels messages il relaie.
 
 ### Quelle est ma région?
@@ -143,6 +143,11 @@ recherche de lieux du gouvernement du Canada (geo.ca).
   ou des coordonnées règlent la question.
 - **Les villes d’une même région partagent son code.** Ottawa et Gatineau sont
   toutes deux dans `yow`.
+- **Laval et les Laurentides :** Laval, Blainville et Saint-Jérôme se trouvent
+  dans `yul` sur la carte actuelle. Plus à l’ouest, `yul` et `yow` se chevauchent
+  par endroits. Vérifiez l’emplacement dans [Trouver votre zone](map.md) et
+  consultez les opérateurs locaux si deux choix s’affichent. Les anciennes
+  régions `mtl` et `laur` ne déterminent plus la portée.
 - **Aucune zone pour votre secteur?** [MeshMapper](https://meshmapper.net/),
   la carte communautaire qui dessine le secteur de chaque région, ne couvre pas
   tout. La page Trouver votre zone montre alors plutôt une
@@ -354,11 +359,17 @@ passe, donc il ne peut pas les copier pour vous.
 `set radio 910.525,62.5,7,5`
 :   Utilise les réglages radio canadiens : 910,525 MHz, 62,5 kHz, facteur d’étalement 7, taux de codage 5. Tous les appareils des environs doivent avoir les mêmes.
 
-`set radio 910.425,62.5,7,5`
-:   Utilise les réglages radio de BC Mesh : 910,425 MHz, 62,5 kHz, facteur d’étalement 7, taux de codage 5. Tous les appareils des environs doivent avoir les mêmes.
+`set radio 909,62.5,7,5`
+:   Utilise les réglages radio de BC Mesh : 909 MHz, 62,5 kHz, facteur d’étalement 7, taux de codage 5. Tous les appareils des environs doivent avoir les mêmes.
 
-    L’outil demande quels réglages utiliser seulement là où un groupe local,
-    comme BC Mesh en Colombie-Britannique, a les siens.
+    [BC Mesh](../provinces/british-columbia.md#community-bc-mesh) utilise
+    909,000 MHz dans le Lower Mainland et sur l’île de Vancouver. Confirmez
+    le réseau que vous souhaitez rejoindre avant de modifier votre radio.
+
+`set radio 904.2,500,10,8`
+:   [NL Mesh](../provinces/newfoundland-and-labrador.md#community-nl-mesh)
+    propose ces réglages pour son groupe dans la région de St. John’s. Ne les
+    choisissez que pour rejoindre ce groupe. Le préréglage Canada reste disponible.
 
 Quand vous envoyez les commandes depuis votre téléphone, la ligne radio est
 retirée : changer les réglages radio depuis votre téléphone couperait la
@@ -391,13 +402,18 @@ connexion que vous utilisez.
 
 ### Réglages de MeshCore Canada
 
-L’outil donne ces réglages à chaque répéteur, pour que les répéteurs du
-réseau se comportent tous de la même façon. Une *annonce* (advert) est la façon
-dont un appareil signale aux autres qu’il existe. Ces réglages s’enregistrent
-d’eux-mêmes.
+Une *annonce* (advert) signale la présence d’un appareil. La taille du hachage
+ne concerne que les annonces du répéteur, pas les messages qu’il relaie.
+Ces réglages s’enregistrent automatiquement.
 
 `set path.hash.mode 2`
-:   Utilise des identifiants de répéteur plus longs (3 octets) dans la liste des répéteurs par lesquels un message est passé, pour que moins de répéteurs partagent le même identifiant.
+:   Utilise des identifiants de 3 octets pour les annonces du répéteur (réglage canadien par défaut).
+
+`set path.hash.mode 1`
+:   Utilise des identifiants de 2 octets pour les annonces du répéteur, comme le propose NL Mesh.
+
+    Lors d’une reconfiguration par téléphone dans une zone où la taille du hachage
+    varie selon le groupe, l’outil conserve le réglage actuel.
 
 `set advert.interval 240`
 :   S’annonce toutes les 4 heures aux répéteurs qui l’entendent directement.

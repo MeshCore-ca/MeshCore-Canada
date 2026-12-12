@@ -21,6 +21,11 @@ que MeshMapper. Demandez les nouvelles zones et les changements de limites dans
 MeshMapper pour garder les deux outils cohérents. L’ancien éditeur fondé sur les
 secteurs de recensement est retiré.
 
+Pour Laval et les Laurentides, [vérifiez l’emplacement exact](../map.md).
+Les anciennes étiquettes de recensement `mtl` et `laur` ne correspondent pas à
+deux zones IATA distinctes. En cas de chevauchement, consultez les opérateurs
+locaux avant de choisir une portée.
+
 Pour les [régions initiales de MeshCore Canada](../guide.md#starter-regions),
 [envoyez une proposition communautaire](../../submit-idea.md). Ces ajouts sont
 identifiés séparément et ne modifient pas les zones publiées par MeshMapper.

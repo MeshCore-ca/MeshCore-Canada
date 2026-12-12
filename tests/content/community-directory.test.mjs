@@ -12,8 +12,8 @@ const data = JSON.parse(
 const provinceDir = join(root, "docs", "provinces");
 
 const expectedCommunities = new Map([
-  ["bc-mesh", ["https://ridgeline.ve7kod.ca/about"]],
-  ["salish-mesh", ["https://salishmesh.net/"]],
+  ["bc-mesh", ["https://ridgeline.ve7kod.ca/settings"]],
+  ["salish-mesh", [null]],
   [
     "alberta-meshcore-networks",
     [
@@ -116,6 +116,7 @@ const expectedCommunities = new Map([
     ["https://www.facebook.com/groups/613466831163684"],
   ],
   ["lunenburg-county-mesh", ["http://www.lunenburgcountymesh.ca"]],
+  ["nl-mesh", ["https://web.libera.chat/#nlmesh", "https://github.com/MeshCore-ca/MeshCore-Canada/issues/124"]],
 ]);
 
 function normalize(value) {
@@ -360,18 +361,18 @@ test("all listings inherit the three-byte Canada baseline", () => {
   );
 });
 
-test("BC Mesh documents the issue 79 frequency override in both languages", () => {
+test("coastal BC uses the reviewed 909 MHz profile without inferring another group's settings", () => {
   const bcMesh = data.communities.find((community) => community.id === "bc-mesh");
   assert.deepEqual(bcMesh.settings.overrides, {
     radio_preset: "Custom",
     raw_radio: {
-      frequency_mhz: 910.425,
+      frequency_mhz: 909,
       bandwidth_khz: 62.5,
       spreading_factor: 7,
       coding_rate: 5,
     },
   });
-  assert.equal(bcMesh.contacts[0].url, "https://ridgeline.ve7kod.ca/about");
+  assert.equal(bcMesh.contacts[0].url, "https://ridgeline.ve7kod.ca/settings");
   assert.equal(bcMesh.contacts[0].health, "verified");
 
   const britishColumbia = readFileSync(
@@ -383,9 +384,26 @@ test("BC Mesh documents the issue 79 frequency override in both languages", () =
     "utf8",
   );
   for (const markdown of [britishColumbia, britishColumbiaFr]) {
-    assert.match(markdown, /<h3>BC Mesh<\/h3>[\s\S]*?910\.425 MHz \/ 62\.5 kHz \/ SF7 \/ CR5/);
-    assert.match(markdown, /https:\/\/ridgeline\.ve7kod\.ca\/about/);
-    assert.doesNotMatch(markdown, /910\.525/);
+    assert.match(markdown, /<h3>BC Mesh<\/h3>[\s\S]*?909\.000 MHz \/ 62\.5 kHz \/ SF7 \/ CR5/);
+    assert.match(markdown, /https:\/\/ridgeline\.ve7kod\.ca\/settings/);
+    assert.doesNotMatch(markdown, /910\.425|910\.525/);
+    assert.doesNotMatch(markdown.split("<h3>Salish Mesh</h3>")[1], /909\.000 MHz/);
+  }
+});
+
+test("NL Mesh is a forming local option, searchable by town and YYT in both languages", () => {
+  for (const query of ["Paradise", "YYT", "Octagon Pond"]) assert.deepEqual(idsMatching(query), ["nl-mesh"]);
+  for (const suffix of [".md", ".fr.md"]) {
+    for (const name of ["index", "newfoundland-and-labrador"]) {
+      const page = readFileSync(join(provinceDir, name + suffix), "utf8");
+      const card = page.match(/<article [^>]*id="(?:directory|community)-nl-mesh"[\s\S]*?<\/article>/)?.[0];
+      assert.ok(card);
+      assert.match(card, /data-status="forming"/);
+      assert.match(card, /904\.2 MHz \/ 500 kHz \/ SF10 \/ CR8/);
+      assert.ok(card.includes(suffix === ".fr.md" ? "2 octets" : "2-byte"));
+      assert.match(card, /nl\.mesh .*protonmail/);
+      assert.match(card, /https:\/\/web\.libera\.chat\/#nlmesh/);
+    }
   }
 });
 

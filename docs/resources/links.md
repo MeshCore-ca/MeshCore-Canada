@@ -42,6 +42,12 @@ These open sites outside meshcore.ca.
 | [USB configuration](https://config.meshcore.io/){ target="_blank" rel="noopener" } | Configure a repeater or room server over USB. |
 | [Web app](https://app.meshcore.nz/){ target="_blank" rel="noopener" } | Use MeshCore with a companion from your browser. |
 
+## Community projects
+
+| Resource | Use |
+|---|---|
+| [Community apps](https://github.com/samuk/awesome-meshcore){ target="_blank" rel="noopener" } | Browse a community-maintained list of MeshCore clients, maps, bots and observer tools. |
+
 ## Radio and regulatory references { #radio-and-regulatory-references }
 
 | Organization | Use |

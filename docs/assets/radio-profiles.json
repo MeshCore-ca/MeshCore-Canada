@@ -16,12 +16,26 @@
     "name": "BC Mesh",
     "name_fr": "BC Mesh",
     "radio": {
-      "frequency_mhz": 910.425,
+      "frequency_mhz": 909.0,
       "bandwidth_khz": 62.5,
       "spreading_factor": 7,
       "coding_rate": 5
     },
     "route": "provinces/british-columbia/#community-bc-mesh",
-    "reviewed": "2026-08-29"
+    "reviewed": "2026-12-11"
+  },
+  {
+    "id": "nl-mesh",
+    "name": "NL Mesh",
+    "name_fr": "NL Mesh",
+    "radio": {
+      "frequency_mhz": 904.2,
+      "bandwidth_khz": 500,
+      "spreading_factor": 10,
+      "coding_rate": 8
+    },
+    "path_hash_mode": "2-byte",
+    "route": "provinces/newfoundland-and-labrador/#community-nl-mesh",
+    "reviewed": "2026-12-11"
   }
 ]

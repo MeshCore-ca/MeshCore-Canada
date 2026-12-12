@@ -40,18 +40,28 @@ jobs:
       # Authenticated parsed responses must not enter the shared Actions cache.
       # A nightly cold fetch is about 36 reads, far below the key's daily budget.
       - name: Fetch the official zones API
+        id: fetch
         env:
           MESHMAPPER_API_KEY: ${{ secrets.MESHMAPPER_API_KEY }}
-        run: node scripts/fetch-meshmapper-regions.mjs .tmp/meshmapper-review/candidate.geojson
+        run: node scripts/fetch-meshmapper-regions.mjs .tmp/meshmapper-review/candidate.geojson --review-missing
+      - name: Report missing zones without changing the map
+        if: steps.fetch.outputs.coverage == 'review'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/check-meshmapper-changes.mjs --directory-report .tmp/meshmapper-review/coverage.json --publish-issue
       - name: Check candidate geometry
+        if: steps.fetch.outputs.coverage == 'complete'
         run: python scripts/check-meshmapper-geometry.py .tmp/meshmapper-review/candidate.geojson .tmp/meshmapper-review/geometry.json
       # Measure against the map from the last commit a person made to it, not last
       # night's automatic one, so small changes cannot add up without review.
       - name: Find the last map a person approved
+        if: steps.fetch.outputs.coverage == 'complete'
         run: |
           set -euo pipefail
+          # Drain the history so git log cannot get SIGPIPE under pipefail.
           reviewed="$(git log --format='%H %ae' -- docs/assets/regions/iata-boundaries.geojson |
-            awk '$2 != "41898282+github-actions[bot]@users.noreply.github.com" { print $1; exit }')"
+            awk '!found && $2 != "41898282+github-actions[bot]@users.noreply.github.com" { print $1; found = 1 }')"
+          test -n "$reviewed" || { echo "No human-reviewed map commit found." >&2; exit 1; }
           echo "Last approved map: $reviewed"
           git show "$reviewed:docs/assets/regions/iata-boundaries.geojson" > .tmp/meshmapper-review/reviewed-map.geojson
       # Simple changes (no new or removed zones, valid geometry, only boundaries,
@@ -59,6 +69,7 @@ jobs:
       # its old outline since that map) are published. Anything else waits for a person.
       - name: Decide whether to publish
         id: decide
+        if: steps.fetch.outputs.coverage == 'complete'
         env:
           PYTHON: python
         run: node scripts/promote-meshmapper-snapshot.mjs .tmp/meshmapper-review/candidate.geojson --auto --baseline .tmp/meshmapper-review/reviewed-map.geojson
@@ -86,6 +97,7 @@ jobs:
           # A token push (unlike GITHUB_TOKEN) starts the normal CI, which must pass before meshcore.ca updates.
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $push_auth" push origin HEAD:main
       - name: Prepare, update or close the review issue
+        if: steps.fetch.outputs.coverage == 'complete'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/check-meshmapper-changes.mjs .tmp/meshmapper-review/candidate.geojson --geometry-report .tmp/meshmapper-review/geometry.json --auto-report .tmp/meshmapper-review/auto.json --publish-issue

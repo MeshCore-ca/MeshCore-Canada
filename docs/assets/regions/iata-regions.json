@@ -2740,7 +2740,28 @@
         "checkedAt": null,
         "evidence": null
       },
-      "communities": []
+      "communities": [
+        {
+          "id": "bc-mesh",
+          "name": "BC Mesh",
+          "nameFr": "BC Mesh",
+          "route": "/provinces/british-columbia/#community-bc-mesh",
+          "override": true,
+          "settings": {
+            "inherit_national": true,
+            "overrides": {
+              "radio_preset": "Custom",
+              "raw_radio": {
+                "frequency_mhz": 909,
+                "bandwidth_khz": 62.5,
+                "spreading_factor": 7,
+                "coding_rate": 5
+              }
+            }
+          },
+          "listingReviewed": "2026-12-11"
+        }
+      ]
     },
     "ycd": {
       "maintainer": null,
@@ -2754,7 +2775,28 @@
         "checkedAt": null,
         "evidence": null
       },
-      "communities": []
+      "communities": [
+        {
+          "id": "bc-mesh",
+          "name": "BC Mesh",
+          "nameFr": "BC Mesh",
+          "route": "/provinces/british-columbia/#community-bc-mesh",
+          "override": true,
+          "settings": {
+            "inherit_national": true,
+            "overrides": {
+              "radio_preset": "Custom",
+              "raw_radio": {
+                "frequency_mhz": 909,
+                "bandwidth_khz": 62.5,
+                "spreading_factor": 7,
+                "coding_rate": 5
+              }
+            }
+          },
+          "listingReviewed": "2026-12-11"
+        }
+      ]
     },
     "yeg": {
       "maintainer": null,
@@ -3088,7 +3130,28 @@
         "checkedAt": null,
         "evidence": null
       },
-      "communities": []
+      "communities": [
+        {
+          "id": "bc-mesh",
+          "name": "BC Mesh",
+          "nameFr": "BC Mesh",
+          "route": "/provinces/british-columbia/#community-bc-mesh",
+          "override": true,
+          "settings": {
+            "inherit_national": true,
+            "overrides": {
+              "radio_preset": "Custom",
+              "raw_radio": {
+                "frequency_mhz": 909,
+                "bandwidth_khz": 62.5,
+                "spreading_factor": 7,
+                "coding_rate": 5
+              }
+            }
+          },
+          "listingReviewed": "2026-12-11"
+        }
+      ]
     },
     "yqt": {
       "maintainer": null,
@@ -3116,7 +3179,8 @@
         "checkedAt": null,
         "evidence": null
       },
-      "communities": []
+      "communities": [],
+      "directoryHold": true
     },
     "yse": {
       "maintainer": null,
@@ -3294,20 +3358,20 @@
           "name": "BC Mesh",
           "nameFr": "BC Mesh",
           "route": "/provinces/british-columbia/#community-bc-mesh",
-          "override": false,
+          "override": true,
           "settings": {
             "inherit_national": true,
             "overrides": {
               "radio_preset": "Custom",
               "raw_radio": {
-                "frequency_mhz": 910.425,
+                "frequency_mhz": 909,
                 "bandwidth_khz": 62.5,
                 "spreading_factor": 7,
                 "coding_rate": 5
               }
             }
           },
-          "listingReviewed": "2026-08-29"
+          "listingReviewed": "2026-12-11"
         },
         {
           "id": "salish-mesh",
@@ -3390,7 +3454,28 @@
         "checkedAt": null,
         "evidence": null
       },
-      "communities": []
+      "communities": [
+        {
+          "id": "bc-mesh",
+          "name": "BC Mesh",
+          "nameFr": "BC Mesh",
+          "route": "/provinces/british-columbia/#community-bc-mesh",
+          "override": true,
+          "settings": {
+            "inherit_national": true,
+            "overrides": {
+              "radio_preset": "Custom",
+              "raw_radio": {
+                "frequency_mhz": 909,
+                "bandwidth_khz": 62.5,
+                "spreading_factor": 7,
+                "coding_rate": 5
+              }
+            }
+          },
+          "listingReviewed": "2026-12-11"
+        }
+      ]
     },
     "yyb": {
       "maintainer": null,
@@ -3499,20 +3584,20 @@
           "name": "BC Mesh",
           "nameFr": "BC Mesh",
           "route": "/provinces/british-columbia/#community-bc-mesh",
-          "override": false,
+          "override": true,
           "settings": {
             "inherit_national": true,
             "overrides": {
               "radio_preset": "Custom",
               "raw_radio": {
-                "frequency_mhz": 910.425,
+                "frequency_mhz": 909,
                 "bandwidth_khz": 62.5,
                 "spreading_factor": 7,
                 "coding_rate": 5
               }
             }
           },
-          "listingReviewed": "2026-08-29"
+          "listingReviewed": "2026-12-11"
         },
         {
           "id": "salish-mesh",
@@ -3595,7 +3680,29 @@
         "checkedAt": null,
         "evidence": null
       },
-      "communities": []
+      "communities": [
+        {
+          "id": "nl-mesh",
+          "name": "NL Mesh",
+          "nameFr": "NL Mesh",
+          "route": "/provinces/newfoundland-and-labrador/#community-nl-mesh",
+          "override": true,
+          "settings": {
+            "inherit_national": true,
+            "overrides": {
+              "radio_preset": "Custom",
+              "raw_radio": {
+                "frequency_mhz": 904.2,
+                "bandwidth_khz": 500,
+                "spreading_factor": 10,
+                "coding_rate": 8
+              },
+              "path_hash_mode": "2-byte"
+            }
+          },
+          "listingReviewed": "2026-12-11"
+        }
+      ]
     },
     "yyr": {
       "maintainer": null,

@@ -118,8 +118,8 @@ The same short codes show up in two places:
 - **On a repeater, the labels it passes on are its regions**, kept in its
   region list.
 
-A region is also the area a repeater serves. Regions are named after the
-nearest airport code: Belleville is in `ytr`, Quinte West. A repeater's region
+A region is also the area a repeater serves. Use the code on the zone map,
+not the nearest airport: Belleville is in `ytr`, Quinte West. A repeater's region
 decides which messages it passes on.
 
 ### Which region is mine?
@@ -134,6 +134,11 @@ up with the Government of Canada's place search (geo.ca).
   repeater `yow` and `qc`. A street address or coordinates settle it.
 - **Towns in the same region share its code.** Ottawa and Gatineau are both
   `yow`.
+- **Laval and the Laurentides:** Laval, Blainville and Saint-Jérôme are in
+  `yul` on the current map. Farther west, `yul` and `yow` overlap in places.
+  Check the actual site in [Find your zone](map.md) and confirm with local
+  operators if you see two choices. The old `mtl` and `laur` areas no longer
+  determine the scope.
 - **No zone for your area?** [MeshMapper](https://meshmapper.net/), the
   community map that draws each region's area, doesn't cover everywhere. The Find
   your zone page then shows a MeshCore Canada [starter region](#starter-regions)
@@ -323,11 +328,17 @@ for your passwords, so it can't copy them for you.
 `set radio 910.525,62.5,7,5`
 :   Use the Canada radio settings: 910.525 MHz, 62.5 kHz, spreading factor 7, coding rate 5. Every device nearby has to match.
 
-`set radio 910.425,62.5,7,5`
-:   Use the BC Mesh radio settings: 910.425 MHz, 62.5 kHz, spreading factor 7, coding rate 5. Every device nearby has to match.
+`set radio 909,62.5,7,5`
+:   Use the BC Mesh radio settings: 909 MHz, 62.5 kHz, spreading factor 7, coding rate 5. Every device nearby has to match.
 
-    The tool asks which settings to use only where a local group, such as BC
-    Mesh in British Columbia, uses its own.
+    [BC Mesh](../provinces/british-columbia.md#community-bc-mesh) uses 909.000 MHz
+    on the Lower Mainland and Vancouver Island. Confirm which network you want
+    to join before changing your radio.
+
+`set radio 904.2,500,10,8`
+:   [NL Mesh](../provinces/newfoundland-and-labrador.md#community-nl-mesh)
+    proposes these settings for its group in the St. John's area. Choose them
+    only if you're joining that group. The Canada preset is still available.
 
 When you send the commands from your phone, the radio line is left out:
 changing the radio settings from your phone would cut off the connection you're
@@ -358,12 +369,18 @@ using.
 
 ### MeshCore Canada settings
 
-The tool gives these settings to every repeater, so repeaters across the mesh behave
-the same way. An *announcement* (advert) is how a device tells others it exists.
+An *announcement* (advert) is how a device tells others it exists. The path
+hash setting affects your repeater's own adverts, not which messages it forwards.
 These save by themselves.
 
 `set path.hash.mode 2`
-:   Use longer repeater IDs (3 bytes) in the list of repeaters a message went through, so fewer repeaters share an ID.
+:   Use 3-byte repeater IDs for this repeater's own adverts (Canada default).
+
+`set path.hash.mode 1`
+:   Use 2-byte repeater IDs for this repeater's own adverts, as proposed by NL Mesh.
+
+    When reconfiguring by phone in a zone with different local hash settings,
+    the tool leaves the existing hash setting alone.
 
 `set advert.interval 240`
 :   Announce itself to repeaters in direct range every 4 hours.

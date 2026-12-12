@@ -36,7 +36,7 @@ Filtrez la liste par communauté ou province, ou cherchez votre ville pour trouv
   <div class="mc-directory-actions"><button class="md-button md-button--primary" type="submit" data-community-locate>Trouver à proximité</button>
   <button class="md-button" type="button" data-community-clear>Effacer</button></div>
   <output class="mc-directory-tools__count" data-community-count aria-live="polite">
-    25 communautés affichées
+    26 communautés affichées
   </output>
   <div class="mc-directory-lookup" data-community-lookup role="status" aria-live="polite"></div>
   <div class="mc-directory-choices" data-community-choices hidden></div>
@@ -54,26 +54,27 @@ Filtrez la liste par communauté ou province, ou cherchez votre ville pour trouv
 ## Communautés
 
 <div class="mc-community-grid" data-community-results>
-<article class="mc-community-card" id="directory-bc-mesh" data-community-card data-community-status="active" data-community-override="true" data-community-search="bc mesh lower mainland and vancouver island lower mainland et ile de vancouver bc british columbia colombie-britannique lower mainland vancouver island vancouver ridgeline custom 910.425 mhz / 62.5 khz / sf7 / cr5" data-community-points="[{&quot;label&quot;:&quot;Metro Vancouver&quot;,&quot;lat&quot;:49.28173,&quot;lon&quot;:-123.11928},{&quot;label&quot;:&quot;Capital / Victoria&quot;,&quot;lat&quot;:48.43719,&quot;lon&quot;:-123.361624}]">
+<article class="mc-community-card" id="directory-bc-mesh" data-community-card data-community-status="active" data-community-override="true" data-community-search="bc mesh lower mainland and vancouver island lower mainland et ile de vancouver bc british columbia colombie-britannique lower mainland vancouver island vancouver abbotsford victoria nanaimo courtenay campbell river ridgeline swbc yvr yxx yyj ycd yqq ybl for the coastal bc network, choose bc mesh, not the canada preset. the frequency changed on october 1, 2026. pour le reseau cotier de la colombie-britannique, choisissez bc mesh plutot que le prereglage canada. la frequence a change le 1er octobre 2026. custom 909.000 mhz / 62.5 khz / sf7 / cr5" data-community-points="[{&quot;label&quot;:&quot;Metro Vancouver&quot;,&quot;lat&quot;:49.28173,&quot;lon&quot;:-123.11928},{&quot;label&quot;:&quot;Capital / Victoria&quot;,&quot;lat&quot;:48.43719,&quot;lon&quot;:-123.361624},{&quot;label&quot;:&quot;Abbotsford&quot;,&quot;lat&quot;:49.023309,&quot;lon&quot;:-122.368297},{&quot;label&quot;:&quot;Nanaimo&quot;,&quot;lat&quot;:49.164167,&quot;lon&quot;:-123.936389},{&quot;label&quot;:&quot;Courtenay&quot;,&quot;lat&quot;:49.671948,&quot;lon&quot;:-125.016697},{&quot;label&quot;:&quot;Campbell River&quot;,&quot;lat&quot;:49.99008,&quot;lon&quot;:-125.26207}]">
 <div class="mc-community-card__header">
 <h3><a href="british-columbia/#community-bc-mesh">BC Mesh</a></h3>
 <span class="mc-community-status" data-status="active">Active</span>
 </div>
 <p class="mc-community-area">Lower Mainland et île de Vancouver</p>
-<p><strong>Réglages radio :</strong> Réglages locaux différents — Préréglage radio : <code>Custom</code>; Valeurs radio brutes : <code>910.425 MHz / 62.5 kHz / SF7 / CR5</code></p>
+<p class="mc-community-summary">Pour le réseau côtier de la Colombie-Britannique, choisissez BC Mesh plutôt que le préréglage Canada. La fréquence a changé le 1er octobre 2026.</p>
+<p><strong>Réglages radio :</strong> Réglages locaux différents — Préréglage radio : <code>Custom</code>; Valeurs radio brutes : <code>909.000 MHz / 62.5 kHz / SF7 / CR5</code></p>
 <ul class="mc-community-contacts">
-<li><a href="https://ridgeline.ve7kod.ca/about" rel="noopener">Carte et outils du réseau Ridgeline</a></li>
+<li><a href="https://ridgeline.ve7kod.ca/settings" rel="noopener">Réglages de BC Mesh sur Ridgeline</a></li>
 </ul>
 <p class="mc-community-card__action"><a href="british-columbia/#community-bc-mesh">Plus de détails</a></p>
 </article>
-<article class="mc-community-card" id="directory-salish-mesh" data-community-card data-community-status="active" data-community-override="false" data-community-search="salish mesh salish sea and surrounding area mer des salish et environs bc british columbia colombie-britannique salish sea" data-community-points="[{&quot;label&quot;:&quot;Metro Vancouver&quot;,&quot;lat&quot;:49.28173,&quot;lon&quot;:-123.11928},{&quot;label&quot;:&quot;Capital / Victoria&quot;,&quot;lat&quot;:48.43719,&quot;lon&quot;:-123.361624}]">
+<article class="mc-community-card" id="directory-salish-mesh" data-community-card data-community-status="active" data-community-override="false" data-community-search="salish mesh salish sea and surrounding area mer des salish et environs bc british columbia colombie-britannique salish sea confirm the current channel with salish mesh operators. the coastal frequency change listed under bc mesh is not confirmed for this group. confirmez le canal actuel aupres des operateurs de salish mesh. le changement de frequence du reseau cotier bc mesh n’est pas confirme pour ce groupe." data-community-points="[{&quot;label&quot;:&quot;Metro Vancouver&quot;,&quot;lat&quot;:49.28173,&quot;lon&quot;:-123.11928},{&quot;label&quot;:&quot;Capital / Victoria&quot;,&quot;lat&quot;:48.43719,&quot;lon&quot;:-123.361624}]">
 <div class="mc-community-card__header">
 <h3><a href="british-columbia/#community-salish-mesh">Salish Mesh</a></h3>
 <span class="mc-community-status" data-status="active">Active</span>
 </div>
 <p class="mc-community-area">Mer des Salish et environs</p>
+<p class="mc-community-summary">Confirmez le canal actuel auprès des opérateurs de Salish Mesh. Le changement de fréquence du réseau côtier BC Mesh n’est pas confirmé pour ce groupe.</p>
 <ul class="mc-community-contacts">
-<li><a href="https://salishmesh.net/" rel="noopener">Site Web de Salish Mesh</a></li>
 </ul>
 <p class="mc-community-card__action"><a href="british-columbia/#community-salish-mesh">Plus de détails</a></p>
 </article>
@@ -346,6 +347,20 @@ Filtrez la liste par communauté ou province, ou cherchez votre ville pour trouv
 </ul>
 <p class="mc-community-card__action"><a href="nova-scotia/#community-lunenburg-county-mesh">Plus de détails</a></p>
 </article>
+<article class="mc-community-card" id="directory-nl-mesh" data-community-card data-community-status="forming" data-community-override="true" data-community-search="nl mesh st. john&#x27;s metro area, including paradise and octagon pond region de st. john’s, y compris paradise et octagon pond nl newfoundland and labrador terre-neuve-et-labrador newfoundland labrador st. john&#x27;s paradise octagon pond yyt st johns volunteers welcome. these are the group&#x27;s proposed settings, not a province-wide change. email nl.mesh at protonmail dot com or join #nlmesh on irc.libera.chat. benevoles recherches. ces reglages sont proposes par le groupe et ne s’appliquent pas a toute la province. ecrivez a nl.mesh (arobase) protonmail (point) com ou rejoignez #nlmesh sur irc.libera.chat. custom 904.2 mhz / 500 khz / sf10 / cr8" data-community-points="[{&quot;label&quot;:&quot;St. John&#x27;s&quot;,&quot;lat&quot;:47.5605,&quot;lon&quot;:-52.7128}]">
+<div class="mc-community-card__header">
+<h3><a href="newfoundland-and-labrador/#community-nl-mesh">NL Mesh</a></h3>
+<span class="mc-community-status" data-status="forming">En formation</span>
+</div>
+<p class="mc-community-area">Région de St. John’s, y compris Paradise et Octagon Pond</p>
+<p class="mc-community-summary">Bénévoles recherchés. Ces réglages sont proposés par le groupe et ne s’appliquent pas à toute la province. Écrivez à nl.mesh (arobase) protonmail (point) com ou rejoignez #nlmesh sur irc.libera.chat.</p>
+<p><strong>Réglages radio :</strong> Réglages locaux différents — Préréglage radio : <code>Custom</code>; Valeurs radio brutes : <code>904.2 MHz / 500 kHz / SF10 / CR8</code>; Mode de hachage des parcours : <strong>2 octets</strong></p>
+<ul class="mc-community-contacts">
+<li><a href="https://web.libera.chat/#nlmesh" rel="noopener">Rejoindre #nlmesh sur Libera.Chat</a></li>
+<li><a href="https://github.com/MeshCore-ca/MeshCore-Canada/issues/124" rel="noopener">Annonce et réglages de NL Mesh</a></li>
+</ul>
+<p class="mc-community-card__action"><a href="newfoundland-and-labrador/#community-nl-mesh">Plus de détails</a></p>
+</article>
 </div>
 
 ## Réglages par défaut du Canada { #canada-baseline }
@@ -415,7 +430,7 @@ ne peuvent pas relayer les parcours multioctets.
 </article>
 <article class="mc-province-card">
 <h3><a href="newfoundland-and-labrador/">Terre-Neuve-et-Labrador</a></h3>
-<p>Aucune fiche</p>
+<p>1 en formation</p>
 </article>
 <article class="mc-province-card">
 <h3><a href="territories/">Territoires</a></h3>

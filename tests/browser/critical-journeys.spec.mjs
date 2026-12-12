@@ -315,12 +315,12 @@ test("BC Mesh's local frequency is searchable in both directories", async ({ pag
     ["/fr/provinces/", "1 communauté affichée"]
   ]) {
     await page.goto(siteRoute(route));
-    await page.locator("#community-search").fill("910.425");
+    await page.locator("#community-search").fill("909.000");
     await expect(page.locator("[data-community-count]")).toHaveText(count);
     const result = page.locator("[data-community-card]:visible");
     await expect(result).toHaveCount(1);
     await expect(result).toContainText("BC Mesh");
-    await expect(result).toContainText("910.425 MHz / 62.5 kHz / SF7 / CR5");
+    await expect(result).toContainText("909.000 MHz / 62.5 kHz / SF7 / CR5");
   }
 });
 

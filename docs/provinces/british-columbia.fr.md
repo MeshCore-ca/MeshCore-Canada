@@ -40,9 +40,10 @@ sauf si une fiche indique des réglages locaux différents.
 <span class="mc-community-status" data-status="active">Active</span>
 </div>
 <p class="mc-community-area">Lower Mainland et île de Vancouver</p>
+<p class="mc-community-summary">Pour le réseau côtier de la Colombie-Britannique, choisissez BC Mesh plutôt que le préréglage Canada. La fréquence a changé le 1er octobre 2026.</p>
 <dl class="mc-community-facts">
 <div><dt>Réglages radio</dt>
-<dd>Préréglage radio : <code>Custom</code>; Valeurs radio brutes : <code>910.425 MHz / 62.5 kHz / SF7 / CR5</code></dd></div>
+<dd>Préréglage radio : <code>Custom</code>; Valeurs radio brutes : <code>909.000 MHz / 62.5 kHz / SF7 / CR5</code></dd></div>
 </dl>
 <div class="mc-community-override" role="note">
 <strong>Réglages locaux différents</strong>
@@ -50,7 +51,7 @@ sauf si une fiche indique des réglages locaux différents.
 </div>
 <h4>Coordonnées</h4>
 <ul class="mc-community-contacts">
-<li><strong>Site Web :</strong> <a href="https://ridgeline.ve7kod.ca/about" rel="noopener">Carte et outils du réseau Ridgeline</a></li>
+<li><strong>Site Web :</strong> <a href="https://ridgeline.ve7kod.ca/settings" rel="noopener">Réglages de BC Mesh sur Ridgeline</a></li>
 </ul>
 <p class="mc-community-card__action"><a href="../../submit-idea/?community=bc-mesh&amp;source_page=https%3A%2F%2Fmeshcore.ca%2Ffr%2Fprovinces%2Fbritish-columbia%2F%23community-bc-mesh"><small>Mettre cette fiche à jour</small></a></p>
 </article>
@@ -60,9 +61,10 @@ sauf si une fiche indique des réglages locaux différents.
 <span class="mc-community-status" data-status="active">Active</span>
 </div>
 <p class="mc-community-area">Mer des Salish et environs</p>
+<p class="mc-community-summary">Confirmez le canal actuel auprès des opérateurs de Salish Mesh. Le changement de fréquence du réseau côtier BC Mesh n’est pas confirmé pour ce groupe.</p>
 <h4>Coordonnées</h4>
 <ul class="mc-community-contacts">
-<li><strong>Site Web :</strong> <a href="https://salishmesh.net/" rel="noopener">Site Web de Salish Mesh</a></li>
+<li><strong>Site Web :</strong> salishmesh.net (indisponible pour le moment)</li>
 </ul>
 <p class="mc-community-card__action"><a href="../../submit-idea/?community=salish-mesh&amp;source_page=https%3A%2F%2Fmeshcore.ca%2Ffr%2Fprovinces%2Fbritish-columbia%2F%23community-salish-mesh"><small>Mettre cette fiche à jour</small></a></p>
 </article>

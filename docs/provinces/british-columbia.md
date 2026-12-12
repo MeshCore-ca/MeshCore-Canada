@@ -39,9 +39,10 @@ card lists different local settings.
 <span class="mc-community-status" data-status="active">Active</span>
 </div>
 <p class="mc-community-area">Lower Mainland and Vancouver Island</p>
+<p class="mc-community-summary">For the coastal BC network, choose BC Mesh, not the Canada preset. The frequency changed on October 1, 2026.</p>
 <dl class="mc-community-facts">
 <div><dt>Radio settings</dt>
-<dd>Radio preset: <code>Custom</code>; Raw radio values: <code>910.425 MHz / 62.5 kHz / SF7 / CR5</code></dd></div>
+<dd>Radio preset: <code>Custom</code>; Raw radio values: <code>909.000 MHz / 62.5 kHz / SF7 / CR5</code></dd></div>
 </dl>
 <div class="mc-community-override" role="note">
 <strong>Local settings override</strong>
@@ -49,7 +50,7 @@ card lists different local settings.
 </div>
 <h4>Contacts</h4>
 <ul class="mc-community-contacts">
-<li><strong>Website:</strong> <a href="https://ridgeline.ve7kod.ca/about" rel="noopener">Ridgeline network map and tools</a></li>
+<li><strong>Website:</strong> <a href="https://ridgeline.ve7kod.ca/settings" rel="noopener">BC Mesh settings on Ridgeline</a></li>
 </ul>
 <p class="mc-community-card__action"><a href="../../submit-idea/?community=bc-mesh&amp;source_page=https%3A%2F%2Fmeshcore.ca%2Fprovinces%2Fbritish-columbia%2F%23community-bc-mesh"><small>Update this listing</small></a></p>
 </article>
@@ -59,9 +60,10 @@ card lists different local settings.
 <span class="mc-community-status" data-status="active">Active</span>
 </div>
 <p class="mc-community-area">Salish Sea and surrounding area</p>
+<p class="mc-community-summary">Confirm the current channel with Salish Mesh operators. The coastal frequency change listed under BC Mesh is not confirmed for this group.</p>
 <h4>Contacts</h4>
 <ul class="mc-community-contacts">
-<li><strong>Website:</strong> <a href="https://salishmesh.net/" rel="noopener">Salish Mesh website</a></li>
+<li><strong>Website:</strong> salishmesh.net (currently unavailable)</li>
 </ul>
 <p class="mc-community-card__action"><a href="../../submit-idea/?community=salish-mesh&amp;source_page=https%3A%2F%2Fmeshcore.ca%2Fprovinces%2Fbritish-columbia%2F%23community-salish-mesh"><small>Update this listing</small></a></p>
 </article>
