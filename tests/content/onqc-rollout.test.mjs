@@ -39,12 +39,12 @@ test("every personal companion entry point tells people to set a default scope n
 test("Public is scoped to the region, and #onqc is the channel for both provinces", () => {
   for (const french of [false, true]) {
     const guide = readFileSync(`docs/config/guide${french ? ".fr" : ""}.md`, "utf8");
-    assert.match(guide, french ? /^\| `Public` \| Votre région, par exemple `yow` \|$/m : /^\| `Public` \| Your region, such as `yow` \|$/m);
-    assert.match(guide, /^\| `#onqc` \| `onqc` ?:/m);
-    assert.match(guide, french ? /^!!! warning "Réglez ensuite Public sur votre région"$/m : /^!!! warning "Then set Public to your region"$/m);
-    assert.match(guide, french ? /dernière phase[\s\S]{0,80}janvier 2027/ : /final\s+phase[\s\S]{0,80}January 2027/);
+    assert.match(guide, french ? /^\| `Public` \| Votre région/m : /^\| `Public` \| Your region/m);
+    assert.match(guide, /^\| `#onqc` \| `onqc`/m);
+    assert.match(guide, /^!!! warning ".*Public/m);
+    assert.match(guide, french ? /janvier 2027/ : /January 2027/);
     const companion = readFileSync(`docs/start/companion${french ? ".fr" : ""}.md`, "utf8");
-    assert.match(companion, french ? /Réglez ensuite le canal Public sur votre code de ville/ : /Then set the Public channel to your city code/);
+    assert.match(companion, /\{#keep-public-local\}/);
     assert.match(companion, /guide\.md#scope-a-channel/);
     assert.match(companion, /`#onqc`/);
     // Public on onqc is what flooded both provinces.

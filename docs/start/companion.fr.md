@@ -140,15 +140,18 @@ ailleurs.
 
     [![Settings avec onqc comme portée par défaut et le message Settings Saved](../assets/images/onqc-scopes/companion-06-saved.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-06-saved.webp)
 
-- Trouvez votre code de ville sur la page [Trouver votre zone](../config/map.md).
-- **Réglez ensuite le canal Public sur votre code de ville**, comme `yow`, ainsi
-  que les canaux de test. Ouvrez le canal, touchez **⋮** et choisissez
-  **Set Region Scope**. Sinon, Public utilise votre portée par défaut et va bien
-  au-delà de votre secteur.
+### Garder Public local {#keep-public-local}
+
+Ce n’est pas fini : sans portée propre, Public utilise votre portée par défaut
+et circule bien au-delà de votre secteur.
+
+- Trouvez le code de votre région sur la page [Trouver votre zone](../config/map.md).
+- Utilisez ce code (par exemple `yow`) pour le canal Public et vos canaux de
+  test. Ouvrez le canal, touchez **⋮** et choisissez **Set Region Scope**.
   [Donner une portée à un canal](../config/guide.md#scope-a-channel) montre
   chaque étape.
-- **Ontario et Québec :** pour parler aux deux provinces, utilisez le canal
-  `#onqc` avec la portée `onqc`, pas Public.
+- **Ontario et Québec :** pour échanger avec des gens des deux provinces,
+  utilisez le canal `#onqc` avec la portée `onqc`, pas Public.
 - Réservez `can` et `na` à un usage futur.
 - Vous exploitez un robot ou MeshMapper? Suivez les
   [consignes pour les robots et MeshMapper](../config/guide.md#bots-and-meshmapper).

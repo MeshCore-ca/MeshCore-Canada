@@ -730,38 +730,26 @@ n’est partagée entre provinces : le code de votre province est donc la plus
 large en usage. N’utilisez pas encore `can` ni `na`.
 
 !!! warning "Réglez ensuite Public sur votre région"
-    Un canal sans portée propre utilise votre portée par défaut. Si vous vous
-    arrêtez après la portée par défaut, tout ce que vous dites sur `Public`
-    traverse toute la province, ou tout l’Ontario et le Québec. `Public` sert
-    aux échanges locaux : [donnez-lui le code de votre région](#scope-a-channel),
-    comme `yow`.
+    Sans portée propre, `Public` utilise votre portée par défaut. Vos messages
+    peuvent alors circuler dans toute la province ou, avec `onqc`, en Ontario et
+    au Québec. `Public` sert aux échanges locaux :
+    [donnez-lui le code de votre région](#scope-a-channel), par exemple `yow`.
 
 ### Donner une portée à un canal { #scope-a-channel }
 
-Un canal sans portée propre utilise votre portée par défaut. Pour donner sa
-propre portée à un canal, choisissez son étiquette dans ce tableau, puis suivez
-les étapes ci-dessous.
+Choisissez l’étiquette du canal dans ce tableau, puis suivez les étapes
+ci-dessous.
 
 | Canal | Portée |
 | --- | --- |
 | `Public` | Votre région, par exemple `yow` |
-| `#onqc` | `onqc` : le canal pour parler à tout l’Ontario et au Québec |
+| `#onqc` | `onqc` : le canal pour échanger avec des gens de l’Ontario et du Québec |
 | Canaux de test, comme `#testing` | Votre région |
 | Canaux de robots, comme `#bots` | Votre région |
 | Vos propres canaux | Votre région, votre province ou `onqc`, selon l’entente entre les personnes qui les utilisent |
 
-**Pourquoi garder `Public` local?** Avec Ottawa, Montréal et Québec sur un seul
-`Public`, les conversations étaient impossibles à suivre et les répéteurs
-émettaient beaucoup plus. Pour parler au-delà de votre région, utilisez un canal
-plus large, comme `#onqc`.
-
-Aucun canal n’a d’administrateur : personne ne peut le régler à votre place.
-Donner une portée à `Public` est la dernière phase du déploiement des portées :
-à partir de janvier 2027, attendez-vous à des rappels sur le réseau et sur
-[Discord](https://discord.gg/GBCP4xdgNv).
-
-Faites-le pour chaque canal. Les captures d’écran règlent `#testing` sur `yow`;
-utilisez plutôt votre propre étiquette.
+Répétez ces étapes pour chaque canal. Dans les captures d’écran, le canal
+`#testing` a la portée `yow`; utilisez plutôt votre propre étiquette.
 
 1. Touchez **Channels** dans la barre du bas et ouvrez le canal.
 
@@ -785,6 +773,16 @@ utilisez plutôt votre propre étiquette.
    étiquette dans leur liste de régions relaient les messages de ce canal.
 
     [![En-tête du canal #testing affichant Region: yow](../assets/images/onqc-scopes/companion-17-testing-scoped.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-17-testing-scoped.webp)
+
+**Pourquoi garder `Public` local?** Avec Ottawa, Montréal et Québec sur un seul
+`Public`, les conversations étaient impossibles à suivre et les répéteurs
+passaient beaucoup plus de temps à émettre. Pour parler au-delà de votre région, utilisez un canal
+plus large, comme `#onqc`.
+
+Aucun canal n’a d’administrateur : personne ne peut le régler à votre place.
+Donner une portée à `Public` est la dernière phase du déploiement des portées :
+à partir de janvier 2027, attendez-vous à des rappels sur le réseau et sur
+[Discord](https://discord.gg/GBCP4xdgNv).
 
 Les messages avec portée sont un peu plus courts : l’application permet moins
 de caractères par message. Sur `Public`, la limite est passée de 137 à 127

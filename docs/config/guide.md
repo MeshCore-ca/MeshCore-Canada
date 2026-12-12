@@ -676,15 +676,14 @@ Elsewhere there's no label shared between provinces, so your province's code is
 the widest one in use. Don't use `can` or `na` yet.
 
 !!! warning "Then set Public to your region"
-    A channel with no scope of its own uses your default scope. If you stop
-    after the default scope, everything you say on `Public` crosses the whole
-    province, or all of Ontario and Québec. `Public` is for local chatter:
+    Without its own scope, `Public` uses your default scope. Your messages can
+    then travel across the province or, with `onqc`, across Ontario and Québec.
+    `Public` is for local chatter:
     [give it your region code](#scope-a-channel), such as `yow`.
 
 ### Scope a channel {#scope-a-channel}
 
-A channel with no scope of its own uses your default scope. To give a channel
-its own, pick its label from this table, then follow the steps below.
+Pick the channel's label from this table, then follow the steps below.
 
 | Channel | Scope |
 | --- | --- |
@@ -694,17 +693,8 @@ its own, pick its label from this table, then follow the steps below.
 | Bot channels, such as `#bots` | Your region |
 | Your own channels | Your region, your province or `onqc`, as the people using it agree |
 
-**Why keep `Public` local?** With Ottawa, Montréal and Québec City all on one
-`Public`, conversations were impossible to follow and repeaters spent far more
-time transmitting. To talk beyond your region, use a wider channel such as
-`#onqc`.
-
-No channel has an admin, so nobody can set this for you. Scoping `Public` is the
-final phase of the scopes rollout: from January 2027, expect reminders on the
-mesh and on [Discord](https://discord.gg/GBCP4xdgNv).
-
-Do this for each channel. The screenshots set `#testing` to `yow`; use your
-own label instead.
+Repeat these steps for each channel. The screenshots show `#testing` with the
+scope `yow`; use your own label instead.
 
 1. Tap **Channels** in the bottom menu bar and open the channel.
 
@@ -728,6 +718,15 @@ own label instead.
    region list pass this channel's messages on.
 
     [![#testing channel header showing Region: yow](../assets/images/onqc-scopes/companion-17-testing-scoped.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-17-testing-scoped.webp)
+
+**Why keep `Public` local?** With Ottawa, Montréal and Québec City all on one
+`Public`, conversations were impossible to follow and repeaters spent far more
+time transmitting. To talk beyond your region, use a wider channel such as
+`#onqc`.
+
+No channel has an admin, so nobody can set this for you. Scoping `Public` is the
+final phase of the scopes rollout: from January 2027, expect reminders on the
+mesh and on [Discord](https://discord.gg/GBCP4xdgNv).
 
 Scoped messages are a little shorter: the app allows fewer characters per
 message. On `Public`, the limit dropped from 137 to 127 characters in our
