@@ -37,7 +37,7 @@ const examples = {
     name: "Quinte West (ytr)",
     list: "Quinte West (ytr), Ontario (on), Ontario + Québec (onqc), Canada (can) and North America (na)",
     profile: "BC Mesh",
-    settings: text.t("radio.settings", "en", { mhz: "910.425", khz: "62.5", sf: 7, cr: 5 }),
+    settings: text.t("radio.settings", "en", { mhz: "909", khz: "62.5", sf: 7, cr: 5 }),
   },
   fr: {
     town: "Belleville",
@@ -45,11 +45,11 @@ const examples = {
     name: "Quinte West (ytr)",
     list: "Quinte West (ytr), Ontario (on), Ontario + Québec (onqc), Canada (can) et Amérique du Nord (na)",
     profile: "BC Mesh",
-    settings: text.t("radio.settings", "fr", { mhz: "910,425", khz: "62,5", sf: 7, cr: 5 }),
+    settings: text.t("radio.settings", "fr", { mhz: "909", khz: "62,5", sf: 7, cr: 5 }),
   },
 };
 // why.remove names an old region from a pasted `region` reply (the tool's example reply ends in ott).
-const exampleOverrides = { "why.remove": { name: "ott" } };
+const exampleOverrides = { "why.remove": { name: "ott" }, "why.hash-local": { profile: "NL Mesh" } };
 
 const coreSentence = {
   en: "A scope is a label on a message saying how far it should travel. A region list is the labels a repeater agrees to pass on.",

@@ -72,7 +72,7 @@ test("the scripts no longer tell companions to wait for a later phase", () => {
 test("standard settings come from the setup tool, not the zone finder, and starter regions stay apart from MeshMapper zones", () => {
   const script = readFileSync("docs/assets/setup/zone-map.js", "utf8");
   assert.doesNotMatch(script, /standardCommands|data-onqc-settings-summary|ON\/QC Phase 1/);
-  assert.match(readFileSync("docs/assets/setup/setup-commands.js", "utf8"), /\.standardCommands\(s\.firmware\)/);
+  assert.match(readFileSync("docs/assets/setup/setup-commands.js", "utf8"), /\.standardCommands\(s\.firmware, !s\.keepHash\)/);
   for (const french of [false, true]) {
     const source = readFileSync(`docs/config/guide${french ? ".fr" : ""}.md`, "utf8").replace(/\s+/g, " ");
     assert.match(source, french ? /ce ne sont pas des zones MeshMapper/ : /not MeshMapper zones, and they don't claim radio coverage/);

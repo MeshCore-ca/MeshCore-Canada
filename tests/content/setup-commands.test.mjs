@@ -118,7 +118,24 @@ test("a listen-only repeater observer gets observer lines and no scopes", () => 
   for (const c of ["set mqtt.iata YTR","set mqtt1.preset meshcore-ca-1","set mqtt2.preset meshcore-ca-2","set mqtt.raw off","set mqtt.tx advert","set repeat off","set wifi.pwd <your Wi-Fi password>"]) assert.ok(out.includes(c), c);
 });
 test("BC Mesh radio settings when chosen", () => {
-  assert.equal(flat(cmds.rollup({ ...belleville, tag: "yvr", province: "bc", radio: "bc-mesh" }, data, "en"))[0], "set radio 910.425,62.5,7,5");
+  assert.equal(flat(cmds.rollup({ ...belleville, tag: "yvr", province: "bc", radio: "bc-mesh" }, data, "en"))[0], "set radio 909,62.5,7,5");
+});
+test("only a deliberate NL Mesh selection changes the hash; phone setup preserves it", () => {
+  const nl = { ...belleville, tag: "yyt", province: "nl", radio: "nl-mesh" };
+  for (const lang of ["en", "fr"]) {
+    const lines = answers => flat(cmds.rollup(answers, data, lang));
+    const local = lines(nl);
+    assert.equal(local[0], "set radio 904.2,500,10,8");
+    assert.deepEqual(local.filter(line => line.startsWith("set path.hash")), ["set path.hash.mode 1"]);
+    assert.ok(local.includes("region def yyt|* nl|* can|* na"));
+    for (const a of [{ ...nl, radio: "canada" }, { ...nl, tag: "yyr" }, { ...belleville, radio: "nl-mesh" }]) {
+      assert.equal(lines(a)[0], "set radio 910.525,62.5,7,5");
+      assert.ok(lines(a).includes("set path.hash.mode 2"));
+    }
+    const phone = { ...nl, status: "running", reflash: false, firmware: "1.16" };
+    assert.ok(!lines(phone).some(line => /^set (radio|path\.hash)/.test(line)));
+    assert.ok(cmds.notes(phone, data, lang).includes(text.t("note.keep-hash", lang)));
+  }
 });
 test("the final checks match the device and role", () => {
   const ids = (a) => cmds.checks(a, data, "en").map(c => c.command);
@@ -249,7 +266,7 @@ test("explanations name the regions and the town in plain words", () => {
   assert.match(why({ ...belleville, role: "edge", neighbours: ["ygk"], external: ["onny"] }, "def"), /Kingston \(ygk\).*North America \(na\) and Ontario–New York \(onny\)\.$/);
   assert.equal(why({ ...belleville, status: "running", reflash: false, firmware: "1.16", regionReply: "*^ F\n ott F" }, "remove-ott"), "Remove the old region ott.");
   assert.equal(why({ ...belleville, tag: "yvr", province: "bc", radio: "bc-mesh" }, "radio"),
-    "Use the BC Mesh radio settings: 910.425 MHz, 62.5 kHz, spreading factor 7, coding rate 5. Every device nearby has to match.");
+    "Use the BC Mesh radio settings: 909 MHz, 62.5 kHz, spreading factor 7, coding rate 5. Every device nearby has to match.");
 });
 
 test("the Canada radio explanation matches the published profile", () => {

@@ -790,7 +790,8 @@
       var number = function (value) { return isFrench ? String(value).replace(".", ",") : String(value); };
       var settings = t("radio.settings", { mhz: number(radio.frequency_mhz), khz: number(radio.bandwidth_khz), sf: radio.spreading_factor, cr: radio.coding_rate });
       var name = (isFrench && profile.name_fr) || profile.name;
-      return answerChoice("radio", option.id, option.id, t("radio.community", { profile: name }), [settings + ".", usedBy].filter(Boolean).join(" "));
+      var detail = profile.path_hash_mode === "2-byte" ? t("radio.two-byte") : usedBy;
+      return answerChoice("radio", option.id, option.id, t("radio.community", { profile: name }), [settings + ".", detail].filter(Boolean).join(" "));
     })));
     body.appendChild(para(t("radio.not-in-group"), { class: "setup-hint" }));
   }
@@ -1105,6 +1106,9 @@
       box.appendChild(codeForm());
     } else if (a.tag && a.province) {
       box.appendChild(regionCard());
+      if (state.data.catalog.profiles[a.tag]?.directoryHold) {
+        box.appendChild(note("warn", t("town.directory-hold"), { "data-setup-directory-hold": "" }));
+      }
       var kind = Place.planning(a.tag, a.place, state.data);
       // The region on the zone map, in a new tab so the tool keeps its place. A spot in the planning
       // extension says so (part=extension), so the map shows that badge rather than the MeshMapper zone's.

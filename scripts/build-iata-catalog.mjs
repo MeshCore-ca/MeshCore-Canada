@@ -26,7 +26,8 @@ assert.ok(Object.keys(profileRecords.regions).every(tag => tags.includes(tag)), 
 const profiles = Object.fromEntries(canonicalFeatures.map(feature => {
   const tag = feature.properties.tag;
   const record = profileRecords.regions[tag] || {};
-  assert.ok(Object.keys(record).every(key => ["maintainer", "settingsReview", "rollout"].includes(key)), `Unknown profile field: ${tag}`);
+  assert.ok(Object.keys(record).every(key => ["maintainer", "settingsReview", "rollout", "directoryHold"].includes(key)), `Unknown profile field: ${tag}`);
+  if ("directoryHold" in record) assert.equal(record.directoryHold, true);
   const maintainer = record.maintainer || null;
   const safeUrl = value => { try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password; } catch { return false; } };
   if (maintainer) {
@@ -57,9 +58,10 @@ const profiles = Object.fromEntries(canonicalFeatures.map(feature => {
     const points = Number.isFinite(community.location?.latitude) && Number.isFinite(community.location?.longitude) ? [{ lat: community.location.latitude, lon: community.location.longitude }] : anchors[community.id];
     return points.some(point => zones.features.some(part => part.properties.tag === tag && globalThis.MeshCoreIataScopes.contains(part, point.lat, point.lon)));
   }).map(community => ({ id: community.id, name: community.name, nameFr: communityFr[community.id]?.name || community.name,
-    route: community.canonical_route, override: !community.settings.inherit_national,
+    route: community.canonical_route, override: Object.keys(community.settings.overrides).length > 0,
     settings: community.settings, listingReviewed: community.verified_at }));
-  return [tag, { maintainer, settingsReview, rollout, communities: local }];
+  return [tag, { maintainer, settingsReview, rollout, communities: local,
+    ...(record.directoryHold ? { directoryHold: true } : {}) }];
 }));
 assert.deepEqual([...tags].sort(), Object.keys(policy.zoneProvinces).sort(), "Review province metadata for every IATA region");
 const hierarchy = {

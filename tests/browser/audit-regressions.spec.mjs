@@ -21,7 +21,7 @@ for (const locale of ["", "fr/"]) {
     await choose(page, "bc-mesh");
     await nextUntil(page, "commands");
     let lines = await commandLines(page);
-    expect(lines).toContain("set radio 910.425,62.5,7,5");
+    expect(lines).toContain("set radio 909,62.5,7,5");
     expect(lines).toContain("set path.hash.mode 2");
     expect(lines).toContain("region def yvr|* bc|* can|* na");
     // Changing the answer changes the line.
@@ -33,7 +33,23 @@ for (const locale of ["", "fr/"]) {
     await nextUntil(page, "commands");
     lines = await commandLines(page);
     expect(lines).toContain("set radio 910.525,62.5,7,5");
-    expect(lines).not.toContain("set radio 910.425,62.5,7,5");
+    expect(lines).not.toContain("set radio 909,62.5,7,5");
+  });
+
+  test(`${lang} NL Mesh is optional and uses two-byte adverts only when selected`, async ({ page }) => {
+    await page.goto(siteRoute(`${toolRoot(lang)}?type=repeater&board=esp32&status=new&tag=yyt&province=nl&role=city&name=Test_R1`));
+    await confirmStep(page, "flash");
+    await nextUntil(page, "radio");
+    await expect(nextButton(page)).toBeDisabled();
+    await expect(step(page)).toContainText(lang === "fr" ? "2 octets" : "2-byte");
+    await choose(page, "nl-mesh");
+    await nextUntil(page, "commands");
+    const lines = await commandLines(page);
+    expect(lines).toContain("set radio 904.2,500,10,8");
+    expect(lines).toContain("set path.hash.mode 1");
+    expect(lines).not.toContain("set path.hash.mode 2");
+    await openLink(page, phoneLink("yyt", "nl", { lang }));
+    expect((await commandLines(page)).some(line => /^set (radio|path\.hash)/.test(line))).toBe(false);
   });
 
   test(`${locale || "en/"} an old link with a legacy city code opens the tool on the current zone, without a second province`, async ({ page }) => {
@@ -67,13 +83,13 @@ test("language switch keeps selected region, radio, and commands step", async ({
   await page.goto(siteRoute("/config/?type=repeater&board=esp32&status=new&radio=bc-mesh&tag=yvr&province=bc&role=city&name=Test_R1"));
   await confirmStep(page, "flash");
   await nextUntil(page, "commands");
-  await expect(codes(page)).toContainText(["set radio 910.425,62.5,7,5", "region def yvr|* bc|* can|* na"]);
+  await expect(codes(page)).toContainText(["set radio 909,62.5,7,5", "region def yvr|* bc|* can|* na"]);
   await page.locator(".md-select > button").click();
   await page.locator('.md-select__link[hreflang="fr"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
   expect(new URL(page.url()).searchParams.has("firmware")).toBe(false);
   await expectStep(page, "commands");
-  await expect(codes(page)).toContainText(["set radio 910.425,62.5,7,5", "region def yvr|* bc|* can|* na"]);
+  await expect(codes(page)).toContainText(["set radio 909,62.5,7,5", "region def yvr|* bc|* can|* na"]);
 });
 
 test("feedback remembers its page and accepts a title and description", async ({ page }) => {

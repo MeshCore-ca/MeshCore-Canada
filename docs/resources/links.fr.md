@@ -42,6 +42,12 @@ Ces liens ouvrent des sites à l’extérieur de meshcore.ca.
 | [Configuration USB](https://config.meshcore.io/){ target="_blank" rel="noopener" } | Configurer un répéteur ou un serveur de salon par USB. |
 | [Application Web](https://app.meshcore.nz/){ target="_blank" rel="noopener" } | Utiliser MeshCore avec un compagnon depuis votre navigateur. |
 
+## Projets communautaires
+
+| Ressource | Utilité |
+|---|---|
+| [Applications communautaires](https://github.com/samuk/awesome-meshcore){ target="_blank" rel="noopener" } | Parcourir une liste de clients MeshCore, de cartes, de robots et d’outils d’observation tenue à jour par la communauté. |
+
 ## Radio et réglementation { #radio-and-regulatory-references }
 
 | Organisme | Utilité |

@@ -110,6 +110,10 @@ test("glossary is grouped, scannable, and expands data acronyms", () => {
 });
 
 test("external resources are labelled and carry a review date", () => {
+  for (const suffix of [".md", ".fr.md"]) {
+    const linksPage = read("docs/resources/links" + suffix);
+    assert.match(linksPage, /\[(Community apps|Applications communautaires)\]\(https:\/\/github\.com\/samuk\/awesome-meshcore\)/);
+  }
   const markdown = read(pages[4]);
   const content = body(markdown);
   const links = [...content.matchAll(/\[([^\]]+)\]\((https:\/\/[^)]+)\)\{([^}]+)\}/g)];

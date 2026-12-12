@@ -45,7 +45,7 @@
     var loaded = await Promise.all([
       fetchJson(get, geometryUrl("iata-boundaries.geojson", catalog.source.boundarySha256), undefined, "Region boundaries unavailable"),
       fetchJson(get, geometryUrl("scope-jurisdictions.geojson", catalog.source.jurisdictionSha256), undefined, "Region boundaries unavailable"),
-      fetchJson(get, new URL("../radio-profiles.json", baseUrl), undefined, "Radio profiles unavailable"),
+      fetchJson(get, new URL("../radio-profiles.json", baseUrl), { cache: "no-cache" }, "Radio profiles unavailable"),
       // Built from data/cross-border-scopes.yml. Checked with the server on every load, like the catalogue,
       // so an edited list shows up without a new version number.
       fetchJson(get, new URL("../regions/cross-border-scopes.json", baseUrl), { cache: "no-cache" }, "Cross-border scopes unavailable")
@@ -349,7 +349,9 @@
       var raw = overrides && overrides.raw_radio;
       var id = "canada";
       if (raw) {
-        var profile = data.profiles.find(function (item) { return sameRadio(item.radio, raw); });
+        var profile = data.profiles.find(function (item) {
+          return sameRadio(item.radio, raw) && item.path_hash_mode === overrides.path_hash_mode;
+        });
         if (!profile) return;
         id = profile.id;
       }

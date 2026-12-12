@@ -323,6 +323,8 @@ def validate_data(data: dict[str, Any]) -> Validation:
                 check.error(f"{label}.settings.overrides has unsupported field {field!r}")
             if field == "raw_radio":
                 validate_raw_radio(value, f"{label}.settings.overrides.raw_radio", check)
+            if field == "path_hash_mode" and (value != "2-byte" or "raw_radio" not in overrides):
+                check.error(f"{label} needs a local radio profile for a 2-byte path override")
             if value == defaults.get(field):
                 check.error(f"{label} repeats inherited national {field} as an override")
 
@@ -537,8 +539,10 @@ def verification_label(community: dict[str, Any]) -> str:
 
 
 def format_raw_radio(raw_radio: dict[str, Any]) -> str:
+    frequency = raw_radio["frequency_mhz"]
+    mhz = f"{frequency:.3f}" if frequency == int(frequency) else f"{frequency:g}"
     return (
-        f'{raw_radio["frequency_mhz"]:g} MHz / '
+        f'{mhz} MHz / '
         f'{raw_radio["bandwidth_khz"]:g} kHz / '
         f'SF{raw_radio["spreading_factor"]} / CR{raw_radio["coding_rate"]}'
     )
@@ -1080,8 +1084,10 @@ def contact_type_label_fr(contact_type: str) -> str:
 def contact_label_fr(label: str) -> str:
     """Return a visitor-facing French label while preserving names and URLs."""
     return {
-        "Ridgeline network map and tools": "Carte et outils du réseau Ridgeline",
-        "Salish Mesh website": "Site Web de Salish Mesh",
+        "BC Mesh settings on Ridgeline": "Réglages de BC Mesh sur Ridgeline",
+        "salishmesh.net (currently unavailable)": "salishmesh.net (indisponible pour le moment)",
+        "Join #nlmesh on Libera.Chat": "Rejoindre #nlmesh sur Libera.Chat",
+        "NL Mesh announcement and settings": "Annonce et réglages de NL Mesh",
         "Alberta MeshCore Discord": "Discord d’Alberta MeshCore",
         "Airdrie regional page": "Page régionale d’Airdrie",
         "Calgary regional page": "Page régionale de Calgary",
@@ -1205,7 +1211,7 @@ def render_settings_fr(community: dict[str, Any], *, compact: bool = False) -> s
     if "path_hash_mode" in overrides:
         values.append(
             "Mode de hachage des parcours : "
-            f"<strong>{html.escape(overrides['path_hash_mode'])}</strong>"
+            f"<strong>{html.escape(overrides['path_hash_mode'].replace('-byte', ' octets'))}</strong>"
         )
     prefix = "Réglages locaux différents — " if compact else ""
     return prefix + "; ".join(values)
@@ -1640,8 +1646,10 @@ def generated_pages(data: dict[str, Any], french: dict[str, Any]) -> dict[Path, 
     for community in data["communities"]:
         radio = community["settings"]["overrides"].get("raw_radio")
         if radio and community.get("verified_at"):
+            path_mode = community["settings"]["overrides"].get("path_hash_mode")
             profiles.append({"id": community["id"], "name": community["name"],
                              "name_fr": community["name"], "radio": radio,
+                             **({"path_hash_mode": path_mode} if path_mode else {}),
                              "route": community["canonical_route"].lstrip("/"),
                              "reviewed": community["verified_at"]})
     pages[ROOT / "docs/assets/radio-profiles.json"] = json.dumps(profiles, ensure_ascii=False, indent=2)

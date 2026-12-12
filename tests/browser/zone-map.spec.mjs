@@ -8,6 +8,16 @@ import { INTRO, LANGS, ONTARIO, QUEBEC, ROUTES, Z, badge, card, choices, line, l
 // words) are in zone-map-helpers.mjs.
 
 for (const lang of LANGS) {
+  test(`${lang} Cape Breton keeps its approved outline without a dead MeshMapper link`, async ({ page }) => {
+    await open(page, lang, "?tag=yqy&province=ns");
+    await expect(title(page)).toContainText("YQY");
+    await expect(badge(page)).toHaveText(Z("badge.hold", lang));
+    await expect(line(page)).toHaveText(Z("line.hold", lang, { code: "YQY" }));
+    await expect(page.locator("[data-zone-meshmapper]")).toHaveCount(0);
+    await page.locator("[data-zone-setup]").click();
+    await expect(page.locator('[data-setup-step="type"]')).toBeVisible();
+  });
+
   test(`${lang} the page: a title, one line, the search, the map with its legend, and three footer links`, async ({ page }) => {
     await open(page, lang);
     // The heading's own words; the theme adds a ¶ permalink after them.

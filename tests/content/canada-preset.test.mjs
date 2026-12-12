@@ -21,7 +21,8 @@ test("Canada's named preset matches the announced RF values and CLI byte mapping
   assert.equal(observer.network.path_hash_bytes, 3);
   assert.equal(observer.network.path_hash_mode, 2, "3-byte paths use CLI mode 2, not mode 3");
   assert.deepEqual(profiles.find(profile => profile.id === "canada").radio, radio);
-  assert.equal(profiles.find(profile => profile.id === "bc-mesh").radio.frequency_mhz, 910.425);
+  assert.equal(profiles.find(profile => profile.id === "bc-mesh").radio.frequency_mhz, 909);
+  assert.equal(profiles.find(profile => profile.id === "nl-mesh").path_hash_mode, "2-byte");
 });
 
 for (const suffix of [".md", ".fr.md"]) {

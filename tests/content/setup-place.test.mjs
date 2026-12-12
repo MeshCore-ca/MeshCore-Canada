@@ -99,6 +99,9 @@ test("towns resolve to their region and province", () => {
   assert.deepEqual(place.resolve(where(49.2827, -123.1207, "BC"), data).options.map((o) => o.tag), ["yvr"]);
   assert.deepEqual(pairs(place.resolve(where(44.2312, -76.486, "Ontario"), data)), [["ygk", "on"]]);
   assert.deepEqual(pairs(place.resolve(where(45.5019, -73.5674, "Québec"), data)), [["yul", "qc"]]);
+  for (const [lat, lon] of [[45.6066, -73.7124], [45.67, -73.88], [45.775, -74.004]]) {
+    assert.deepEqual(pairs(place.resolve(where(lat, lon, "Québec"), data)), [["yul", "qc"]], "Laval / Blainville / Saint-Jérôme");
+  }
   assert.deepEqual(pairs(place.resolve(where(43.6532, -79.3832, "Ontario"), data)), [["yyz", "on"]]);
 });
 
@@ -371,7 +374,12 @@ test("a search lists regions only, never the home region, best matches first, up
 });
 
 test("regions whose groups use different radio settings offer a choice", () => {
-  assert.deepEqual(place.radioOptions("yvr", data).map((o) => o.id), ["canada", "bc-mesh"]);
+  for (const tag of ["yvr", "yxx", "yyj", "ycd", "yqq", "ybl"]) {
+    assert.deepEqual(place.radioOptions(tag, data).map((o) => o.id), ["canada", "bc-mesh"], tag);
+  }
+  assert.deepEqual(place.radioOptions("yka", data).map((o) => o.id), ["canada"]);
+  assert.deepEqual(place.radioOptions("yyt", data).map((o) => o.id), ["canada", "nl-mesh"]);
+  assert.deepEqual(place.radioOptions("yyr", data).map((o) => o.id), ["canada"]);
   assert.deepEqual(place.radioOptions("ytr", data).map((o) => o.id), ["canada"]);
 });
 

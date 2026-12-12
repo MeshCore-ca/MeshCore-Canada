@@ -21,18 +21,45 @@ page_styles:
 
 # Communautés MeshCore à Terre-Neuve-et-Labrador
 
-Aucune communauté n’est encore répertoriée à Terre-Neuve-et-Labrador.
+Il y a **1 fiche de communauté en formation** à Terre-Neuve-et-Labrador.
 
-<div class="mc-community-empty mc-community-empty--page">
-  <h2>Aidez-nous à ajouter la première fiche</h2>
-  <p>Indiquez le nom de la communauté, la zone desservie, son état et un lien de contact public.</p>
-  <p><a class="md-button md-button--primary" href="../../submit-idea/">Ajouter une communauté</a></p>
-  <p><a href="../">Parcourir toutes les communautés canadiennes</a></p>
+Toutes les fiches utilisent les [réglages par défaut du Canada](index.md#canada-baseline),
+sauf si une fiche indique des réglages locaux différents.
+
+!!! warning "Cette communauté utilise des réglages différents"
+    Au moins une communauté sur cette page indique des réglages locaux différents.
+    Confirmez les réglages actuels auprès de son contact avant de configurer
+    ou de modifier un nœud.
+
+## Fiches des communautés
+
+<div class="mc-community-grid">
+<article class="mc-community-card mc-community-card--detail" id="community-nl-mesh">
+<div class="mc-community-card__header">
+<h3>NL Mesh</h3>
+<span class="mc-community-status" data-status="forming">En formation</span>
 </div>
-
-Tant qu’aucune fiche locale examinée n’indique d’autres réglages, commencez avec
-les [réglages par défaut du Canada](index.md#canada-baseline) et confirmez-les
-auprès des personnes à proximité avant de transmettre.
+<p class="mc-community-area">Région de St. John’s, y compris Paradise et Octagon Pond</p>
+<p class="mc-community-summary">Bénévoles recherchés. Ces réglages sont proposés par le groupe et ne s’appliquent pas à toute la province. Écrivez à nl.mesh (arobase) protonmail (point) com ou rejoignez #nlmesh sur irc.libera.chat.</p>
+<dl class="mc-community-facts">
+<div><dt>Réglages radio</dt>
+<dd>Préréglage radio : <code>Custom</code>; Valeurs radio brutes : <code>904.2 MHz / 500 kHz / SF10 / CR8</code>; Mode de hachage des parcours : <strong>2 octets</strong></dd></div>
+</dl>
+<div class="mc-community-override" role="note">
+<strong>Réglages locaux différents</strong>
+<p>Confirmez ces réglages auprès de la communauté avant de modifier un nœud.</p>
+</div>
+<p class="mc-community-forming">
+Ce groupe est en formation. Communiquez avec lui pour savoir ce qui fonctionne et où votre aide serait utile.
+</p>
+<h4>Coordonnées</h4>
+<ul class="mc-community-contacts">
+<li><strong>Site Web :</strong> <a href="https://web.libera.chat/#nlmesh" rel="noopener">Rejoindre #nlmesh sur Libera.Chat</a></li>
+<li><strong>Site Web :</strong> <a href="https://github.com/MeshCore-ca/MeshCore-Canada/issues/124" rel="noopener">Annonce et réglages de NL Mesh</a></li>
+</ul>
+<p class="mc-community-card__action"><a href="../../submit-idea/?community=nl-mesh&amp;source_page=https%3A%2F%2Fmeshcore.ca%2Ffr%2Fprovinces%2Fnewfoundland-and-labrador%2F%23community-nl-mesh"><small>Mettre cette fiche à jour</small></a></p>
+</article>
+</div>
 
 ## Ajouter ou mettre à jour une fiche
 
