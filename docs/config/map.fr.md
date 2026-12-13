@@ -36,6 +36,6 @@ Découvrez dans quelle zone (code IATA) se trouve un endroit, et s’il s’agit
 
 <div data-zone-map></div>
 
-<noscript markdown="span">Cette page a besoin de JavaScript. [Comprendre les répéteurs](guide.md#scopes-and-regions) explique les zones.</noscript>
+<noscript markdown="span">Cette page a besoin de JavaScript. [Portées et régions](scopes.md) explique les zones.</noscript>
 
-<small>[Comprendre les zones](guide.md#scopes-and-regions) · [Télécharger les tracés des zones](../assets/regions/iata-boundaries.geojson){ download="iata-boundaries.geojson" } · [Sources de données](../assets/regions/NOTICE.txt)</small>
+<small>[Comprendre les zones](scopes.md) · [Télécharger les tracés des zones](../assets/regions/iata-boundaries.geojson){ download="iata-boundaries.geojson" } · [Sources de données](../assets/regions/NOTICE.txt)</small>

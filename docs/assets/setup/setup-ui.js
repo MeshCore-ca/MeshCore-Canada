@@ -26,6 +26,7 @@
   // Site links, relative to the page so each language keeps its own pages.
   var LINKS = {
     guide: "../config/guide/",
+    scopes: "../config/scopes/",
     idea: "../submit-idea/",
     map: "../config/map/",
     mounting: "../hardware/repeater-mounting-options/",
@@ -510,7 +511,8 @@
     var panelId = "setup-help-" + id;
     var panel = el("div", { class: "setup-help", id: panelId, "data-setup-help-text": "", hidden: !open });
     append(panel, para(rich(help.key)));
-    var links = (help.extra || []).concat(help.anchor ? [link(t(help.linkKey || "help.more"), LINKS.guide + "#" + help.anchor)] : []);
+    var links = (help.extra || []).concat(help.page ? [link(t(help.linkKey || "help.more"), LINKS[help.page])]
+      : help.anchor ? [link(t(help.linkKey || "help.more"), LINKS.guide + "#" + help.anchor)] : []);
     var line = el("p", { class: "setup-help__links" });
     links.forEach(function (item, index) {
       if (index) line.appendChild(document.createTextNode(" · "));
@@ -705,7 +707,7 @@
     },
 
     town: {
-      help: function () { return { key: "town.help", anchor: "scopes-and-regions" }; },
+      help: function () { return { key: "town.help", page: "scopes" }; },
       body: townBody
     },
 
@@ -1113,7 +1115,7 @@
       box.appendChild(para(link(t("town.view-map"), LINKS.map + "?" + new URLSearchParams(mapAt), { "data-setup-view-map": "" }),
         { class: "setup-view-map" }));
       // A starter region or a planning extension isn't a MeshMapper zone: say so, as the map does.
-      var href = kind === "starter" ? LINKS.guide + "#starter-regions" : LINKS.guide + "#planning-extensions";
+      var href = kind === "starter" ? LINKS.scopes + "#starter-regions" : LINKS.scopes + "#planning-extensions";
       if (kind) box.appendChild(note("info", para(rich("town." + kind, null, href)), { "data-setup-planning": kind }));
     }
   }
@@ -1624,7 +1626,7 @@
     var heading = el("h3", { class: "setup-group__title", id: headingId, text: t("group." + group.id) });
     var section = el("section", { class: "setup-group", "aria-labelledby": headingId });
     if (group.id === "scopes") {
-      var help = helpParts("scopes", { key: "group.scopes.help", anchor: "scopes-and-regions", linkKey: "group.scopes.link" });
+      var help = helpParts("scopes", { key: "group.scopes.help", page: "scopes", linkKey: "group.scopes.link" });
       section.appendChild(el("div", { class: "setup-question-row setup-group__head" }, [heading, help.button]));
       section.appendChild(help.panel);
     } else {

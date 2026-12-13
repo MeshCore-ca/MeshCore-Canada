@@ -200,9 +200,10 @@ async function expectHelp(page, id, anchor, lang = "en") {
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   const help = page.locator("[data-setup-help-text]");
   await expect(help).toContainText(plain(`${id}.help`, lang));
-  const guide = help.locator('a[href*="config/guide/"]');
+  // Scopes and regions has its own page; every other answer links to a section of How repeaters work.
+  const guide = help.locator('a[href*="config/guide/"], a[href*="config/scopes/"]');
   await expect(guide, `${id}: one guide link`).toHaveCount(1);
-  await expect(guide).toHaveAttribute("href", new RegExp(`config/guide/#${anchor}$`));
+  await expect(guide).toHaveAttribute("href", anchor === "scopes" ? /config\/scopes\/$/ : new RegExp(`config/guide/#${anchor}$`));
 }
 
 for (const lang of LANGS) {
@@ -220,7 +221,7 @@ for (const lang of LANGS) {
     await choose(page, "new");
     await next(page);
     await confirmStep(page, "flash");
-    await expectHelp(page, "town", "scopes-and-regions", lang);
+    await expectHelp(page, "town", "scopes", lang);
     await next(page);
     await expectHelp(page, "radio", "settings", lang);
     await choose(page, "canada");
@@ -484,12 +485,12 @@ for (const lang of LANGS) {
     await expect(page.locator("[data-setup-region]")).toContainText("yyg");
     await expect(note).toHaveAttribute("data-setup-planning", "starter");
     await expect(note).toHaveText(linked("town.starter", lang));
-    await expect(note.locator("a")).toHaveAttribute("href", /config\/guide\/#starter-regions$/);
+    await expect(note.locator("a")).toHaveAttribute("href", /config\/scopes\/#starter-regions$/);
     // The Wingham-area point is just outside Waterloo's MeshMapper zone.
     await openLink(page, `${root}&tag=ykf&province=on&town=Wingham&lat=43.8678&lon=-81.2619`, { to: "town" });
     await expect(note).toHaveAttribute("data-setup-planning", "extension");
     await expect(note).toHaveText(linked("town.extension", lang));
-    await expect(note.locator("a")).toHaveAttribute("href", /config\/guide\/#planning-extensions$/);
+    await expect(note.locator("a")).toHaveAttribute("href", /config\/scopes\/#planning-extensions$/);
     // A MeshMapper zone needs no note.
     await openLink(page, `${root}&${BELLEVILLE}`, { to: "town" });
     await expect(page.locator("[data-setup-region]")).toContainText("ytr");

@@ -260,7 +260,7 @@ test("relative Markdown links in Analyzer pages resolve to source files", () => 
 test("French analyzer terminology and map controls use natural location wording", () => {
   const [page, guide, runtime] = [
     read("docs/analyzer/broker-reference.fr.md"),
-    read("docs/config/guide.fr.md"),
+    read("docs/config/scopes.fr.md"),
     read("docs/assets/javascripts/i18n-runtime.js"),
   ];
 

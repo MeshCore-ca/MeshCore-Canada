@@ -92,12 +92,12 @@ test("the map page loads the setup tool's pieces, then the zone finder, and noth
   assert.doesNotMatch(script, /innerHTML/, "text from the address bar or the search is never set as HTML");
 });
 
-test("without JavaScript the page says so and points at How repeaters work; the footer has its three links", () => {
+test("without JavaScript the page says so and points at Scopes and regions; the footer has its three links", () => {
   const footers = {
-    en: ["[How zones work](guide.md#scopes-and-regions)", "[Download zone outlines](../assets/regions/iata-boundaries.geojson)", "[Data sources](../assets/regions/NOTICE.txt)"],
-    fr: ["[Comprendre les zones](guide.md#scopes-and-regions)", "[Télécharger les tracés des zones](../assets/regions/iata-boundaries.geojson)", "[Sources de données](../assets/regions/NOTICE.txt)"]
+    en: ["[How zones work](scopes.md)", "[Download zone outlines](../assets/regions/iata-boundaries.geojson)", "[Data sources](../assets/regions/NOTICE.txt)"],
+    fr: ["[Comprendre les zones](scopes.md)", "[Télécharger les tracés des zones](../assets/regions/iata-boundaries.geojson)", "[Sources de données](../assets/regions/NOTICE.txt)"]
   };
-  const guide = { en: "[How repeaters work](guide.md#scopes-and-regions)", fr: "[Comprendre les répéteurs](guide.md#scopes-and-regions)" };
+  const guide = { en: "[Scopes and regions](scopes.md)", fr: "[Portées et régions](scopes.md)" };
   for (const [lang, path] of Object.entries(PAGES)) {
     const markdown = read(path);
     const noscript = /<noscript[^>]*>(.*)<\/noscript>/.exec(markdown);

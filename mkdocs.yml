@@ -138,6 +138,7 @@ plugins:
             Network Tools: Outils réseau
             Set up a repeater: Configurer un répéteur
             Find your zone: Trouver votre zone
+            Scopes and regions: Portées et régions
             How repeaters work: Comprendre les répéteurs
             Set up an observer: Configurer un observateur
             Network tools: Outils réseau
@@ -176,8 +177,8 @@ plugins:
         regions/index.md: config/index.md
         regions/setup.md: config/index.md
         regions/map.md: config/map.md
-        regions/standard.md: config/guide.md
-        config/standard.md: config/guide.md
+        regions/standard.md: config/scopes.md
+        config/standard.md: config/scopes.md
         resources/getting-started.md: start/index.md
         meshcore/firmware-rak-custom-display.md: start/companion.md
         meshcore/firmware-heltec-v3-wifi.md: start/companion.md
@@ -193,7 +194,7 @@ plugins:
         analyzer/iata-codes.md: config/map.md
         meshcore/flash-repeater.md: config/index.md
         analyzer/builds/mqtt-firmware.md: config/index.md
-        proposals/onqc-scopes.md: config/guide.md
+        proposals/onqc-scopes.md: config/scopes.md
 
 markdown_extensions:
   - admonition
@@ -246,6 +247,7 @@ nav:
   - Network Tools:
       - Network tools: tools/index.md
       - Find your zone: config/map.md
+      - Scopes and regions: config/scopes.md
       - How repeaters work: config/guide.md
       - Observers:
           - Check an observer: analyzer/verify.md

@@ -98,7 +98,7 @@ utiliser chaque paramètre ou appareil.
 :   Une portée est une étiquette sur un message qui indique jusqu’où il doit
     aller. Vous réglez une portée par défaut sur votre appareil compagnon, et
     chaque canal peut avoir la sienne. Voir
-    [Les portées et les régions](../config/guide.md#scopes-and-regions).
+    [Les portées et les régions](../config/scopes.md).
 
 **Préréglage**
 :   Un ensemble nommé de paramètres radio.
@@ -110,7 +110,7 @@ utiliser chaque paramètre ou appareil.
 :   Le secteur que dessert un répéteur, nommé d’après le code d’aéroport le plus
     proche. Une liste de régions, ce sont les étiquettes qu’un répéteur accepte
     de relayer. Voir
-    [Les portées et les régions](../config/guide.md#scopes-and-regions).
+    [Les portées et les régions](../config/scopes.md).
 
 **Répéteur**
 :   Un appareil MeshCore normalement fixe qui relaie les paquets afin

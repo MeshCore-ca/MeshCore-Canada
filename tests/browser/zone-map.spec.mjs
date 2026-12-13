@@ -43,7 +43,7 @@ for (const lang of LANGS) {
       ? ["Comprendre les zones", "Télécharger les tracés des zones", "Sources de données"]
       : ["How zones work", "Download zone outlines", "Data sources"];
     await expect(footer.locator("a")).toHaveText(words);
-    await expect(footer.locator("a").nth(0)).toHaveAttribute("href", /guide\/#scopes-and-regions$/);
+    await expect(footer.locator("a").nth(0)).toHaveAttribute("href", /scopes\/$/);
     await expect(footer.locator("a").nth(1)).toHaveAttribute("href", /assets\/regions\/iata-boundaries\.geojson$/);
     await expect(footer.locator("a").nth(2)).toHaveAttribute("href", /assets\/regions\/NOTICE\.txt$/);
   });
@@ -645,11 +645,11 @@ test("the zones didn't load: a plain message, which a search doesn't hide", asyn
   }
 });
 
-test("without JavaScript: one line pointing at How repeaters work", async ({ browser }) => {
+test("without JavaScript: one line pointing at Scopes and regions", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto(siteRoute(ROUTES.en));
   await expect(page.locator("noscript")).toHaveCount(1);
-  await expect(page.locator("article").getByRole("link", { name: "How repeaters work", exact: true })).toHaveAttribute("href", /guide\/#scopes-and-regions$/);
+  await expect(page.locator("article").getByRole("link", { name: "Scopes and regions", exact: true })).toHaveAttribute("href", /scopes\/$/);
   await context.close();
 });

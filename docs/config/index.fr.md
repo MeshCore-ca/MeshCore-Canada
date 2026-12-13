@@ -22,7 +22,7 @@ page_scripts:
   - assets/setup/setup-flow.js?v=20261126-1
   - assets/setup/setup-place.js?v=20261103-12
   - assets/setup/setup-commands.js?v=20261130-1
-  - assets/setup/setup-ui.js?v=20261126-3
+  - assets/setup/setup-ui.js?v=20261212-1
 hide:
   - navigation
   - toc
