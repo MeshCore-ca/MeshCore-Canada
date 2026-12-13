@@ -6,14 +6,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Ce que font les répéteurs et les répéteurs observateurs, comment les portées et les régions guident les messages, et ce que fait chaque commande.">
+        <meta name="description" content="Ce que font les répéteurs et les répéteurs observateurs, ce que fait chaque commande, et la différence entre répéteur de ville et de bordure.">
       
       
       
         <link rel="canonical" href="https://meshcore.ca/fr/config/guide/">
       
       
-        <link rel="prev" href="../map/">
+        <link rel="prev" href="../scopes/">
       
       
         <link rel="next" href="../../analyzer/verify/">
@@ -73,7 +73,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MeshCore Canada">
     <meta property="og:title" content="Comprendre les répéteurs">
-    <meta property="og:description" content="Ce que font les répéteurs et les répéteurs observateurs, comment les portées et les régions guident les messages, et ce que fait chaque commande.">
+    <meta property="og:description" content="Ce que font les répéteurs et les répéteurs observateurs, ce que fait chaque commande, et la différence entre répéteur de ville et de bordure.">
     <meta property="og:url" content="https://meshcore.ca/fr/config/guide/">
     <meta property="og:image" content="https://meshcore.ca/assets/MeshCore-Canada-Logo.png">
     <meta name="twitter:card" content="summary">
@@ -82,7 +82,7 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Comprendre les r\u00e9p\u00e9teurs",
-        "description": "Ce que font les r\u00e9p\u00e9teurs et les r\u00e9p\u00e9teurs observateurs, comment les port\u00e9es et les r\u00e9gions guident les messages, et ce que fait chaque commande.",
+        "description": "Ce que font les r\u00e9p\u00e9teurs et les r\u00e9p\u00e9teurs observateurs, ce que fait chaque commande, et la diff\u00e9rence entre r\u00e9p\u00e9teur de ville et de bordure.",
         "url": "https://meshcore.ca/fr/config/guide/",
         "isPartOf": {
           "@type": "WebSite",
@@ -94,8 +94,6 @@
     
     
     
-    
-      <link rel="stylesheet" href="../../../assets/setup/scope-demo.css?v=20261102-1">
     
   
 
@@ -1848,6 +1846,41 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portées et régions
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--verified"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1943,122 +1976,6 @@
       
     </span>
   </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#scopes-and-regions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Les portées et les régions
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Les portées et les régions">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#un-code-deux-noms" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Un code, deux noms
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#quelle-est-ma-region" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Quelle est ma région?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#les-cinq-etiquettes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Les cinq étiquettes
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#comment-un-repeteur-decide" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Comment un répéteur décide
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#qui-relaie-quoi" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Qui relaie quoi
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#scope-demo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Essayez : quelles villes une étiquette atteint-elle?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#pourquoi-des-codes-daeroport" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Pourquoi des codes d’aéroport?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#lire-une-ligne-region-def" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Lire une ligne region def
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#route-discovery" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Comment les messages trouvent leur chemin d’une ville à l’autre
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2251,73 +2168,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#companions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Portées des appareils compagnons
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Portées des appareils compagnons">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#scope-a-channel" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Donner une portée à un canal
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bots-and-meshmapper" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Robots et MeshMapper
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#starter-regions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Régions initiales
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Régions initiales">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#planning-extensions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Extensions proposées
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#sources" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2360,10 +2210,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
             
   
   
@@ -2381,8 +2231,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3204,122 +3054,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#scopes-and-regions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Les portées et les régions
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Les portées et les régions">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#un-code-deux-noms" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Un code, deux noms
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#quelle-est-ma-region" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Quelle est ma région?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#les-cinq-etiquettes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Les cinq étiquettes
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#comment-un-repeteur-decide" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Comment un répéteur décide
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#qui-relaie-quoi" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Qui relaie quoi
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#scope-demo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Essayez : quelles villes une étiquette atteint-elle?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#pourquoi-des-codes-daeroport" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Pourquoi des codes d’aéroport?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#lire-une-ligne-region-def" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Lire une ligne region def
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#route-discovery" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Comment les messages trouvent leur chemin d’une ville à l’autre
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#settings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3508,73 +3242,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#companions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Portées des appareils compagnons
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Portées des appareils compagnons">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#scope-a-channel" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Donner une portée à un canal
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bots-and-meshmapper" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Robots et MeshMapper
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#starter-regions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Régions initiales
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Régions initiales">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#planning-extensions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Extensions proposées
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#sources" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3672,17 +3339,16 @@
 
   
 <p>Cette page explique les idées derrière l’<a href="../">outil de configuration</a> : ce
-que fait un répéteur, comment les portées et les régions décident où vont les
-messages, et ce que fait chaque commande de la liste de l’outil. Pas besoin de
-la lire d’abord : l’outil pose une question à la fois et explique chaque
-commande au fur et à mesure.</p>
+que fait un répéteur et ce que fait chaque commande de la liste de l’outil. Pas
+besoin de la lire d’abord : l’outil pose une question à la fois et explique
+chaque commande au fur et à mesure.</p>
+<p>La façon dont les étiquettes décident où va un message a sa propre page,
+<a href="../scopes/">Portées et régions</a>. Les portées de votre propre radio sont dans
+<a href="../../start/companion/#choisir-un-scope">Configurer un compagnon</a>.</p>
 <p><strong>Sur cette page :</strong> <a href="#what-a-repeater-is">Ce qu’est un répéteur</a> ·
 <a href="#repeater-observers">Répéteurs observateurs</a> ·
-<a href="#scopes-and-regions">Portées et régions</a> ·
 <a href="#settings">Ce que fait chaque réglage</a> ·
-<a href="#city-or-edge">Ville ou bordure</a> ·
-<a href="#companions">Portées des compagnons</a> ·
-<a href="#starter-regions">Régions initiales</a></p>
+<a href="#city-or-edge">Ville ou bordure</a></p>
 <h2 id="what-a-repeater-is">Ce qu’est un répéteur<a class="headerlink" href="#what-a-repeater-is" title="Permanent link">&para;</a></h2>
 <p>Un répéteur relaie les messages pour qu’ils aillent plus loin.</p>
 <p>C’est une radio MeshCore qui reste allumée au même endroit, idéalement en
@@ -3695,7 +3361,7 @@ l’appareil compagnon. Chaque répéteur qui relaie un message compte pour un
 <p>Avant de relayer un message, un répéteur vérifie deux choses :</p>
 <ul>
 <li><strong>Le message porte-t-il l’étiquette d’un secteur qu’il dessert?</strong> C’est sa
-  liste de régions qui en décide. Voir <a href="#scopes-and-regions">Les portées et les régions</a>.</li>
+  liste de régions qui en décide. Voir <a href="../scopes/">Les portées et les régions</a>.</li>
 <li><strong>Le message est-il déjà allé trop loin?</strong> Après 16 sauts, plus aucun
   répéteur ne le relaie.</li>
 </ul>
@@ -3736,268 +3402,6 @@ RemoteTerm, Home Assistant ou un petit ordinateur branché à une radio :
 <a href="../../analyzer/intro/">Configurer un observateur</a> vous aide à choisir.
 <a href="../../analyzer/data-collection-access/">Données d’observation et confidentialité</a>
 explique ce que contiennent les rapports.</p>
-<h2 id="scopes-and-regions">Les portées et les régions<a class="headerlink" href="#scopes-and-regions" title="Permanent link">&para;</a></h2>
-<p><strong>Une portée est une étiquette sur un message qui indique jusqu’où il doit aller.
-Une liste de régions, ce sont les étiquettes qu’un répéteur accepte de relayer.</strong></p>
-<p>C’est toute l’idée. Par exemple :</p>
-<ul>
-<li><strong>Un message étiqueté <code>ytr</code> reste autour de Belleville.</strong> Les répéteurs de
-  Quinte West ont <code>ytr</code> dans leur liste, donc ils le relaient. Ceux de Kingston
-  ne l’ont pas, donc il s’arrête là.</li>
-<li><strong>Un message étiqueté <code>on</code> traverse l’Ontario</strong>, parce que tous les
-  répéteurs de l’Ontario ont <code>on</code> dans leur liste.</li>
-</ul>
-<h3 id="un-code-deux-noms">Un code, deux noms<a class="headerlink" href="#un-code-deux-noms" title="Permanent link">&para;</a></h3>
-<p>Les mêmes codes courts apparaissent à deux endroits :</p>
-<ul>
-<li><strong>Sur un message, l’étiquette est une portée.</strong> Vous la réglez sur votre
-  appareil compagnon et sur chaque canal. L’application MeshCore l’appelle
-  <em>region scope</em>.</li>
-<li><strong>Sur un répéteur, les étiquettes qu’il relaie sont ses régions</strong>, gardées
-  dans sa liste de régions.</li>
-</ul>
-<p>Une région, c’est aussi le secteur que dessert un répéteur. Les régions portent
-le nom du code d’aéroport le plus proche : Belleville est dans <code>ytr</code>, Quinte
-West. La région d’un répéteur décide quels messages il relaie.</p>
-<h3 id="quelle-est-ma-region">Quelle est ma région?<a class="headerlink" href="#quelle-est-ma-region" title="Permanent link">&para;</a></h3>
-<p>L’<a href="../">outil de configuration</a> la trouve à partir de la ville, de
-l’adresse ou des coordonnées où sera le répéteur, et la page
-<a href="../map/">Trouver votre zone</a> les montre toutes. Les coordonnées ne sont envoyées
-à aucune recherche; une ville ou une adresse est cherchée avec l’outil de
-recherche de lieux du gouvernement du Canada (geo.ca).</p>
-<ul>
-<li><strong>Près d’une frontière provinciale, choisissez le côté où il se trouve
-  vraiment.</strong> La région <code>yow</code> traverse la rivière des Outaouais : un répéteur
-  d’Ottawa a <code>yow</code> et <code>on</code>, un répéteur de Gatineau <code>yow</code> et <code>qc</code>. Une adresse
-  ou des coordonnées règlent la question.</li>
-<li><strong>Les villes d’une même région partagent son code.</strong> Ottawa et Gatineau sont
-  toutes deux dans <code>yow</code>.</li>
-<li><strong>Aucune zone pour votre secteur?</strong> <a href="https://meshmapper.net/">MeshMapper</a>,
-  la carte communautaire qui dessine le secteur de chaque région, ne couvre pas
-  tout. La page Trouver votre zone montre alors plutôt une
-  <a href="#starter-regions">région initiale</a> de MeshCore Canada.</li>
-<li><strong>Écrivez les codes en minuscules.</strong> Vous pouvez chercher <code>YTR</code>, mais sur les
-  ondes, <code>ytr</code> et <code>YTR</code> sont deux étiquettes différentes.</li>
-</ul>
-<h3 id="les-cinq-etiquettes">Les cinq étiquettes<a class="headerlink" href="#les-cinq-etiquettes" title="Permanent link">&para;</a></h3>
-<p>De la plus petite à la plus grande :</p>
-<table>
-<thead>
-<tr>
-<th>Étiquette</th>
-<th>Exemple</th>
-<th>Ce qu’elle couvre</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Région</td>
-<td><code>ytr</code>, <code>yow</code>, <code>yhz</code></td>
-<td>Un secteur, nommé d’après son code d’aéroport</td>
-</tr>
-<tr>
-<td>Province ou territoire</td>
-<td><code>on</code>, <code>qc</code>, <code>ns</code></td>
-<td>La province où se trouve le répéteur</td>
-</tr>
-<tr>
-<td>Ontario + Québec</td>
-<td><code>onqc</code></td>
-<td>Les deux provinces, comme un seul réseau partagé</td>
-</tr>
-<tr>
-<td>Canada</td>
-<td><code>can</code></td>
-<td>Tout le Canada. Dans chaque liste</td>
-</tr>
-<tr>
-<td>Amérique du Nord</td>
-<td><code>na</code></td>
-<td>Le Canada et les États-Unis. Dans chaque liste</td>
-</tr>
-</tbody>
-</table>
-<p>Un répéteur de Belleville a <code>ytr</code>, <code>on</code>, <code>onqc</code>, <code>can</code> et <code>na</code>. Un répéteur de
-Halifax a <code>yhz</code>, <code>ns</code>, <code>can</code> et <code>na</code> : <code>onqc</code> est réservée à l’Ontario et au
-Québec.</p>
-<p><code>can</code> et <code>na</code> sont dans chaque liste pour que des messages pancanadiens ou
-transfrontaliers puissent fonctionner sans que personne ait à reconfigurer son
-répéteur. À elles seules, elles ne permettent pas à un message d’atteindre une
-autre province ou un autre pays : chaque répéteur sur le trajet doit les avoir.
-Utilisez-les là où votre communauté en a convenu; l’Ontario et le Québec
-utilisent plutôt <code>onqc</code> pour l’instant.</p>
-<p><strong>Chaque étiquette est indépendante.</strong> Les étiquettes vont de la plus petite à
-la plus grande, mais elles ne s’emboîtent pas : avoir <code>on</code> ne veut pas dire
-avoir <code>ytr</code>. Chaque étiquette doit être dans la liste séparément. C’est
-pourquoi l’outil de configuration met sur chaque répéteur toutes celles qui
-s’appliquent.</p>
-<h3 id="comment-un-repeteur-decide">Comment un répéteur décide<a class="headerlink" href="#comment-un-repeteur-decide" title="Permanent link">&para;</a></h3>
-<p>Quand un message arrive à un répéteur, celui-ci compare son étiquette à sa liste :</p>
-<ul>
-<li><strong>L’étiquette est dans sa liste :</strong> il relaie le message.</li>
-<li><strong>L’étiquette n’est pas dans sa liste :</strong> il ne le relaie pas.</li>
-<li><strong>Aucune étiquette :</strong> le message compte comme <code>*</code>, l’étoile qui veut dire
-  « sans étiquette ». Il est relayé seulement si <code>*</code> est permis, ce que font les
-  répéteurs de ville et pas les répéteurs de bordure. Les anciennes applications
-  envoient des messages sans étiquette, tout comme un appareil compagnon sans
-  portée par défaut.</li>
-<li><strong>Trop de sauts :</strong> après 16 sauts, le message s’arrête, quelle que soit son
-  étiquette.</li>
-</ul>
-<p>La liste d’un répéteur de ville de Belleville contient <code>*</code>, <code>ytr</code>, <code>on</code>, <code>onqc</code>,
-<code>can</code> et <code>na</code>. Donc :</p>
-<table>
-<thead>
-<tr>
-<th>Message</th>
-<th>Étiquette</th>
-<th>Répéteur de ville de Belleville</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Canal de test de Belleville</td>
-<td><code>ytr</code></td>
-<td>Le relaie</td>
-</tr>
-<tr>
-<td>Premier message à une amie à Montréal</td>
-<td><code>onqc</code></td>
-<td>Le relaie</td>
-</tr>
-<tr>
-<td>Quelqu’un avec une ancienne application</td>
-<td>aucune</td>
-<td>Le relaie</td>
-</tr>
-<tr>
-<td>Canal de Kingston</td>
-<td><code>ygk</code></td>
-<td>Ne le relaie pas</td>
-</tr>
-<tr>
-<td>Canal de tout le Québec</td>
-<td><code>qc</code></td>
-<td>Ne le relaie pas</td>
-</tr>
-</tbody>
-</table>
-<p>Le répéteur entend quand même tous les messages : sa liste décide seulement
-lesquels il relaie. Votre appareil compagnon reçoit tout ce qui l’atteint.</p>
-<p>Quelques pièges fréquents :</p>
-<ul>
-<li><strong>L’orthographe doit être exacte.</strong> <code>ytr</code>, <code>YTR</code> et <code>quinte</code> sont trois
-  étiquettes différentes.</li>
-<li><strong>Seuls les messages qui se répandent sont vérifiés.</strong> Les messages de canal,
-  et le premier message privé à un contact, se répandent par tous les
-  répéteurs prêts à les relayer. C’est ce qu’on appelle une <em>diffusion</em> (flood).
-  Dès qu’un message privé a un chemin connu, il suit ce chemin et les étiquettes
-  ne comptent plus.</li>
-<li><strong>Un répéteur sans régions ne relaie que les messages sans étiquette.</strong> Un
-  message étiqueté ne circule qu’une fois que les répéteurs du trajet ont son
-  étiquette.</li>
-<li><strong>Une étiquette n’est ni un cadenas ni une clôture.</strong> N’importe qui peut
-  mettre n’importe quelle étiquette sur un message, et elle ne vérifie pas où
-  vous êtes. Elle indique seulement aux répéteurs s’ils doivent relayer le
-  message.</li>
-</ul>
-<h3 id="qui-relaie-quoi">Qui relaie quoi<a class="headerlink" href="#qui-relaie-quoi" title="Permanent link">&para;</a></h3>
-<p>Voici un bout de réseau entre Belleville et Kingston, avec un répéteur de
-bordure entre les deux :</p>
-<ul>
-<li><strong>Les répéteurs de ville de Belleville</strong> ont <code>*</code>, <code>ytr</code>, <code>on</code>, <code>onqc</code>, <code>can</code>
-  et <code>na</code>.</li>
-<li><strong>Le répéteur de bordure</strong> a <code>ytr</code>, <code>ygk</code>, <code>on</code>, <code>onqc</code>, <code>can</code> et <code>na</code>, mais
-  pas <code>*</code>.</li>
-<li><strong>Les répéteurs de ville de Kingston</strong> ont <code>*</code>, <code>ygk</code>, <code>on</code>, <code>onqc</code>, <code>can</code> et
-  <code>na</code>.</li>
-</ul>
-<p>Chaque répéteur relaie-t-il le message?</p>
-<ul>
-<li><strong>Sans étiquette, envoyé à Belleville :</strong> Belleville le relaie. Le répéteur de
-  bordure ne le relaie pas, donc Kingston n’est pas atteint. Il reste autour de
-  Belleville.</li>
-<li><strong><code>ytr</code>, un canal de Belleville :</strong> Belleville et le répéteur de bordure le
-  relaient. Les répéteurs de Kingston ne le relaient pas, donc il s’arrête là.</li>
-<li><strong><code>ygk</code>, un canal de Kingston :</strong> le répéteur de bordure et Kingston le
-  relaient. Belleville ne le relaie pas, donc il reste autour de Kingston.</li>
-<li><strong><code>on</code>, un canal de l’Ontario :</strong> les trois le relaient, donc il va partout en
-  Ontario.</li>
-<li><strong><code>onqc</code>, la portée par défaut d’un compagnon :</strong> les trois le relaient, donc
-  il va partout en Ontario et au Québec.</li>
-</ul>
-<p>Cette liste montre quels répéteurs relaient un message, pas la couverture radio.
-Quiconque est à portée d’un répéteur entend quand même ce qu’il transmet, et un
-vrai réseau a plus de trajets que celui-ci.</p>
-<h3 id="scope-demo">Essayez : quelles villes une étiquette atteint-elle?<a class="headerlink" href="#scope-demo" title="Permanent link">&para;</a></h3>
-<p>Cet exemple montre quels répéteurs de ville relaient un message, selon
-l’étiquette qu’on y met.</p>
-<div data-scope-demo></div>
-
-<noscript><p>L’exemple a besoin de JavaScript pour fonctionner. Le tableau et la liste ci-dessus montrent la même chose.</p></noscript>
-
-<h3 id="pourquoi-des-codes-daeroport">Pourquoi des codes d’aéroport?<a class="headerlink" href="#pourquoi-des-codes-daeroport" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>MeshMapper les utilise déjà</strong>, par exemple <code>ytr.meshmapper.net</code>.</li>
-<li><strong>MeshCore les utilise déjà ailleurs</strong>, par exemple pour le
-  <a href="../map/">code d’emplacement que chaque observateur transmet</a>.
-  D’autres noms seulement pour les régions ne feraient qu’ajouter de la
-  confusion.</li>
-<li><strong>Aucun accent ni majuscule où se tromper.</strong> <code>montréal</code>, <code>Montreal</code> et
-  <code>montreal</code> seraient trois étiquettes différentes.</li>
-<li><strong>Ils sont faciles à diviser plus tard.</strong> Si une ville veut un jour son propre
-  secteur, elle peut prendre son propre code d’aéroport et garder sa province
-  et <code>onqc</code>.</li>
-</ul>
-<p>Le code désigne le secteur, pas l’aéroport. Les codes viennent de l’IATA,
-l’association du transport aérien qui attribue les codes d’aéroport. C’est
-pourquoi on parle de codes IATA.</p>
-<h3 id="lire-une-ligne-region-def">Lire une ligne <code>region def</code><a class="headerlink" href="#lire-une-ligne-region-def" title="Permanent link">&para;</a></h3>
-<p>Pas besoin de cette section pour configurer un répéteur : l’outil donne la ligne
-exacte. Elle aide quand vous voulez en lire une.</p>
-<div class="highlight"><pre><span></span><code>region def ytr|* on|* onqc|* can|* na
-</code></pre></div>
-<p><code>region def</code> construit la liste du répéteur en une ligne. La commande ajoute
-chaque nom à son tour, et <code>|*</code> veut dire « revenir en haut » avant le suivant :
-les noms se retrouvent côte à côte, pas les uns dans les autres. Envoyez ensuite
-<code>region</code> pour voir la liste :</p>
-<div class="highlight"><pre><span></span><code>*^ F
- ytr F
- on F
- onqc F
- can F
- na F
-</code></pre></div>
-<ul>
-<li><strong><code>F</code></strong> veut dire qu’il relaie ces messages.</li>
-<li><strong>La ligne <code>*</code></strong> concerne les messages sans étiquette. Elle a <code>F</code> sur un
-  répéteur de ville et pas de <code>F</code> sur un répéteur de bordure.</li>
-<li><strong><code>^</code></strong> marque sa région d’attache. Sur un nouveau répéteur, il est sur <code>*</code>.
-  Vous pouvez l’ignorer.</li>
-</ul>
-<p><code>region def</code> ajoute seulement des noms. La commande ne retire jamais ceux qui
-sont déjà là : sur un répéteur déjà en service, les anciennes régions sont donc
-retirées d’abord. Voir <a href="#old-regions">Retirer les anciennes régions</a>. Avant la
-version 1.16, le micrologiciel construit la même liste un nom par ligne. Voir
-<a href="#older-firmware">Micrologiciels plus anciens</a>.</p>
-<h3 id="route-discovery">Comment les messages trouvent leur chemin d’une ville à l’autre<a class="headerlink" href="#route-discovery" title="Permanent link">&para;</a></h3>
-<p>Pas besoin d’entendre chaque répéteur du trajet pour écrire à quelqu’un d’une
-autre ville. Le premier message privé à un contact, avant qu’un chemin soit
-connu, se répand dans le réseau avec votre <strong>portée par défaut</strong>. La réponse qui
-indique le chemin à votre appareil compagnon revient avec la portée par défaut
-<strong>de votre contact</strong>. Ensuite, les messages suivent le chemin enregistré et les
-étiquettes ne comptent plus.</p>
-<p>Les deux portées par défaut doivent donc être des étiquettes que les répéteurs
-entre les deux relaient. Les répéteurs configurés avec l’outil en Ontario et au
-Québec ont tous <code>onqc</code> : cette étiquette fonctionne entre Belleville et
-Montréal, dans les deux sens. Une étiquette de région comme <code>ytr</code> s’arrête au
-premier répéteur qui ne l’a pas, juste après Quinte West, et un message sans
-étiquette s’arrête au premier répéteur de bordure. C’est pourquoi les appareils compagnons ont une
-portée par défaut. Voir <a href="#companions">Portées des appareils compagnons</a>.</p>
-<p>Il faut quand même les coordonnées de votre contact et des liaisons radio
-fonctionnelles entre vous. La
-<a href="https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#54-q-how-does-a-node-discover-a-path-to-its-destination-and-then-use-it-to-send-messages-in-the-future-instead-of-flooding-every-message-it-sends-like-meshtastic">FAQ de MeshCore (en anglais)</a>
-explique comment les chemins sont trouvés.</p>
 <h2 id="settings">Ce que fait chaque réglage<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
 <p>L’outil de configuration explique chaque commande de sa liste en une phrase.
 Voici les mêmes explications, réunies au même endroit. Les exemples sont ceux
@@ -4255,7 +3659,8 @@ bordure gardent ces échanges locaux dans leur région, tandis que les messages
 <ul>
 <li><strong>Être près d’une limite ne suffit pas.</strong> Ce qui compte, ce sont les
   répéteurs qu’il entend régulièrement.</li>
-<li><strong>Vérifiez ses voisins sur <a href="https://meshmapper.net/">MeshMapper</a>.</strong> Cliquez
+<li><strong>Vérifiez ses voisins sur <a href="https://meshmapper.net/">MeshMapper</a>, la carte
+  communautaire du réseau.</strong> Cliquez
   sur votre répéteur pour voir les répéteurs qu’il entend, avec la fréquence et
   la date des derniers échanges sur chaque liaison. Plusieurs voisins dans une
   autre région, entendus souvent et récemment, en font un répéteur de bordure.
@@ -4295,245 +3700,6 @@ répéteurs peuvent aussi limiter leur parcours avec <code>set flood.max.unscope
 Les messages étiquetés gardent la limite de 16 sauts. L’outil n’ajoute pas
 cette ligne : utilisez-la seulement si les opérateurs de votre secteur sont
 d’accord.</p>
-<h2 id="companions">Portées des appareils compagnons<a class="headerlink" href="#companions" title="Permanent link">&para;</a></h2>
-<p>Votre appareil compagnon met une portée sur ce que vous envoyez. Chaque canal
-peut avoir la sienne, et tout le reste utilise votre <strong>portée par défaut</strong>.
-Réglez deux choses :</p>
-<ol>
-<li><strong>Votre portée par défaut</strong>, pour que les messages privés passent d’une
-   ville à l’autre.</li>
-<li><strong>Votre région sur chaque canal</strong>, pour que les échanges locaux restent
-   locaux.</li>
-</ol>
-<div class="admonition note">
-<p class="admonition-title">Réglez dès maintenant votre portée par défaut</p>
-<p>Les répéteurs configurés avec l’<a href="../">outil de configuration de meshcore.ca</a>
-relaient les messages selon leur portée. Les répéteurs de bordure ne
-relaient pas les messages sans portée : sans portée par défaut, vos
-messages risquent de ne pas dépasser votre secteur.</p>
-<ul>
-<li><strong>Ontario ou Québec :</strong> utilisez <code>onqc</code>.</li>
-<li><strong>Ailleurs :</strong> utilisez le code de votre province, comme <code>ns</code> ou <code>bc</code>,
-  sauf si votre communauté a convenu d’autre chose.</li>
-</ul>
-</div>
-<p>Dans l’application MeshCore, version 1.43 ou plus récente, ce réglage se trouve
-sous <strong>Settings → Network Settings → Default Region Scope</strong>. Le
-<a href="../../start/companion/#regler-votre-portee-par-defaut">guide de l’appareil compagnon</a>
-montre chaque étape avec des captures d’écran.</p>
-<p><strong>Pourquoi une portée par défaut large?</strong> La portée par défaut sert aux
-messages privés : on ne peut pas donner sa propre portée à un seul d’entre eux.
-Le premier message à un contact utilise votre portée par défaut, et la réponse
-qui établit le chemin utilise celle de votre contact (voir
-<a href="#route-discovery">Comment les messages trouvent leur chemin d’une ville à l’autre</a>).
-La portée par défaut doit donc être une étiquette relayée partout où vous
-voulez joindre quelqu’un.</p>
-<ul>
-<li><strong>Ontario et Québec :</strong> <code>onqc</code> est relayée dans les deux provinces : elle
-  fonctionne donc entre n’importe quelles villes de l’Ontario et du Québec.</li>
-<li><strong>Ailleurs :</strong> utilisez ce que votre communauté a décidé. C’est souvent le
-  code de votre province, et ce peut être <code>can</code>, <code>na</code> ou une autre étiquette que
-  votre réseau a convenu de relayer.</li>
-</ul>
-<div class="admonition warning">
-<p class="admonition-title">Réglez ensuite Public et tous vos autres canaux sur votre région</p>
-<p>Un canal sans portée propre utilise votre portée par défaut. Vos messages
-peuvent alors circuler dans toute la province ou, avec <code>onqc</code>, en Ontario et
-au Québec. Dès que vous avez une portée par défaut,
-<a href="#scope-a-channel">donnez à chaque canal le code de votre région</a>, par
-exemple <code>yow</code>.</p>
-</div>
-<h3 id="scope-a-channel">Donner une portée à un canal<a class="headerlink" href="#scope-a-channel" title="Permanent link">&para;</a></h3>
-<p>Chaque canal reçoit le code de votre région, sauf s’il doit aller plus loin :</p>
-<table>
-<thead>
-<tr>
-<th>Canal</th>
-<th>Portée</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>Public</code></td>
-<td>Votre région, par exemple <code>yow</code></td>
-</tr>
-<tr>
-<td>Tous les autres canaux, comme <code>#testing</code>, <code>#bots</code> ou les vôtres</td>
-<td>Votre région</td>
-</tr>
-<tr>
-<td><code>#onqc</code></td>
-<td><code>onqc</code> : le canal pour échanger avec des gens de l’Ontario et du Québec</td>
-</tr>
-<tr>
-<td>Un autre canal qui doit aller plus loin</td>
-<td>Votre province ou <code>onqc</code>, selon l’entente entre les personnes qui l’utilisent</td>
-</tr>
-</tbody>
-</table>
-<p>Répétez ces étapes pour chaque canal. Dans les captures d’écran, le canal
-<code>#testing</code> a la portée <code>yow</code>; utilisez plutôt votre propre étiquette.</p>
-<ol>
-<li>
-<p>Touchez <strong>Channels</strong> dans la barre du bas et ouvrez le canal.</p>
-<p><a href="../../../assets/images/onqc-scopes/companion-07-channels.webp"><img alt="Liste des canaux avec Public en haut" height="652" loading="lazy" src="../../../assets/images/onqc-scopes/companion-07-channels.webp" width="300" /></a></p>
-</li>
-<li>
-<p>Touchez <strong>⋮</strong> en haut à droite et choisissez <strong>Set Region Scope</strong>.</p>
-<p><a href="../../../assets/images/onqc-scopes/companion-13-testing-menu.webp"><img alt="Menu du canal #testing avec Set Region Scope" height="652" loading="lazy" src="../../../assets/images/onqc-scopes/companion-13-testing-menu.webp" width="300" /></a></p>
-</li>
-<li>
-<p>Si votre étiquette n’est pas dans la liste, touchez <strong>+</strong>, tapez-la (par
-   exemple <code>yow</code>) et touchez le <strong>crochet</strong>.</p>
-<p><a href="../../../assets/images/onqc-scopes/companion-15-add-yow.webp"><img alt="Écran Add Region avec yow tapé" height="652" loading="lazy" src="../../../assets/images/onqc-scopes/companion-15-add-yow.webp" width="300" /></a></p>
-</li>
-<li>
-<p>Si vous en avez ajouté une, vous verrez <strong>Region has been added!</strong> Touchez
-   votre étiquette pour la sélectionner.</p>
-<p><a href="../../../assets/images/onqc-scopes/companion-16-yow-added.webp"><img alt="Liste Select Region avec onqc et yow et le message Region has been added" height="652" loading="lazy" src="../../../assets/images/onqc-scopes/companion-16-yow-added.webp" width="300" /></a></p>
-</li>
-<li>
-<p>L’en-tête affiche maintenant <strong>Region: yow</strong>. Seuls les répéteurs qui ont cette
-   étiquette dans leur liste de régions relaient les messages de ce canal.</p>
-<p><a href="../../../assets/images/onqc-scopes/companion-17-testing-scoped.webp"><img alt="En-tête du canal #testing affichant Region: yow" height="652" loading="lazy" src="../../../assets/images/onqc-scopes/companion-17-testing-scoped.webp" width="300" /></a></p>
-</li>
-</ol>
-<p><strong>Pourquoi garder les canaux locaux?</strong> Avec Ottawa, Montréal et Québec sur un seul
-<code>Public</code>, les conversations étaient impossibles à suivre et les répéteurs
-passaient beaucoup plus de temps à émettre. Pour parler au-delà de votre région, utilisez un canal
-plus large, comme <code>#onqc</code>.</p>
-<p>Aucun canal n’a d’administrateur : personne ne peut le régler à votre place.
-Donner une portée à vos canaux est la dernière phase du déploiement des portées :
-à partir de janvier 2027, attendez-vous à des rappels sur le réseau et sur
-<a href="https://discord.gg/GBCP4xdgNv">Discord</a>.</p>
-<p>Les messages avec portée sont un peu plus courts : l’application permet moins
-de caractères par message. Sur <code>Public</code>, la limite est passée de 137 à 127
-caractères lors de nos essais.</p>
-<h3 id="bots-and-meshmapper">Robots et MeshMapper<a class="headerlink" href="#bots-and-meshmapper" title="Permanent link">&para;</a></h3>
-<p>Les robots et <a href="https://meshmapper.net/">MeshMapper</a> utilisent l’étiquette de
-leur région, comme <code>ytr</code>, pour que leurs messages restent dans leur secteur.</p>
-<ul>
-<li><strong>Robots :</strong> sur l’appareil compagnon du robot, réglez <strong>Default Region
-  Scope</strong> sur le code de votre région, de la même façon que ci-dessus. Réglez
-  aussi sur votre région les canaux où il publie.</li>
-<li><strong>MeshMapper :</strong> utilisez le code de votre région comme portée pour ses
-  messages.</li>
-</ul>
-<p>Un message étiqueté ne passe que par les répéteurs qui ont son étiquette :
-vérifiez donc que les répéteurs autour de vous ont été configurés avec elle.</p>
-<h2 id="starter-regions">Régions initiales<a class="headerlink" href="#starter-regions" title="Permanent link">&para;</a></h2>
-<p>Là où MeshMapper n’a pas encore de zone, MeshCore Canada comble le vide avec une
-région initiale. Les régions initiales utilisent de vrais codes d’aéroport et
-fonctionnent comme les autres régions, mais <strong>ce ne sont pas des zones
-MeshMapper, et elles ne garantissent aucune couverture radio</strong>. La page Trouver votre zone les
-trace avec des contours gris en pointillé. Vérifiez auprès des opérateurs de
-votre secteur avant de vous y fier.</p>
-<table>
-<thead>
-<tr>
-<th>Secteur</th>
-<th>Région</th>
-<th>Origine du code</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Île-du-Prince-Édouard</td>
-<td><code>yyg</code></td>
-<td><a href="https://flyyyg.com/">Charlottetown</a></td>
-</tr>
-<tr>
-<td>Terre-Neuve</td>
-<td><code>yyt</code></td>
-<td><a href="https://stjohnsairport.com/">Saint-Jean</a></td>
-</tr>
-<tr>
-<td>Labrador</td>
-<td><code>yyr</code></td>
-<td><a href="https://goosebayairport.com/">Happy Valley–Goose Bay</a></td>
-</tr>
-<tr>
-<td>Yukon</td>
-<td><code>yxy</code></td>
-<td><a href="https://yukonairports.ca/contact-information">Whitehorse</a></td>
-</tr>
-<tr>
-<td>Territoires du Nord-Ouest</td>
-<td><code>yzf</code></td>
-<td><a href="https://tc.canada.ca/fr/aviation/exploitation-aeroports-aerodromes/liste-aeroports-appartenant-transports-canada">Yellowknife</a></td>
-</tr>
-<tr>
-<td>Nunavut</td>
-<td><code>yfb</code></td>
-<td><a href="https://tc.canada.ca/fr/aviation/exploitation-aeroports-aerodromes/liste-aeroports-appartenant-transports-canada">Iqaluit</a></td>
-</tr>
-</tbody>
-</table>
-<p>Dans les autres provinces, ces pôles comblent les espaces restants :</p>
-<table>
-<thead>
-<tr>
-<th>Province</th>
-<th>Régions initiales</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>C.-B.</td>
-<td><code>ylw</code> Kelowna, <code>yxs</code> Prince George, <code>yxt</code> Terrace, <code>yxc</code> Cranbrook</td>
-</tr>
-<tr>
-<td>Alb.</td>
-<td><code>ymm</code> Fort McMurray, <code>yqu</code> Grande Prairie</td>
-</tr>
-<tr>
-<td>Sask.</td>
-<td><code>yxe</code> Saskatoon, <code>yqr</code> Regina</td>
-</tr>
-<tr>
-<td>Man.</td>
-<td><code>ybr</code> Brandon, <code>yth</code> Thompson, <code>yyq</code> Churchill</td>
-</tr>
-<tr>
-<td>Ont.</td>
-<td><code>ysb</code> Sudbury, <code>yam</code> Sault-Sainte-Marie, <code>yts</code> Timmins, <code>yqk</code> Kenora</td>
-</tr>
-<tr>
-<td>Qc</td>
-<td><code>yvo</code> Val-d’Or, <code>yzv</code> Sept-Îles, <code>yvp</code> Kuujjuaq</td>
-</tr>
-<tr>
-<td>N.-B.</td>
-<td><code>yqm</code> Moncton, <code>yfc</code> Fredericton</td>
-</tr>
-<tr>
-<td>N.-É.</td>
-<td><code>yqi</code> Yarmouth</td>
-</tr>
-</tbody>
-</table>
-<p>Les terres qu’aucune région ne couvre vont au centre régional le plus proche
-dans leur province : une région MeshMapper ou un des pôles ci-dessus.</p>
-<p>Un répéteur à Charlottetown a <code>yyg</code>, <code>pe</code>, <code>can</code> et <code>na</code>; un répéteur à
-Whitehorse a <code>yxy</code>, <code>yt</code>, <code>can</code> et <code>na</code>. Ni l’un ni l’autre n’utilise <code>onqc</code>.
-L’<a href="../">outil de configuration</a> donne les commandes.</p>
-<h3 id="planning-extensions">Extensions proposées<a class="headerlink" href="#planning-extensions" title="Permanent link">&para;</a></h3>
-<p>Un espace juste à côté d’une région MeshMapper peut reprendre son code comme
-<strong>extension proposée</strong>. Par exemple, le point <code>43.8678, -81.2619</code> près de
-Wingham est dans <code>ykf</code>, pas dans <code>ysb</code> (Sudbury). Goderich est dans <code>yxu</code>, et
-Kincardine dans <code>ylk</code>.</p>
-<p>Les extensions sont des surfaces distinctes en pointillé sur la carte. Elles ne
-changent pas les zones de MeshMapper, et la page Trouver votre zone indique quel genre de surface
-contient votre point. Comme les régions initiales, elles doivent être revues
-localement et ne représentent pas la couverture radio mesurée.</p>
-<p>Les régions initiales et les extensions sont de grands points de départ, pas la
-promesse que des villes éloignées peuvent s’entendre. Les zones de MeshMapper
-ont toujours priorité : demandez dans <a href="https://meshmapper.net/">MeshMapper</a>
-l’ajout ou la modification d’une zone. Pour proposer un changement à une région
-initiale ou à une extension, <a href="../../submit-idea/">envoyez une proposition communautaire</a>.</p>
-<p>Les contours suivent les limites des provinces et des territoires de
-Statistique Canada. Le Labrador correspond aux divisions de recensement 10 et
-11; Terre-Neuve couvre le reste de la province.</p>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://meshmapper.net/">MeshMapper</a></li>
@@ -4667,9 +3833,7 @@ Statistique Canada. Le Labrador correspond aux divisions de recensement 10 et
     
   
     
-      <script src="../../../assets/regions/modules/iata-scopes.js?v=20261130-1" defer></script>
-    
-      <script src="../../../assets/setup/scope-demo.js?v=20261102-1" defer></script>
+      <script src="../../../assets/javascripts/guide-moved.js?v=20261212-1" defer></script>
     
     
   

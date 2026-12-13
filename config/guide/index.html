@@ -6,14 +6,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What repeaters and repeater observers do, how scopes and regions decide where messages go, and what each setup command means.">
+        <meta name="description" content="What repeaters and repeater observers do, what each setup command means, and how city and edge repeaters differ.">
       
       
       
         <link rel="canonical" href="https://meshcore.ca/config/guide/">
       
       
-        <link rel="prev" href="../map/">
+        <link rel="prev" href="../scopes/">
       
       
         <link rel="next" href="../../analyzer/verify/">
@@ -73,7 +73,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MeshCore Canada">
     <meta property="og:title" content="How repeaters work">
-    <meta property="og:description" content="What repeaters and repeater observers do, how scopes and regions decide where messages go, and what each setup command means.">
+    <meta property="og:description" content="What repeaters and repeater observers do, what each setup command means, and how city and edge repeaters differ.">
     <meta property="og:url" content="https://meshcore.ca/config/guide/">
     <meta property="og:image" content="https://meshcore.ca/assets/MeshCore-Canada-Logo.png">
     <meta name="twitter:card" content="summary">
@@ -82,7 +82,7 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "How repeaters work",
-        "description": "What repeaters and repeater observers do, how scopes and regions decide where messages go, and what each setup command means.",
+        "description": "What repeaters and repeater observers do, what each setup command means, and how city and edge repeaters differ.",
         "url": "https://meshcore.ca/config/guide/",
         "isPartOf": {
           "@type": "WebSite",
@@ -94,8 +94,6 @@
     
     
     
-    
-      <link rel="stylesheet" href="../../assets/setup/scope-demo.css?v=20261102-1">
     
   
 
@@ -1848,6 +1846,41 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scopes and regions
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--verified"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1943,122 +1976,6 @@
       
     </span>
   </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#scopes-and-regions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scopes and regions
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Scopes and regions">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#one-code-two-names" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        One code, two names
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#which-region-is-mine" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Which region is mine?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-five-labels" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The five labels
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#how-a-repeater-decides" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How a repeater decides
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#who-passes-on-what" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Who passes on what
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#scope-demo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Try it: which towns does a label reach?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#why-airport-codes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why airport codes?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#reading-a-region-def-line" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Reading a region def line
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#route-discovery" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How messages find their way between cities
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2251,73 +2168,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#companions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Companion scopes
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Companion scopes">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#scope-a-channel" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scope a channel
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bots-and-meshmapper" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Bots and MeshMapper
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#starter-regions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Starter regions
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Starter regions">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#planning-extensions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Planning extensions
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#sources" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2360,10 +2210,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
             
   
   
@@ -2381,8 +2231,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3204,122 +3054,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#scopes-and-regions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scopes and regions
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Scopes and regions">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#one-code-two-names" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        One code, two names
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#which-region-is-mine" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Which region is mine?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-five-labels" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The five labels
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#how-a-repeater-decides" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How a repeater decides
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#who-passes-on-what" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Who passes on what
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#scope-demo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Try it: which towns does a label reach?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#why-airport-codes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why airport codes?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#reading-a-region-def-line" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Reading a region def line
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#route-discovery" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How messages find their way between cities
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#settings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3508,73 +3242,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#companions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Companion scopes
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Companion scopes">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#scope-a-channel" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scope a channel
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bots-and-meshmapper" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Bots and MeshMapper
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#starter-regions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Starter regions
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Starter regions">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#planning-extensions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Planning extensions
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#sources" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3672,16 +3339,15 @@
 
   
 <p>This page explains the ideas behind the <a href="../">setup tool</a>: what a repeater
-does, how scopes and regions decide where messages go, and what each command in
-the tool's list means. You don't need to read it first: the tool asks one
-question at a time and explains every command as you go.</p>
+does and what each command in the tool's list means. You don't need to read it
+first: the tool asks one question at a time and explains every command as you go.</p>
+<p>How labels decide where a message goes is on its own page,
+<a href="../scopes/">Scopes and regions</a>. The scopes for your own radio are in
+<a href="../../start/companion/#choose-a-scope">Set up a companion</a>.</p>
 <p><strong>On this page:</strong> <a href="#what-a-repeater-is">What a repeater is</a> ·
 <a href="#repeater-observers">Repeater observers</a> ·
-<a href="#scopes-and-regions">Scopes and regions</a> ·
 <a href="#settings">What each setting does</a> ·
-<a href="#city-or-edge">City or edge repeater</a> ·
-<a href="#companions">Companion scopes</a> ·
-<a href="#starter-regions">Starter regions</a></p>
+<a href="#city-or-edge">City or edge repeater</a></p>
 <h2 id="what-a-repeater-is">What a repeater is<a class="headerlink" href="#what-a-repeater-is" title="Permanent link">&para;</a></h2>
 <p>A repeater passes messages on so they reach further.</p>
 <p>It's a MeshCore radio that stays switched on in one place, ideally up high on a
@@ -3693,7 +3359,7 @@ is one <strong>hop</strong>.</p>
 <p>Before it passes a message on, a repeater checks two things:</p>
 <ul>
 <li><strong>Is the message labelled for somewhere it serves?</strong> Its region list decides
-  that. See <a href="#scopes-and-regions">Scopes and regions</a>.</li>
+  that. See <a href="../scopes/">Scopes and regions</a>.</li>
 <li><strong>Has it gone too far already?</strong> After 16 hops, no repeater passes it on.</li>
 </ul>
 <p>Every device nearby has to use the same radio settings, or they can't hear each
@@ -3730,244 +3396,6 @@ Assistant or a small computer next to a radio:
 <a href="../../analyzer/intro/">Set up a network observer</a> helps you choose one.
 <a href="../../analyzer/data-collection-access/">Observer data and privacy</a> explains
 what the reports contain.</p>
-<h2 id="scopes-and-regions">Scopes and regions<a class="headerlink" href="#scopes-and-regions" title="Permanent link">&para;</a></h2>
-<p><strong>A scope is a label on a message saying how far it should travel. A region list
-is the labels a repeater agrees to pass on.</strong></p>
-<p>That's the whole idea. For example:</p>
-<ul>
-<li><strong>A message labelled <code>ytr</code> stays around Belleville.</strong> Repeaters in Quinte
-  West have <code>ytr</code> on their list, so they pass it on. Kingston's repeaters
-  don't, so it stops there.</li>
-<li><strong>A message labelled <code>on</code> crosses Ontario</strong>, because every Ontario repeater
-  has <code>on</code> on its list.</li>
-</ul>
-<h3 id="one-code-two-names">One code, two names<a class="headerlink" href="#one-code-two-names" title="Permanent link">&para;</a></h3>
-<p>The same short codes show up in two places:</p>
-<ul>
-<li><strong>On a message, the label is a scope.</strong> You set it on your companion and on
-  each channel. The MeshCore app calls it a <em>region scope</em>.</li>
-<li><strong>On a repeater, the labels it passes on are its regions</strong>, kept in its
-  region list.</li>
-</ul>
-<p>A region is also the area a repeater serves. Regions are named after the
-nearest airport code: Belleville is in <code>ytr</code>, Quinte West. A repeater's region
-decides which messages it passes on.</p>
-<h3 id="which-region-is-mine">Which region is mine?<a class="headerlink" href="#which-region-is-mine" title="Permanent link">&para;</a></h3>
-<p>The <a href="../">setup tool</a> finds it from the town, street address or
-coordinates where the repeater will be, and the <a href="../map/">Find your zone</a> page
-shows them all. Coordinates aren't sent to any search; a town or street address is looked
-up with the Government of Canada's place search (geo.ca).</p>
-<ul>
-<li><strong>Near a provincial border, pick the side it's really on.</strong> The <code>yow</code> region
-  crosses the Ottawa River: an Ottawa repeater has <code>yow</code> and <code>on</code>, a Gatineau
-  repeater <code>yow</code> and <code>qc</code>. A street address or coordinates settle it.</li>
-<li><strong>Towns in the same region share its code.</strong> Ottawa and Gatineau are both
-  <code>yow</code>.</li>
-<li><strong>No zone for your area?</strong> <a href="https://meshmapper.net/">MeshMapper</a>, the
-  community map that draws each region's area, doesn't cover everywhere. The Find
-  your zone page then shows a MeshCore Canada <a href="#starter-regions">starter region</a>
-  instead.</li>
-<li><strong>Write codes in lowercase.</strong> You can search for <code>YTR</code>, but on the air <code>ytr</code>
-  and <code>YTR</code> are two different labels.</li>
-</ul>
-<h3 id="the-five-labels">The five labels<a class="headerlink" href="#the-five-labels" title="Permanent link">&para;</a></h3>
-<p>From smallest to largest:</p>
-<table>
-<thead>
-<tr>
-<th>Label</th>
-<th>Example</th>
-<th>What it covers</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Region</td>
-<td><code>ytr</code>, <code>yow</code>, <code>yhz</code></td>
-<td>One area, named after its airport code</td>
-</tr>
-<tr>
-<td>Province or territory</td>
-<td><code>on</code>, <code>qc</code>, <code>ns</code></td>
-<td>The province the repeater is in</td>
-</tr>
-<tr>
-<td>Ontario + Québec</td>
-<td><code>onqc</code></td>
-<td>Both provinces, as one shared mesh</td>
-</tr>
-<tr>
-<td>Canada</td>
-<td><code>can</code></td>
-<td>All of Canada. On every list</td>
-</tr>
-<tr>
-<td>North America</td>
-<td><code>na</code></td>
-<td>Canada and the US. On every list</td>
-</tr>
-</tbody>
-</table>
-<p>A Belleville repeater has <code>ytr</code>, <code>on</code>, <code>onqc</code>, <code>can</code> and <code>na</code>. A Halifax repeater
-has <code>yhz</code>, <code>ns</code>, <code>can</code> and <code>na</code>: <code>onqc</code> is only for Ontario and Québec.</p>
-<p><code>can</code> and <code>na</code> are on every list so that Canada-wide or cross-border messages
-can work without anyone setting up their repeater again. On their own, they
-don't make a message reach another province or country: every repeater along
-the way has to have them. Use them where your community has agreed to; Ontario
-and Québec use <code>onqc</code> instead for now.</p>
-<p><strong>Each label stands alone.</strong> The labels go from small to large, but they don't
-sit inside each other: having <code>on</code> doesn't mean having <code>ytr</code>. Each label has
-to be on the list by itself, which is why the setup tool puts every one that
-applies on every repeater.</p>
-<h3 id="how-a-repeater-decides">How a repeater decides<a class="headerlink" href="#how-a-repeater-decides" title="Permanent link">&para;</a></h3>
-<p>When a message reaches a repeater, the repeater compares its label with its list:</p>
-<ul>
-<li><strong>The label is on its list:</strong> it passes the message on.</li>
-<li><strong>The label isn't on its list:</strong> it doesn't.</li>
-<li><strong>No label at all:</strong> the message counts as <code>*</code>, the star that stands for "no
-  label". It's passed on only if <code>*</code> is allowed, which city repeaters do and
-  edge repeaters don't. Older apps send messages with no label, and so does a
-  companion with no default scope.</li>
-<li><strong>Too many hops:</strong> after 16 hops it stops, whatever its label.</li>
-</ul>
-<p>A Belleville city repeater's list is <code>*</code>, <code>ytr</code>, <code>on</code>, <code>onqc</code>, <code>can</code> and <code>na</code>. So:</p>
-<table>
-<thead>
-<tr>
-<th>Message</th>
-<th>Label</th>
-<th>Belleville city repeater</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Belleville test channel</td>
-<td><code>ytr</code></td>
-<td>Passes it on</td>
-</tr>
-<tr>
-<td>First message to a friend in Montréal</td>
-<td><code>onqc</code></td>
-<td>Passes it on</td>
-</tr>
-<tr>
-<td>Someone on an older app</td>
-<td>none</td>
-<td>Passes it on</td>
-</tr>
-<tr>
-<td>Kingston channel</td>
-<td><code>ygk</code></td>
-<td>Doesn't pass it on</td>
-</tr>
-<tr>
-<td>Québec-wide channel</td>
-<td><code>qc</code></td>
-<td>Doesn't pass it on</td>
-</tr>
-</tbody>
-</table>
-<p>The repeater still hears every message: its list only decides which ones it
-passes on. Your companion receives everything that reaches it.</p>
-<p>A few details catch people out:</p>
-<ul>
-<li><strong>Spelling must be exact.</strong> <code>ytr</code>, <code>YTR</code> and <code>quinte</code> are three different labels.</li>
-<li><strong>Only messages that spread out are checked.</strong> Channel messages, and the first
-  direct message to a contact, spread out through every repeater that will pass
-  them on. This is called a <em>flood</em>. Once a direct message has a known path, it
-  follows that path and labels no longer matter.</li>
-<li><strong>A repeater with no regions set passes on only messages with no label.</strong>
-  A labelled message only travels once the repeaters along the way have its label.</li>
-<li><strong>A label isn't a lock or a fence.</strong> Anyone can put any label on a message,
-  and it doesn't check where you are. It only tells repeaters whether to pass the
-  message on.</li>
-</ul>
-<h3 id="who-passes-on-what">Who passes on what<a class="headerlink" href="#who-passes-on-what" title="Permanent link">&para;</a></h3>
-<p>Here's a stretch of mesh from Belleville to Kingston, with an edge repeater in
-between:</p>
-<ul>
-<li><strong>Belleville city repeaters</strong> have <code>*</code>, <code>ytr</code>, <code>on</code>, <code>onqc</code>, <code>can</code> and <code>na</code>.</li>
-<li><strong>The edge repeater</strong> has <code>ytr</code>, <code>ygk</code>, <code>on</code>, <code>onqc</code>, <code>can</code> and <code>na</code>, but not <code>*</code>.</li>
-<li><strong>Kingston city repeaters</strong> have <code>*</code>, <code>ygk</code>, <code>on</code>, <code>onqc</code>, <code>can</code> and <code>na</code>.</li>
-</ul>
-<p>Does each repeater pass the message on?</p>
-<ul>
-<li><strong>No label, sent in Belleville:</strong> Belleville passes it on. The edge repeater
-  doesn't, so Kingston isn't reached. It stays around Belleville.</li>
-<li><strong><code>ytr</code>, a Belleville channel:</strong> Belleville and the edge repeater pass it on.
-  Kingston's repeaters don't, so it stops there.</li>
-<li><strong><code>ygk</code>, a Kingston channel:</strong> the edge repeater and Kingston pass it on.
-  Belleville doesn't, so it stays around Kingston.</li>
-<li><strong><code>on</code>, an Ontario channel:</strong> all three pass it on, so it goes across
-  Ontario.</li>
-<li><strong><code>onqc</code>, a companion's default:</strong> all three pass it on, so it goes across
-  Ontario and Québec.</li>
-</ul>
-<p>This shows which repeaters pass a message on, not radio coverage. Anyone in
-range of a repeater still hears what it sends, and real meshes have more paths
-than this.</p>
-<h3 id="scope-demo">Try it: which towns does a label reach?<a class="headerlink" href="#scope-demo" title="Permanent link">&para;</a></h3>
-<p>This example shows which towns' city repeaters pass on a message, for each label
-you could put on it.</p>
-<div data-scope-demo></div>
-
-<noscript><p>The example needs JavaScript to run. The table and list above show the same idea.</p></noscript>
-
-<h3 id="why-airport-codes">Why airport codes?<a class="headerlink" href="#why-airport-codes" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>MeshMapper already uses them</strong>, for example <code>ytr.meshmapper.net</code>.</li>
-<li><strong>MeshCore already uses them elsewhere</strong>, such as the
-  <a href="../map/">location code every observer reports</a>. A second
-  set of names just for regions would only add confusion.</li>
-<li><strong>There are no accents or capital letters to get wrong.</strong> <code>montréal</code>,
-  <code>Montreal</code> and <code>montreal</code> would be three different labels.</li>
-<li><strong>They're easy to split later.</strong> If a town wants its own area one day, it can
-  use its own airport code and still keep its province and <code>onqc</code>.</li>
-</ul>
-<p>The code names the area, not the airport. The codes come from IATA, the airline
-industry group that assigns airport codes, which is why they are called IATA
-codes.</p>
-<h3 id="reading-a-region-def-line">Reading a <code>region def</code> line<a class="headerlink" href="#reading-a-region-def-line" title="Permanent link">&para;</a></h3>
-<p>You don't need this to set up a repeater: the tool gives you the exact line. It
-helps when you want to read one.</p>
-<div class="highlight"><pre><span></span><code>region def ytr|* on|* onqc|* can|* na
-</code></pre></div>
-<p><code>region def</code> builds the repeater's list in one line. It adds each name in turn,
-and <code>|*</code> means "go back to the top" before the next one, so the names end up side
-by side, not inside each other. Send <code>region</code> afterwards to see the list:</p>
-<div class="highlight"><pre><span></span><code>*^ F
- ytr F
- on F
- onqc F
- can F
- na F
-</code></pre></div>
-<ul>
-<li><strong><code>F</code></strong> means it passes those messages on.</li>
-<li><strong>The <code>*</code> line</strong> is for messages with no label. It has <code>F</code> on a city repeater
-  and no <code>F</code> on an edge repeater.</li>
-<li><strong><code>^</code></strong> marks its home region. On a new repeater it sits on <code>*</code>. You can
-  ignore it.</li>
-</ul>
-<p><code>region def</code> only adds names. It never removes the ones already there, so a
-repeater that's already running has its old regions cleared first: see
-<a href="#old-regions">Clearing old regions</a>. Firmware older than 1.16 builds the same
-list one name per line: see <a href="#older-firmware">Older firmware</a>.</p>
-<h3 id="route-discovery">How messages find their way between cities<a class="headerlink" href="#route-discovery" title="Permanent link">&para;</a></h3>
-<p>You don't need to hear every repeater along the way to message someone in
-another city. The first direct message to a contact, before a path is known,
-spreads out through the mesh with your <strong>default scope</strong>. The reply that tells
-your companion the path comes back with <strong>your contact's</strong> default scope. After
-that, messages follow the saved path and labels no longer matter.</p>
-<p>So both default scopes have to be labels the repeaters in between pass on.
-Repeaters set up with the tool in Ontario and Québec all have <code>onqc</code>, so it works
-between Belleville and Montréal in both directions. A region label like <code>ytr</code>
-stops at the first repeater without it, just outside Quinte West, and a message
-with no label stops at the first edge repeater. That's why companions set a default scope: see
-<a href="#companions">Companion scopes</a>.</p>
-<p>You still need your contact's details and working radio links between you. The
-<a href="https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#54-q-how-does-a-node-discover-a-path-to-its-destination-and-then-use-it-to-send-messages-in-the-future-instead-of-flooding-every-message-it-sends-like-meshtastic">MeshCore FAQ</a>
-explains how paths are found.</p>
 <h2 id="settings">What each setting does<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
 <p>The setup tool explains every command in its list in one sentence. These are the
 same explanations, all in one place. The examples are for a repeater in
@@ -4211,7 +3639,8 @@ far as their label says.</p>
 <ul>
 <li><strong>Being near a boundary isn't enough.</strong> What counts is which repeaters it
   regularly hears.</li>
-<li><strong>Check its neighbours on <a href="https://meshmapper.net/">MeshMapper</a>.</strong> Click your
+<li><strong>Check its neighbours on <a href="https://meshmapper.net/">MeshMapper</a>, the community
+  map of the mesh.</strong> Click your
   repeater to see the repeaters it hears, with how often and how recently each
   link was seen. Several neighbours in another region, heard often and
   recently, make it an edge repeater. A single link seen a few times, or not
@@ -4245,231 +3674,6 @@ agreed. Not sure? Leave them off.</p>
 also limit how far they travel with <code>set flood.max.unscoped 3</code>. Labelled
 messages keep the 16-hop limit. The tool doesn't add this line: only use it if
 your local operators agree.</p>
-<h2 id="companions">Companion scopes<a class="headerlink" href="#companions" title="Permanent link">&para;</a></h2>
-<p>Your companion puts a scope on what you send. Each channel can have its own,
-and everything else uses your <strong>default scope</strong>. Set two things:</p>
-<ol>
-<li><strong>Your default scope</strong>, so direct messages get through between cities.</li>
-<li><strong>Your region on every channel</strong>, so local chatter stays local.</li>
-</ol>
-<div class="admonition note">
-<p class="admonition-title">Set your default scope now</p>
-<p>Repeaters set up with the <a href="../">meshcore.ca setup tool</a> pass messages
-on by scope. Edge repeaters don't pass on messages that have no scope, so
-without a default scope your messages may not reach beyond your own area.</p>
-<ul>
-<li><strong>Ontario or Québec:</strong> use <code>onqc</code>.</li>
-<li><strong>Elsewhere:</strong> use your province's code, such as <code>ns</code> or <code>bc</code>, unless
-  your community has agreed on something else.</li>
-</ul>
-</div>
-<p>In the MeshCore app, version 1.43 or newer, it's under
-<strong>Settings → Network Settings → Default Region Scope</strong>. The
-<a href="../../start/companion/#set-your-default-scope">companion guide</a> shows each step
-with screenshots.</p>
-<p><strong>Why a wide default scope?</strong> The default scope is there for direct messages:
-you can't give a single one its own scope. The first one to a contact uses your
-default scope, and the reply that sets up the path uses your contact's (see
-<a href="#route-discovery">How messages find their way between cities</a>). So the default
-has to be a label passed on everywhere you want to reach.</p>
-<ul>
-<li><strong>Ontario and Québec:</strong> <code>onqc</code> is passed on across both provinces, so it works
-  between any two cities there.</li>
-<li><strong>Elsewhere:</strong> use what your community has decided on. That's often your
-  province's code, and it can be <code>can</code>, <code>na</code> or another label your mesh has
-  agreed to carry.</li>
-</ul>
-<div class="admonition warning">
-<p class="admonition-title">Then set Public and every other channel to your region</p>
-<p>A channel without its own scope uses your default scope. Your messages can
-then travel across the province or, with <code>onqc</code>, across Ontario and Québec.
-Once you have a default scope,
-<a href="#scope-a-channel">give each channel your region code</a>, such as <code>yow</code>.</p>
-</div>
-<h3 id="scope-a-channel">Scope a channel<a class="headerlink" href="#scope-a-channel" title="Permanent link">&para;</a></h3>
-<p>Every channel gets your region code, unless it's meant to reach further:</p>
-<table>
-<thead>
-<tr>
-<th>Channel</th>
-<th>Scope</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>Public</code></td>
-<td>Your region, such as <code>yow</code></td>
-</tr>
-<tr>
-<td>Every other channel, such as <code>#testing</code>, <code>#bots</code> or your own</td>
-<td>Your region</td>
-</tr>
-<tr>
-<td><code>#onqc</code></td>
-<td><code>onqc</code>: the channel for talking across Ontario and Québec</td>
-</tr>
-<tr>
-<td>Another channel meant to reach further</td>
-<td>Your province or <code>onqc</code>, as the people using it agree</td>
-</tr>
-</tbody>
-</table>
-<p>Repeat these steps for each channel. The screenshots show <code>#testing</code> with the
-scope <code>yow</code>; use your own label instead.</p>
-<ol>
-<li>
-<p>Tap <strong>Channels</strong> in the bottom menu bar and open the channel.</p>
-<p><a href="../../assets/images/onqc-scopes/companion-07-channels.webp"><img alt="Channels list with Public at the top" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-07-channels.webp" width="300" /></a></p>
-</li>
-<li>
-<p>Tap <strong>⋮</strong> in the top right and choose <strong>Set Region Scope</strong>.</p>
-<p><a href="../../assets/images/onqc-scopes/companion-13-testing-menu.webp"><img alt="#testing channel menu with Set Region Scope" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-13-testing-menu.webp" width="300" /></a></p>
-</li>
-<li>
-<p>If your label isn't listed, tap <strong>+</strong>, type it (for example <code>yow</code>) and tap the
-   <strong>checkmark</strong>.</p>
-<p><a href="../../assets/images/onqc-scopes/companion-15-add-yow.webp"><img alt="Add Region screen with yow typed in" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-15-add-yow.webp" width="300" /></a></p>
-</li>
-<li>
-<p>If you added one, you'll see <strong>Region has been added!</strong> Tap your label to
-   select it.</p>
-<p><a href="../../assets/images/onqc-scopes/companion-16-yow-added.webp"><img alt="Select Region list with onqc and yow and a Region has been added message" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-16-yow-added.webp" width="300" /></a></p>
-</li>
-<li>
-<p>The header now shows <strong>Region: yow</strong>. Only repeaters with that label on their
-   region list pass this channel's messages on.</p>
-<p><a href="../../assets/images/onqc-scopes/companion-17-testing-scoped.webp"><img alt="#testing channel header showing Region: yow" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-17-testing-scoped.webp" width="300" /></a></p>
-</li>
-</ol>
-<p><strong>Why keep channels local?</strong> With Ottawa, Montréal and Québec City all on one
-<code>Public</code>, conversations were impossible to follow and repeaters spent far more
-time transmitting. To talk beyond your region, use a wider channel such as
-<code>#onqc</code>.</p>
-<p>No channel has an admin, so nobody can set this for you. Scoping your channels
-is the final phase of the scopes rollout: from January 2027, expect reminders on the
-mesh and on <a href="https://discord.gg/GBCP4xdgNv">Discord</a>.</p>
-<p>Scoped messages are a little shorter: the app allows fewer characters per
-message. On <code>Public</code>, the limit dropped from 137 to 127 characters in our
-testing.</p>
-<h3 id="bots-and-meshmapper">Bots and MeshMapper<a class="headerlink" href="#bots-and-meshmapper" title="Permanent link">&para;</a></h3>
-<p>Bots and <a href="https://meshmapper.net/">MeshMapper</a> use their region's label, such as
-<code>ytr</code>, so their messages stay in their own area.</p>
-<ul>
-<li><strong>Bots:</strong> on the bot's companion, set <strong>Default Region Scope</strong> to your region
-  code, the same way as above. Set the channels it posts in to your region too.</li>
-<li><strong>MeshMapper:</strong> use your region code as the scope for its messages.</li>
-</ul>
-<p>A labelled message only travels through repeaters that have its label, so check
-that the repeaters around you have been set up with it.</p>
-<h2 id="starter-regions">Starter regions<a class="headerlink" href="#starter-regions" title="Permanent link">&para;</a></h2>
-<p>Where MeshMapper has no zone yet, MeshCore Canada fills the gap with a starter
-region. Starter regions use real airport codes and work like any other region,
-but they're <strong>not MeshMapper zones, and they don't claim radio coverage</strong>. The Find your
-zone page draws them with dashed grey outlines. Check with local operators before
-relying on one.</p>
-<table>
-<thead>
-<tr>
-<th>Area</th>
-<th>Region</th>
-<th>Code from</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Prince Edward Island</td>
-<td><code>yyg</code></td>
-<td><a href="https://flyyyg.com/">Charlottetown</a></td>
-</tr>
-<tr>
-<td>Newfoundland</td>
-<td><code>yyt</code></td>
-<td><a href="https://stjohnsairport.com/">St. John's</a></td>
-</tr>
-<tr>
-<td>Labrador</td>
-<td><code>yyr</code></td>
-<td><a href="https://goosebayairport.com/">Happy Valley–Goose Bay</a></td>
-</tr>
-<tr>
-<td>Yukon</td>
-<td><code>yxy</code></td>
-<td><a href="https://yukonairports.ca/contact-information">Whitehorse</a></td>
-</tr>
-<tr>
-<td>Northwest Territories</td>
-<td><code>yzf</code></td>
-<td><a href="https://tc.canada.ca/en/aviation/operating-airports-aerodromes/list-airports-owned-transport-canada">Yellowknife</a></td>
-</tr>
-<tr>
-<td>Nunavut</td>
-<td><code>yfb</code></td>
-<td><a href="https://tc.canada.ca/en/aviation/operating-airports-aerodromes/list-airports-owned-transport-canada">Iqaluit</a></td>
-</tr>
-</tbody>
-</table>
-<p>In the other provinces, these hubs fill the remaining gaps:</p>
-<table>
-<thead>
-<tr>
-<th>Province</th>
-<th>Starter regions</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>BC</td>
-<td><code>ylw</code> Kelowna, <code>yxs</code> Prince George, <code>yxt</code> Terrace, <code>yxc</code> Cranbrook</td>
-</tr>
-<tr>
-<td>AB</td>
-<td><code>ymm</code> Fort McMurray, <code>yqu</code> Grande Prairie</td>
-</tr>
-<tr>
-<td>SK</td>
-<td><code>yxe</code> Saskatoon, <code>yqr</code> Regina</td>
-</tr>
-<tr>
-<td>MB</td>
-<td><code>ybr</code> Brandon, <code>yth</code> Thompson, <code>yyq</code> Churchill</td>
-</tr>
-<tr>
-<td>ON</td>
-<td><code>ysb</code> Sudbury, <code>yam</code> Sault Ste. Marie, <code>yts</code> Timmins, <code>yqk</code> Kenora</td>
-</tr>
-<tr>
-<td>QC</td>
-<td><code>yvo</code> Val-d’Or, <code>yzv</code> Sept-Îles, <code>yvp</code> Kuujjuaq</td>
-</tr>
-<tr>
-<td>NB</td>
-<td><code>yqm</code> Moncton, <code>yfc</code> Fredericton</td>
-</tr>
-<tr>
-<td>NS</td>
-<td><code>yqi</code> Yarmouth</td>
-</tr>
-</tbody>
-</table>
-<p>Land that no region covers goes to the closest regional centre in its province:
-a MeshMapper region or one of the hubs above.</p>
-<p>A repeater in Charlottetown has <code>yyg</code>, <code>pe</code>, <code>can</code> and <code>na</code>; one in Whitehorse
-has <code>yxy</code>, <code>yt</code>, <code>can</code> and <code>na</code>. Neither uses <code>onqc</code>. The <a href="../">setup tool</a>
-gives the commands.</p>
-<h3 id="planning-extensions">Planning extensions<a class="headerlink" href="#planning-extensions" title="Permanent link">&para;</a></h3>
-<p>A gap right next to a MeshMapper region can use that region's code as a
-<strong>planning extension</strong>. For example, the Wingham-area point <code>43.8678, -81.2619</code>
-is in <code>ykf</code>, not Sudbury's <code>ysb</code>. Goderich is in <code>yxu</code>, and Kincardine in <code>ylk</code>.</p>
-<p>Extensions are separate dashed areas on the map. They don't change MeshMapper's
-zones, and the Find your zone page says which kind of area your point is in. Like starter
-regions, they need local review and don't show measured radio coverage.</p>
-<p>Starter regions and extensions are broad starting points, not a promise that
-distant towns can hear each other. MeshMapper's zones always come first: ask in
-<a href="https://meshmapper.net/">MeshMapper</a> to add or change a zone. To suggest a
-change to a starter region or an extension,
-<a href="../../submit-idea/">send a community proposal</a>.</p>
-<p>The outlines follow Statistics Canada's province and territory boundaries.
-Labrador is census divisions 10 and 11; Newfoundland is the rest of the province.</p>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://meshmapper.net/">MeshMapper</a></li>
@@ -4603,9 +3807,7 @@ Labrador is census divisions 10 and 11; Newfoundland is the rest of the province
     
   
     
-      <script src="../../assets/regions/modules/iata-scopes.js?v=20261130-1" defer></script>
-    
-      <script src="../../assets/setup/scope-demo.js?v=20261102-1" defer></script>
+      <script src="../../assets/javascripts/guide-moved.js?v=20261212-1" defer></script>
     
     
   
