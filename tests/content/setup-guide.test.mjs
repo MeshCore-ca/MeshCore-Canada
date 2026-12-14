@@ -365,6 +365,9 @@ test("the region standard page is gone and its old addresses lead to the explain
   assert.match(config, /^ {6}- How repeaters work: config\/guide\.md$/m);
   assert.match(config, /^ {12}How repeaters work: Comprendre les répéteurs$/m);
   assert.match(config, /^ {6}- Scopes and regions: config\/scopes\.md$/m);
+  // Both explainers sit under Learn, which comes before Network Tools in the menu.
+  const learn = config.slice(config.indexOf("  - Learn:\n"), config.indexOf("  - Network Tools:\n"));
+  assert.match(learn, /config\/scopes\.md\n {6}- How repeaters work: config\/guide\.md/, "Learn holds both explainers");
   assert.match(config, /^ {12}Scopes and regions: Portées et régions$/m);
 });
 

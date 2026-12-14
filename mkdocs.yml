@@ -244,11 +244,17 @@ nav:
       - Mounting a repeater: hardware/repeater-mounting-options.md
       - Update a repeater over the air: meshcore/update-repeater-ota.md
       - Station G3 (advanced): hardware/station-g3.md
+  - Learn:
+      - What MeshCore is: meshcore/general-overview.md
+      - How to use MeshCore: meshcore/general-howto.md
+      - Scopes and regions: config/scopes.md
+      - How repeaters work: config/guide.md
+      - Frequently asked questions: meshcore/general-faq.md
+      - Glossary: resources/glossary.md
+      - Useful links: resources/links.md
   - Network Tools:
       - Network tools: tools/index.md
       - Find your zone: config/map.md
-      - Scopes and regions: config/scopes.md
-      - How repeaters work: config/guide.md
       - Observers:
           - Check an observer: analyzer/verify.md
           - Troubleshooting: analyzer/troubleshooting.md
@@ -259,12 +265,6 @@ nav:
           - Home Assistant: analyzer/builds/meshcore-ha.md
           - PyMC: analyzer/builds/pymc.md
           - Broker reference: analyzer/broker-reference.md
-  - Learn:
-      - What MeshCore is: meshcore/general-overview.md
-      - How to use MeshCore: meshcore/general-howto.md
-      - Frequently asked questions: meshcore/general-faq.md
-      - Glossary: resources/glossary.md
-      - Useful links: resources/links.md
   - Contribute:
       - About MeshCore Canada: about.md
       - Ways to contribute: contributing.md

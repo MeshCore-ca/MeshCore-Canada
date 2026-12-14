@@ -132,8 +132,8 @@ test("desktop navigation exposes the six task categories", async ({ page }, test
     "Start",
     "Communities",
     "Devices & Builds",
-    "Network Tools",
     "Learn",
+    "Network Tools",
     "Contribute"
   ]);
 });
