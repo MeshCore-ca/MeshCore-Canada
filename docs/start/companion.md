@@ -111,7 +111,8 @@ and everything else uses your **default scope**. Set two things:
 
 ### Set your default scope {#set-your-default-scope}
 
-The screenshots use `onqc`; type your own scope if you're elsewhere.
+The screenshots use `onqc`; type your own scope if you're elsewhere. The yellow
+boxes show where to tap.
 
 1. Connect your companion to the MeshCore app and tap the **settings cog** in the top right.
 

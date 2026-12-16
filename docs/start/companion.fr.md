@@ -123,7 +123,7 @@ Réglez deux choses :
 ### Régler votre portée par défaut {#regler-votre-portee-par-defaut}
 
 Les captures d’écran utilisent `onqc`; tapez votre propre portée si vous êtes
-ailleurs.
+ailleurs. Les cadres jaunes montrent où toucher.
 
 1. Connectez votre appareil compagnon à l’application MeshCore et touchez la **roue des réglages** en haut à droite.
 
