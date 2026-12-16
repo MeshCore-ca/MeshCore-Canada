@@ -1,7 +1,7 @@
 {
   "schema": "meshcore-canada-site-manifest-v1",
-  "revision": "7403159c1d3bdd6f36654ecef373fe6d0c817b85",
-  "generatedAt": "2026-12-14T19:11:43.846Z",
+  "revision": "daca8cc86dacb97deb3a3db238dfa768fed8b5ba",
+  "generatedAt": "2026-12-16T16:24:53.403Z",
   "siteOrigin": "https://meshcore.ca",
   "siteBaseUrl": "https://meshcore.ca/",
   "pageCount": 149,
@@ -11,6 +11,6 @@
   },
   "indexedPageCount": 145,
   "noIndexPageCount": 4,
-  "sitemapSha256": "c5aa8967782cd4eb0f1ad857f51ae469a9b3a04e9f72c93d318e410254fee12d",
-  "artifactSha256": "c9585be842e4426053de44cae22c8bfe5e4183595d4d5618e5ecb6580f7b2d93"
+  "sitemapSha256": "642a6dbaba24b4a5ae82f9dbbdb66d923b54c6d621b6907198e62f73abcc9998",
+  "artifactSha256": "a3720fa278cb7e4ae9a609b35353ea1651926b33a85b54de81557de0261d999c"
 }
