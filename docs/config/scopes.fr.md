@@ -50,9 +50,9 @@ Les mêmes codes courts apparaissent à deux endroits :
 - **Sur un répéteur, les étiquettes qu’il relaie sont ses régions**, gardées
   dans sa liste de régions.
 
-Une région, c’est aussi le secteur que dessert un répéteur. Les régions portent
-le nom du code d’aéroport le plus proche : Belleville est dans `ytr`, Quinte
-West. La région d’un répéteur décide quels messages il relaie.
+Une région, c’est aussi le secteur que dessert un répéteur. Utilisez le code
+indiqué sur la carte pour son emplacement, même si un autre aéroport est plus
+proche. Par exemple, Belleville fait partie de la zone `ytr` (Quinte West).
 
 ## Quelle est ma région?
 
@@ -68,6 +68,11 @@ recherche de lieux du gouvernement du Canada (geo.ca).
   ou des coordonnées règlent la question.
 - **Les villes d’une même région partagent son code.** Ottawa et Gatineau sont
   toutes deux dans `yow`.
+- **Laval et les Laurentides :** Laval, Blainville et Saint-Jérôme se trouvent
+  dans `yul` sur la carte actuelle. Plus à l’ouest, `yul` et `yow` se chevauchent
+  par endroits. Vérifiez l’emplacement dans [Trouver votre zone](map.md) et
+  consultez les opérateurs locaux si deux choix s’affichent. Les anciennes
+  régions `mtl` et `laur` ne déterminent plus la portée.
 - **Aucune zone pour votre secteur?** [MeshMapper](https://meshmapper.net/),
   la carte communautaire qui dessine le secteur de chaque région, ne couvre pas
   tout. La page Trouver votre zone montre alors plutôt une

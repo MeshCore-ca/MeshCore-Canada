@@ -11,6 +11,26 @@
         "label": "Capital / Victoria",
         "lat": 48.43719,
         "lon": -123.361624
+      },
+      {
+        "label": "Abbotsford",
+        "lat": 49.023309,
+        "lon": -122.368297
+      },
+      {
+        "label": "Nanaimo",
+        "lat": 49.164167,
+        "lon": -123.936389
+      },
+      {
+        "label": "Courtenay",
+        "lat": 49.671948,
+        "lon": -125.016697
+      },
+      {
+        "label": "Campbell River",
+        "lat": 49.99008,
+        "lon": -125.26207
       }
     ],
     "salish-mesh": [
@@ -195,6 +215,13 @@
         "label": "Lunenburg",
         "lat": 44.5070278,
         "lon": -64.4344556
+      }
+    ],
+    "nl-mesh": [
+      {
+        "label": "St. John's",
+        "lat": 47.5605,
+        "lon": -52.7128
       }
     ]
   }

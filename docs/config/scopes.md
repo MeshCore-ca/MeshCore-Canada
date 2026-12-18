@@ -48,9 +48,9 @@ The same short codes show up in two places:
 - **On a repeater, the labels it passes on are its regions**, kept in its
   region list.
 
-A region is also the area a repeater serves. Regions are named after the
-nearest airport code: Belleville is in `ytr`, Quinte West. A repeater's region
-decides which messages it passes on.
+A region is also the area a repeater serves. Use the code on the zone map for
+the repeater’s location, even if another airport is closer. For example,
+Belleville is in the Quinte West zone (`ytr`).
 
 ## Which region is mine?
 
@@ -64,6 +64,11 @@ up with the Government of Canada's place search (geo.ca).
   repeater `yow` and `qc`. A street address or coordinates settle it.
 - **Towns in the same region share its code.** Ottawa and Gatineau are both
   `yow`.
+- **Laval and the Laurentides:** Laval, Blainville and Saint-Jérôme are in
+  `yul` on the current map. Farther west, `yul` and `yow` overlap in places.
+  Check the actual site in [Find your zone](map.md) and confirm with local
+  operators if you see two choices. The old `mtl` and `laur` areas no longer
+  determine the scope.
 - **No zone for your area?** [MeshMapper](https://meshmapper.net/), the
   community map that draws each region's area, doesn't cover everywhere. The Find
   your zone page then shows a MeshCore Canada [starter region](#starter-regions)

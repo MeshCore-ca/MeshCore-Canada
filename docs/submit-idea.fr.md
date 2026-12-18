@@ -16,9 +16,9 @@ tested_with:
 difficulty: beginner
 estimated_time: 3-5 minutes
 page_styles:
-  - stylesheets/extra.css?v=20260722-2
+  - stylesheets/extra.css?v=20261218-1
 page_scripts:
-  - javascripts/submission-form.js?v=20260925-2
+  - javascripts/submission-form.js?v=20261218-1
 hide:
   - toc
 ---

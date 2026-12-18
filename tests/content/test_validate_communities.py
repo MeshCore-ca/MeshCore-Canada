@@ -35,6 +35,14 @@ class ContactCheckLabelTests(unittest.TestCase):
 
 
 class ReviewDeadlineTests(unittest.TestCase):
+    def test_local_hash_override_requires_a_matching_radio_profile(self) -> None:
+        data = copy.deepcopy(MODULE.load_data())
+        community = next(item for item in data["communities"] if item["id"] == "nl-mesh")
+        overrides = community["settings"]["overrides"]
+        self.assertEqual(overrides["path_hash_mode"], "2-byte")
+        del overrides["raw_radio"]
+        self.assertTrue(any("local radio profile" in error for error in MODULE.validate_data(data).errors))
+
     def test_overdue_directory_review_fails_validation(self) -> None:
         data = copy.deepcopy(MODULE.load_data())
         data["metadata"]["review_by"] = "2000-01-01"

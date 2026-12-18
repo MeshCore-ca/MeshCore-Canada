@@ -45,7 +45,7 @@ for (const locale of ["", "fr/"]) {
     await expect(page.locator('[data-community-card]:visible')).toHaveCount(catalog.profiles.yow.communities.length);
     await expect(page.locator('#directory-greater-ottawa-mesh-enthusiasts')).toBeVisible();
     await page.locator('[data-community-clear]').first().click();
-    await expect(page.locator('[data-community-card]:visible')).toHaveCount(25);
+    await expect(page.locator('[data-community-card]:visible')).toHaveCount(JSON.parse(readFileSync("data/communities.json", "utf8")).communities.length);
     // A start page names the region, and its links lead to the setup tool and to the zone finder on that zone.
     await page.goto(siteRoute(`/${locale}start/companion/?region=yow&province=qc`));
     const banner = page.locator('[data-region-context]');

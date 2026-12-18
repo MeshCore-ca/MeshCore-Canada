@@ -36,6 +36,22 @@ for (const locale of ["", "fr/"]) {
     expect(lines).not.toContain("set radio 909,62.5,7,5");
   });
 
+  test(`${lang} NL Mesh is optional and uses two-byte adverts only when selected`, async ({ page }) => {
+    await page.goto(siteRoute(`${toolRoot(lang)}?type=repeater&board=esp32&status=new&tag=yyt&province=nl&role=city&name=Test_R1`));
+    await confirmStep(page, "flash");
+    await nextUntil(page, "radio");
+    await expect(nextButton(page)).toBeDisabled();
+    await expect(step(page)).toContainText(lang === "fr" ? "2 octets" : "2-byte");
+    await choose(page, "nl-mesh");
+    await nextUntil(page, "commands");
+    const lines = await commandLines(page);
+    expect(lines).toContain("set radio 904.2,500,10,8");
+    expect(lines).toContain("set path.hash.mode 1");
+    expect(lines).not.toContain("set path.hash.mode 2");
+    await openLink(page, phoneLink("yyt", "nl", { lang }));
+    expect((await commandLines(page)).some(line => /^set (radio|path\.hash)/.test(line))).toBe(false);
+  });
+
   test(`${locale || "en/"} an old link with a legacy city code opens the tool on the current zone, without a second province`, async ({ page }) => {
     // A link made before the zones were renamed: ott is now yow, and the old extras (mtl, a role) are not zones.
     await openLink(page, `${toolRoot(lang)}?${PHONE_ROUTE}&tag=ott&province=on&regions=mtl&role=city&name=Ottawa_R1`, { firmware: "1.15" });
@@ -120,7 +136,14 @@ for (const locale of ["", "fr/"]) {
         expect(posted.sourcePage).toBe(`https://meshcore.ca/${locale}start/room-server/`);
       } else {
         await expect(page.locator("#submission-anti-spam-status")).toHaveAttribute("data-state", "error");
+        await expect(page.locator("#submission-anti-spam-status")).toContainText(locale ? "Copiez le texte" : "Copy the text");
+        await expect(page.locator("#submission-anti-spam-retry")).toBeHidden();
+        await expect(page.locator(".submission-stepper")).toBeHidden();
+        await expect(page.locator(".submission-public-summary")).toBeHidden();
         await expect(page.locator("#submit-community-idea")).toBeDisabled();
+        await expect(page.locator("#submit-community-idea")).toBeHidden();
+        await expect(page.locator("#copy-submission")).toBeEnabled();
+        await expect(page.locator("#submission-status")).toContainText(locale ? "Rien n’a été soumis" : "Nothing has been submitted");
         await expect(page.locator("#open-github-submission")).toHaveAttribute("href", /github.com/);
         expect(posted).toBeNull();
       }

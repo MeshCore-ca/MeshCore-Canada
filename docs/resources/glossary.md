@@ -106,7 +106,8 @@ the linked guides explain how to use each setting or device.
 :   A named group of radio settings.
 
 **Region**
-:   The area a repeater serves, named after the nearest airport code.
+:   The area a repeater serves. Use the code shown on the zone map for that
+    location.
     A region list is the labels a repeater agrees to pass on. See
     [Scopes and regions](../config/scopes.md).
 

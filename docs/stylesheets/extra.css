@@ -320,6 +320,7 @@
   pointer-events: none;
 }
 
+.submission-stepper[hidden],
 .submission-form [hidden],
 .submission-alternatives[hidden] {
   display: none !important;

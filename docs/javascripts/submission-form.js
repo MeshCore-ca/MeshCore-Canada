@@ -32,9 +32,12 @@
     saveDraft: document.getElementById("save-submission-draft"),
     clearDraft: document.getElementById("clear-submission-draft"),
     draftStatus: document.getElementById("submission-draft-status"),
+    stepper: document.querySelector(".submission-stepper"),
+    publicSummary: form.querySelector(".submission-public-summary"),
     stages: Array.from(document.querySelectorAll("[data-submission-stage]"))
   };
 
+  const frenchPage = document.documentElement.lang.toLowerCase().startsWith("fr");
   const DRAFT_KEY = "meshcore-canada:community-idea-draft:v1";
   const DRAFT_FIELD_IDS = [
     "submission-category",
@@ -54,6 +57,7 @@
   let token = "";
   let resetTimer = null;
   let initialising = false;
+  let manualOnly = false;
   let submitting = false;
   let revision = 0;
   let preparedRevision = -1;
@@ -256,14 +260,20 @@
     const stale = hasPreview && !current;
     form.dataset.prepared = current ? "true" : "false";
     form.dataset.previewStale = stale ? "true" : "false";
-    elements.review.textContent = current ? "Update preview" : stale ? "Review changes again" : "Review idea";
+    elements.review.textContent = frenchPage
+      ? (current ? "Actualiser l’aperçu" : stale ? "Relire les changements" : "Relire l’idée")
+      : (current ? "Update preview" : stale ? "Review changes again" : "Review idea");
     elements.review.classList.toggle("md-button--primary", !current);
     elements.preview.hidden = !hasPreview;
     elements.previewNote.hidden = !hasPreview;
     elements.verification.hidden = !current;
     elements.finalActions.hidden = !hasPreview;
     elements.reviewAgain.hidden = !stale;
-    elements.submit.disabled = !current || !config || !token || submitting;
+    elements.submit.hidden = manualOnly;
+    elements.submit.disabled = manualOnly || !current || !config || !token || submitting;
+    elements.github.classList.toggle("md-button--primary", manualOnly && current);
+    elements.publicSummary.hidden = manualOnly;
+    elements.stepper.hidden = manualOnly && current;
     elements.copy.disabled = !current || submitting;
     if (receiptVisible) setStage("submit", true);
     else setStage(current ? (token ? "submit" : "verify") : "review");
@@ -417,7 +427,7 @@
     if (initialising) return;
     initialising = true;
     elements.antiSpamRetry.hidden = true;
-    setAntiSpamStatus("Loading check…");
+    setAntiSpamStatus(frenchPage ? "Chargement de la vérification…" : "Loading check…");
     try {
       const loaded = await loadModules();
       config = await loaded.transport.fetchSubmissionConfig({
@@ -425,7 +435,16 @@
       });
       // The gateway must support the shorter form before it can accept its payload.
       // Older deployments still offer the copy/GitHub path, without a failed POST.
-      if (!config.communityIdeaOptionalDetails) throw new Error("Submission service update required");
+      manualOnly = !config.communityIdeaOptionalDetails;
+      if (manualOnly) {
+        config = null;
+        token = "";
+        setAntiSpamStatus(frenchPage
+          ? "L’envoi sans compte est indisponible. Copiez le texte ou ouvrez GitHub pour publier votre idée avec un compte."
+          : "Anonymous submission is unavailable. Copy the text or open GitHub to post your idea with an account.",
+          "error");
+        return;
+      }
       turnstile = await loaded.transport.loadTurnstile();
       if (widgetId === null) {
         setAntiSpamStatus("Complete the check.");
@@ -442,7 +461,8 @@
       config = null;
       token = "";
       setAntiSpamStatus(
-        "Anonymous submission is unavailable. Copy the idea or use GitHub.",
+        frenchPage ? "Vérification indisponible. Réessayez, copiez le texte ou utilisez GitHub."
+          : "Verification unavailable. Try again, copy the text or use GitHub.",
         "error"
       );
       elements.antiSpamRetry.hidden = false;
@@ -461,7 +481,6 @@
     try {
       const loaded = await loadModules();
       preparedProposal = loaded.community.buildCommunityIdea(values());
-      const frenchPage = document.documentElement.lang.toLowerCase().startsWith("fr");
       preparedText = frenchPage
         ? loaded.community.buildFrenchSubmissionText(preparedProposal)
         : loaded.community.buildSubmissionText(preparedProposal);
@@ -481,14 +500,15 @@
       if (manual.fullyPrefilled) {
         clearGithubNote();
       } else {
-        elements.githubNote.textContent = "Too long to prefill. Copy the text, then use GitHub.";
+        elements.githubNote.textContent = frenchPage
+          ? "Texte trop long pour le préremplissage. Copiez-le, puis ouvrez GitHub."
+          : "Too long to prefill. Copy the text, then use GitHub.";
         elements.githubNote.hidden = false;
       }
       updateActions();
       if (!config || !token) void initialiseSubmission();
-      elements.status.textContent = config && token
-        ? "Preview ready. Nothing has been submitted. You can now submit."
-        : "Preview ready. Nothing has been submitted. Complete the check to continue.";
+      elements.status.textContent = frenchPage ? "Aperçu prêt. Rien n’a été soumis."
+        : "Preview ready. Nothing has been submitted.";
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       elements.preview.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest" });
     } catch (error) {

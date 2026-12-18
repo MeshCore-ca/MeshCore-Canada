@@ -46,11 +46,11 @@ const examples = {
     name: "Quinte West (ytr)",
     list: "Quinte West (ytr), Ontario (on), Ontario + Québec (onqc), Canada (can) et Amérique du Nord (na)",
     profile: "BC Mesh",
-    settings: text.t("radio.settings", "fr", { mhz: "910,425", khz: "62,5", sf: 7, cr: 5 }),
+    settings: text.t("radio.settings", "fr", { mhz: "909", khz: "62,5", sf: 7, cr: 5 }),
   },
 };
 // why.remove names an old region from a pasted `region` reply (the tool's example reply ends in ott).
-const exampleOverrides = { "why.remove": { name: "ott" } };
+const exampleOverrides = { "why.remove": { name: "ott" }, "why.hash-local": { profile: "NL Mesh" } };
 
 const coreSentence = {
   en: "A scope is a label on a message saying how far it should travel. A region list is the labels a repeater agrees to pass on.",
@@ -435,14 +435,14 @@ test("the glossary points at the setup tool and defines the scope terms in the e
   const wording = {
     en: {
       "Scope": "A scope is a label on a message saying how far it should travel. You set a default on your companion, and a channel can have its own.",
-      "Region": "The area a repeater serves, named after the nearest airport code. A region list is the labels a repeater agrees to pass on.",
+      "Region": "The area a repeater serves. Use the code shown on the zone map for that location. A region list is the labels a repeater agrees to pass on.",
       "Repeater observer": "A repeater that also reports what it hears to live.meshcore.ca, so everyone can see how the mesh is doing. It needs Wi-Fi, so it needs an ESP32 board.",
       "City repeater": "A repeater that passes on messages with no label, so people nearby who haven't set a scope are still heard. Every repeater that isn't an edge repeater is a city repeater.",
       "Edge repeater": "A repeater that regularly hears repeaters in another region, for example one between Belleville and Kingston. It doesn't pass on messages with no label, so they don't spill into the next region.",
     },
     fr: {
       "Portée": "Une portée est une étiquette sur un message qui indique jusqu’où il doit aller. Vous réglez une portée par défaut sur votre appareil compagnon, et chaque canal peut avoir la sienne.",
-      "Région": "Le secteur que dessert un répéteur, nommé d’après le code d’aéroport le plus proche. Une liste de régions, ce sont les étiquettes qu’un répéteur accepte de relayer.",
+      "Région": "Le secteur que dessert un répéteur. Utilisez le code indiqué sur la carte des zones à cet endroit. Une liste de régions, ce sont les étiquettes qu’un répéteur accepte de relayer.",
       "Répéteur observateur": "Un répéteur qui rapporte aussi ce qu’il entend à live.meshcore.ca, pour que tout le monde puisse voir l’état du réseau. Il lui faut le Wi-Fi, donc une carte ESP32.",
       "Répéteur de ville": "Un répéteur qui relaie les messages sans étiquette, pour que les gens des environs qui n’ont pas réglé de portée soient quand même entendus. Tout répéteur qui n’est pas de bordure est un répéteur de ville.",
       "Répéteur de bordure": "Un répéteur qui entend régulièrement des répéteurs d’une autre région, par exemple entre Belleville et Kingston. Il ne relaie pas les messages sans étiquette, pour qu’ils ne débordent pas dans la région voisine.",

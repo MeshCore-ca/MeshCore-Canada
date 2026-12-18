@@ -49,10 +49,12 @@
   },
   "communities": {
     "bc-mesh": {
-      "service_area": "Lower Mainland et île de Vancouver"
+      "service_area": "Lower Mainland et île de Vancouver",
+      "summary": "Pour le réseau côtier de la Colombie-Britannique, choisissez BC Mesh plutôt que le préréglage Canada. La fréquence a changé le 1er octobre 2026."
     },
     "salish-mesh": {
-      "service_area": "Mer des Salish et environs"
+      "service_area": "Mer des Salish et environs",
+      "summary": "Confirmez le canal actuel auprès des opérateurs de Salish Mesh. Le changement de fréquence du réseau côtier BC Mesh n’est pas confirmé pour ce groupe."
     },
     "alberta-meshcore-networks": {
       "service_area": "Alberta",
@@ -128,6 +130,10 @@
     },
     "lunenburg-county-mesh": {
       "service_area": "Comté de Lunenburg"
+    },
+    "nl-mesh": {
+      "service_area": "Région de St. John’s, y compris Paradise et Octagon Pond",
+      "summary": "Bénévoles recherchés. Ces réglages sont proposés par le groupe et ne s’appliquent pas à toute la province. Écrivez à nl.mesh (arobase) protonmail (point) com ou rejoignez #nlmesh sur irc.libera.chat."
     }
   }
 }

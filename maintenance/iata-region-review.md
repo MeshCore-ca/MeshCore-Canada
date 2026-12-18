@@ -50,6 +50,22 @@ The key must not be limited to certain IPs: GitHub-hosted runners change address
 on every run, and MeshMapper refuses them with `403 ip_not_allowed`. Failed
 requests log MeshMapper's error code.
 
+**Missing directory entries are a hold, not a deletion.** The nightly
+`--review-missing` mode writes only the missing codes to `coverage.json` and
+updates the existing bot review issue. It stops before fetching individual
+boundaries, building a candidate or publishing. A successful review run can
+therefore mean "held for review"; check the issue and artifact. Invalid
+responses, authentication failures and failed issue writes still fail the job.
+An ordinary local import remains strict.
+
+For example, the [December 11 run](https://github.com/MeshCore-ca/MeshCore-Canada/actions/runs/48907342344)
+omitted Cape Breton Island (`yqy`). Its old zone URL also returned HTTP 410.
+Keep the approved outline and code until the MeshMapper owner confirms whether
+the zone was retired, renamed or temporarily disabled. Verify the key's Canadian
+coverage first. If the code returns, remove the temporary directory hold in
+`data/iata-region-profiles.json` and rebuild both catalogues. If it was retired,
+agree on a replacement or planning assignment and review it in a separate PR.
+
 Parsed responses are kept for 24 hours in the private, ignored
 `.tmp/meshmapper-api-cache.json`, bound to a credential fingerprint and `CA`.
 Credential changes discard the old cache; HTTP 401/403 discard authorized data.
@@ -131,6 +147,21 @@ After promoting, look at the map, run `node scripts/validate-regions.cjs`,
 Never reactivate the retired census-boundary publisher.
 
 ## Region contacts and settings
+
+### Montréal and Laurentides: legacy proposal #63
+
+The [641-cell proposal](https://github.com/MeshCore-ca/MeshCore-Canada/issues/63)
+requested a move from `mtl` to `laur` under the retired census model. On
+2026-12-11 we matched all 641 unique DGUIDs from the original proposal
+(`7d99fbd8bfe5720b4a0ee7e269369d7b260e1e16fe11a8e44eb6650c8d46886a`)
+to the archived Québec cell polygons in `cells-24.topo.json`. All 641 polygons,
+across 16 municipalities, were wholly within the approved `yul` outline.
+The legacy move is superseded, not applied. Do not create a competing
+`laur` scope or map all of the Laurentides to one code. The current finder
+asks when a site falls in both `yul` and `yow`. Changes to the published
+outline belong with MeshMapper; retain the old proposal as historical evidence.
+
+### Scope and contact conventions
 
 The current country scope is `can`, as in the archived census catalogue. An earlier
 preview used `ca`; preparation preserves any such existing entry, and the migration

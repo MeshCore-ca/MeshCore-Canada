@@ -160,13 +160,26 @@
       "name": "BC Mesh",
       "province": "BC",
       "service_area": "Lower Mainland and Vancouver Island",
+      "summary": "For the coastal BC network, choose BC Mesh, not the Canada preset. The frequency changed on October 1, 2026.",
       "places": [
         "Lower Mainland",
         "Vancouver Island",
-        "Vancouver"
+        "Vancouver",
+        "Abbotsford",
+        "Victoria",
+        "Nanaimo",
+        "Courtenay",
+        "Campbell River"
       ],
       "aliases": [
-        "Ridgeline"
+        "Ridgeline",
+        "SWBC",
+        "YVR",
+        "YXX",
+        "YYJ",
+        "YCD",
+        "YQQ",
+        "YBL"
       ],
       "status": "active",
       "languages": [],
@@ -190,14 +203,14 @@
       "contacts": [
         {
           "type": "website",
-          "label": "Ridgeline network map and tools",
-          "url": "https://ridgeline.ve7kod.ca/about",
+          "label": "BC Mesh settings on Ridgeline",
+          "url": "https://ridgeline.ve7kod.ca/settings",
           "health": "verified",
-          "last_checked": "2026-08-29"
+          "last_checked": "2026-12-11"
         }
       ],
       "owner": null,
-      "verified_at": "2026-08-29",
+      "verified_at": "2026-12-11",
       "verify_by": "2027-02-28",
       "canonical_route": "/provinces/british-columbia/#community-bc-mesh"
     },
@@ -206,6 +219,7 @@
       "name": "Salish Mesh",
       "province": "BC",
       "service_area": "Salish Sea and surrounding area",
+      "summary": "Confirm the current channel with Salish Mesh operators. The coastal frequency change listed under BC Mesh is not confirmed for this group.",
       "places": [
         "Salish Sea"
       ],
@@ -226,10 +240,10 @@
       "contacts": [
         {
           "type": "website",
-          "label": "Salish Mesh website",
-          "url": "https://salishmesh.net/",
-          "health": "verified",
-          "last_checked": "2026-08-29"
+          "label": "salishmesh.net (currently unavailable)",
+          "url": null,
+          "health": "needs-review",
+          "last_checked": "2026-12-11"
         }
       ],
       "owner": null,
@@ -1329,6 +1343,55 @@
       "verified_at": "2026-08-29",
       "verify_by": "2027-02-28",
       "canonical_route": "/provinces/nova-scotia/#community-lunenburg-county-mesh"
+    },
+    {
+      "id": "nl-mesh",
+      "name": "NL Mesh",
+      "province": "NL",
+      "service_area": "St. John's metro area, including Paradise and Octagon Pond",
+      "summary": "Volunteers welcome. These are the group's proposed settings, not a province-wide change. Email nl.mesh at protonmail dot com or join #nlmesh on irc.libera.chat.",
+      "places": ["St. John's", "Paradise", "Octagon Pond"],
+      "aliases": ["YYT", "St Johns", "NL Mesh"],
+      "status": "forming",
+      "languages": [],
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "precision": "service-area"
+      },
+      "settings": {
+        "inherit_national": true,
+        "overrides": {
+          "radio_preset": "Custom",
+          "raw_radio": {
+            "frequency_mhz": 904.2,
+            "bandwidth_khz": 500,
+            "spreading_factor": 10,
+            "coding_rate": 8
+          },
+          "path_hash_mode": "2-byte"
+        }
+      },
+      "contacts": [
+        {
+          "type": "website",
+          "label": "Join #nlmesh on Libera.Chat",
+          "url": "https://web.libera.chat/#nlmesh",
+          "health": "needs-review",
+          "last_checked": "2026-12-11"
+        },
+        {
+          "type": "website",
+          "label": "NL Mesh announcement and settings",
+          "url": "https://github.com/MeshCore-ca/MeshCore-Canada/issues/124",
+          "health": "verified",
+          "last_checked": "2026-12-11"
+        }
+      ],
+      "owner": null,
+      "verified_at": "2026-12-11",
+      "verify_by": "2027-02-28",
+      "canonical_route": "/provinces/newfoundland-and-labrador/#community-nl-mesh"
     }
   ]
 }

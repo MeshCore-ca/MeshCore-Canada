@@ -113,8 +113,14 @@ for your passwords, so it can't copy them for you.
 `set radio 909,62.5,7,5`
 :   Use the BC Mesh radio settings: 909 MHz, 62.5 kHz, spreading factor 7, coding rate 5. Every device nearby has to match.
 
-    The tool asks which settings to use only where a local group, such as BC
-    Mesh in British Columbia, uses its own.
+    [BC Mesh](../provinces/british-columbia.md#community-bc-mesh) uses 909.000 MHz
+    on the Lower Mainland and Vancouver Island. Confirm which network you want
+    to join before changing your radio.
+
+`set radio 904.2,500,10,8`
+:   [NL Mesh](../provinces/newfoundland-and-labrador.md#community-nl-mesh)
+    proposes these settings for its group in the St. John's area. Choose them
+    only if you're joining that group. The Canada preset is still available.
 
 When you send the commands from your phone, the radio line is left out:
 changing the radio settings from your phone would cut off the connection you're
@@ -145,12 +151,18 @@ using.
 
 ### MeshCore Canada settings
 
-The tool gives these settings to every repeater, so repeaters across the mesh behave
-the same way. An *announcement* (advert) is how a device tells others it exists.
+An *announcement* (advert) is how a device tells others it exists. The path
+hash setting affects your repeater's own adverts, not which messages it forwards.
 These save by themselves.
 
 `set path.hash.mode 2`
-:   Use longer repeater IDs (3 bytes) in the list of repeaters a message went through, so fewer repeaters share an ID.
+:   Use 3-byte repeater IDs for this repeater's own adverts (Canada default).
+
+`set path.hash.mode 1`
+:   Use 2-byte repeater IDs for this repeater's own adverts, as proposed by NL Mesh.
+
+    When reconfiguring by phone in a zone with different local hash settings,
+    the tool leaves the existing hash setting alone.
 
 `set advert.interval 240`
 :   Announce itself to repeaters in direct range every 4 hours.

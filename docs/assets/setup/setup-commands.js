@@ -77,6 +77,11 @@
       edge: edge,
       running: a.status === "running",
       radio: radio,
+      // The phone route has no profile choice. Do not overwrite a local hash setting.
+      keepHash: !radio && options.some(function (option) {
+        return data.profiles.some(function (p) { return p.id === option.id && p.path_hash_mode; });
+      }),
+      localHash: data.profiles.find(function (p) { return p.id === radio && p.path_hash_mode === "2-byte"; }),
       cities: edge && Array.isArray(a.neighbours) ? a.neighbours.filter(function (tag) {
         return typeof tag === "string" && tag !== a.tag && has(hierarchy, tag) && hierarchy[tag].kind === "city";
       }) : [],
@@ -198,10 +203,14 @@
   };
 
   function canada(s, lang) {
-    return lib("MeshCoreIataScopes").standardCommands(s.firmware).map(function (line) {
+    return lib("MeshCoreIataScopes").standardCommands(s.firmware, !s.keepHash).map(function (line) {
       var setting = /^set (\S+) /.exec(line);
       var id = setting && has(STANDARD, setting[1]) ? STANDARD[setting[1]] : null;
       if (!id) throw new Error("No explanation for the setting: " + line);
+      if (id === "hash" && s.localHash) {
+        var name = (lang === "fr" && s.localHash.name_fr) || s.localHash.name;
+        return item(id, "set path.hash.mode 1", say("why.hash-local", lang, { profile: name }));
+      }
       return item(id, line, say("why." + id, lang));
     });
   }
@@ -299,9 +308,9 @@
   function notes(answers, data, lang) {
     say("note.network", lang); // an unknown language fails even when there is nothing to say
     var s = situation(answers, data);
-    if (!s.scoped) return [];
+    var out = s.keepHash ? [say("note.keep-hash", lang)] : [];
+    if (!s.scoped) return out;
     var result = scopeProfile(s, data);
-    var out = [];
     if (data.catalog.hierarchy[result.home].provinces.indexOf(result.province) === -1) {
       out.push(say("note.province", lang, { region: tagName(result.home, data, lang) }));
     }

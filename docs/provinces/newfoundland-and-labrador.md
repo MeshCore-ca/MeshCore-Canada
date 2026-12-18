@@ -21,18 +21,44 @@ page_styles:
 
 # MeshCore communities in Newfoundland and Labrador
 
-We don't have a community listed here yet.
+Newfoundland and Labrador has **1 forming community listing**.
 
-<div class="mc-community-empty mc-community-empty--page">
-  <h2>Help add the first listing</h2>
-  <p>Share the community name, service area, status, and a public contact link.</p>
-  <p><a class="md-button md-button--primary" href="../../submit-idea/">Add a community</a></p>
-  <p><a href="../">Browse all Canadian communities</a></p>
+All listings use the [Canada defaults](index.md#canada-baseline) unless a
+card lists different local settings.
+
+!!! warning "This community uses different settings"
+    One community on this page lists different local settings. Confirm
+    the current setting with its contact before configuring or changing a node.
+
+## Community listings
+
+<div class="mc-community-grid">
+<article class="mc-community-card mc-community-card--detail" id="community-nl-mesh">
+<div class="mc-community-card__header">
+<h3>NL Mesh</h3>
+<span class="mc-community-status" data-status="forming">Forming</span>
 </div>
-
-Until a reviewed local listing gives different settings, start with the
-[Canada defaults](index.md#canada-baseline) and confirm settings with nearby
-operators before transmitting.
+<p class="mc-community-area">St. John&#x27;s metro area, including Paradise and Octagon Pond</p>
+<p class="mc-community-summary">Volunteers welcome. These are the group&#x27;s proposed settings, not a province-wide change. Email nl.mesh at protonmail dot com or join #nlmesh on irc.libera.chat.</p>
+<dl class="mc-community-facts">
+<div><dt>Radio settings</dt>
+<dd>Radio preset: <code>Custom</code>; Raw radio values: <code>904.2 MHz / 500 kHz / SF10 / CR8</code>; Path hash mode: <strong>2-byte</strong></dd></div>
+</dl>
+<div class="mc-community-override" role="note">
+<strong>Local settings override</strong>
+<p>Confirm this setting with the community before changing a node.</p>
+</div>
+<p class="mc-community-forming">
+This group is forming. Contact it to learn what is working and where help is needed.
+</p>
+<h4>Contacts</h4>
+<ul class="mc-community-contacts">
+<li><strong>Website:</strong> <a href="https://web.libera.chat/#nlmesh" rel="noopener">Join #nlmesh on Libera.Chat</a></li>
+<li><strong>Website:</strong> <a href="https://github.com/MeshCore-ca/MeshCore-Canada/issues/124" rel="noopener">NL Mesh announcement and settings</a></li>
+</ul>
+<p class="mc-community-card__action"><a href="../../submit-idea/?community=nl-mesh&amp;source_page=https%3A%2F%2Fmeshcore.ca%2Fprovinces%2Fnewfoundland-and-labrador%2F%23community-nl-mesh"><small>Update this listing</small></a></p>
+</article>
+</div>
 
 ## Add or update a listing
 

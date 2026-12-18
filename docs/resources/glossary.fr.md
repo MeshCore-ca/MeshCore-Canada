@@ -107,9 +107,9 @@ utiliser chaque paramètre ou appareil.
 :   Une mesure qui compare un signal reçu au bruit de fond.
 
 **Région**
-:   Le secteur que dessert un répéteur, nommé d’après le code d’aéroport le plus
-    proche. Une liste de régions, ce sont les étiquettes qu’un répéteur accepte
-    de relayer. Voir
+:   Le secteur que dessert un répéteur. Utilisez le code indiqué sur la carte
+    des zones à cet endroit. Une liste de régions, ce sont les étiquettes qu’un
+    répéteur accepte de relayer. Voir
     [Les portées et les régions](../config/scopes.md).
 
 **Répéteur**
