@@ -169,10 +169,10 @@ Every channel gets your region code, unless it's meant to reach further:
 | `#onqc` | `onqc`: the channel for talking across Ontario and Québec |
 | Another channel meant to reach further | Your province or `onqc`, as the people using it agree |
 
-Repeat these steps for each channel. The screenshots show `#testing` with the
-scope `yow`; use your own label instead.
+Start with `Public`. The later screenshots were taken in `#testing` with the
+scope `yow`: the steps are the same in every channel, with your own label.
 
-1. Tap **Channels** in the bottom menu bar and open the channel.
+1. Tap **Channels** in the bottom menu bar and open `Public`.
 
     [![Channels list with Public at the top](../assets/images/onqc-scopes/companion-07-channels.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-07-channels.webp)
 
@@ -194,6 +194,8 @@ scope `yow`; use your own label instead.
    region list pass this channel's messages on.
 
     [![#testing channel header showing Region: yow](../assets/images/onqc-scopes/companion-17-testing-scoped.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-17-testing-scoped.webp)
+
+6. Now do the same for every other channel you're in.
 
 **Why keep channels local?** With Ottawa, Montréal and Québec City all on one
 `Public`, conversations were impossible to follow and repeaters spent far more

@@ -182,10 +182,11 @@ Chaque canal reçoit le code de votre région, sauf s’il doit aller plus loin 
 | `#onqc` | `onqc` : le canal pour échanger avec des gens de l’Ontario et du Québec |
 | Un autre canal qui doit aller plus loin | Votre province ou `onqc`, selon l’entente entre les personnes qui l’utilisent |
 
-Répétez ces étapes pour chaque canal. Dans les captures d’écran, le canal
-`#testing` a la portée `yow`; utilisez plutôt votre propre étiquette.
+Commencez par `Public`. Les captures d’écran suivantes ont été prises dans
+`#testing` avec la portée `yow` : les étapes sont les mêmes dans chaque canal,
+avec votre propre étiquette.
 
-1. Touchez **Channels** dans la barre du bas et ouvrez le canal.
+1. Touchez **Channels** dans la barre du bas et ouvrez `Public`.
 
     [![Liste des canaux avec Public en haut](../assets/images/onqc-scopes/companion-07-channels.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-07-channels.webp)
 
@@ -207,6 +208,9 @@ Répétez ces étapes pour chaque canal. Dans les captures d’écran, le canal
    étiquette dans leur liste de régions relaient les messages de ce canal.
 
     [![En-tête du canal #testing affichant Region: yow](../assets/images/onqc-scopes/companion-17-testing-scoped.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-17-testing-scoped.webp)
+
+6. Faites maintenant la même chose pour tous les autres canaux dont vous faites
+   partie.
 
 **Pourquoi garder les canaux locaux?** Avec Ottawa, Montréal et Québec sur un seul
 `Public`, les conversations étaient impossibles à suivre et les répéteurs
