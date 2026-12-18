@@ -36,6 +36,6 @@ See which zone (IATA code) a place is in, and whether it's a MeshMapper zone or 
 
 <div data-zone-map></div>
 
-<noscript markdown="span">This page needs JavaScript. [How repeaters work](guide.md#scopes-and-regions) explains zones.</noscript>
+<noscript markdown="span">This page needs JavaScript. [Scopes and regions](scopes.md) explains zones.</noscript>
 
-<small>[How zones work](guide.md#scopes-and-regions) · [Download zone outlines](../assets/regions/iata-boundaries.geojson){ download="iata-boundaries.geojson" } · [Data sources](../assets/regions/NOTICE.txt)</small>
+<small>[How zones work](scopes.md) · [Download zone outlines](../assets/regions/iata-boundaries.geojson){ download="iata-boundaries.geojson" } · [Data sources](../assets/regions/NOTICE.txt)</small>

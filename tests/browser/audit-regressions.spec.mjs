@@ -136,7 +136,14 @@ for (const locale of ["", "fr/"]) {
         expect(posted.sourcePage).toBe(`https://meshcore.ca/${locale}start/room-server/`);
       } else {
         await expect(page.locator("#submission-anti-spam-status")).toHaveAttribute("data-state", "error");
+        await expect(page.locator("#submission-anti-spam-status")).toContainText(locale ? "Copiez le texte" : "Copy the text");
+        await expect(page.locator("#submission-anti-spam-retry")).toBeHidden();
+        await expect(page.locator(".submission-stepper")).toBeHidden();
+        await expect(page.locator(".submission-public-summary")).toBeHidden();
         await expect(page.locator("#submit-community-idea")).toBeDisabled();
+        await expect(page.locator("#submit-community-idea")).toBeHidden();
+        await expect(page.locator("#copy-submission")).toBeEnabled();
+        await expect(page.locator("#submission-status")).toContainText(locale ? "Rien n’a été soumis" : "Nothing has been submitted");
         await expect(page.locator("#open-github-submission")).toHaveAttribute("href", /github.com/);
         expect(posted).toBeNull();
       }

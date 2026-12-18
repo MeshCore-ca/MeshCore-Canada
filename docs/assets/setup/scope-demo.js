@@ -1,5 +1,5 @@
 // The "Which towns does this label reach?" example on the explainer page
-// (/config/guide/). Pick a label and see which example towns' city repeaters pass
+// (/config/scopes/). Pick a label and see which example towns' city repeaters pass
 // a message with that label on.
 //
 // reach() is the logic: it asks MeshCoreIataScopes for each town's city-repeater

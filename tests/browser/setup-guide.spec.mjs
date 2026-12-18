@@ -2,10 +2,11 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./site-fixtures.mjs";
 import { siteRoute } from "./site-route.mjs";
 
-// The "Which towns does this label reach?" example on the explainer page.
+// The "Which towns does this label reach?" example on the Scopes and regions page.
 const pages = {
   en: {
-    route: "/config/guide/",
+    route: "/config/scopes/",
+    companion: "/start/companion/",
     yes: "Passes it on",
     no: "Doesn't pass it on",
     group: /Label on the message/i,
@@ -18,7 +19,8 @@ const pages = {
     }
   },
   fr: {
-    route: "/fr/config/guide/",
+    route: "/fr/config/scopes/",
+    companion: "/fr/start/companion/",
     yes: "Le relaie",
     no: "Ne le relaie pas",
     group: /Étiquette du message/i,
@@ -196,8 +198,9 @@ for (const lang of ["en", "fr"]) {
 
     test("the channel steps show their screenshots, each loaded, without sideways scrolling on a phone", async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
-      await openDemo(page, lang);
-      const shots = page.locator("article ol img[src*='onqc-scopes/']");
+      // The channel steps are on the companion page, after the default scope steps.
+      await page.goto(siteRoute(pages[lang].companion), { waitUntil: "load" });
+      const shots = page.locator("article ol img[src*='onqc-scopes/companion-07'], article ol img[src*='onqc-scopes/companion-1']");
       expect(await shots.count(), "the channel steps' screenshots").toBe(5);
       for (let index = 0; index < 5; index += 1) {
         const shot = shots.nth(index);
@@ -224,9 +227,31 @@ for (const lang of ["en", "fr"]) {
 
     test("the page still reads fine and says what is missing", async ({ page }) => {
       await page.goto(siteRoute(pages[lang].route), { waitUntil: "load" });
-      await expect(page.locator("#scopes-and-regions")).toBeVisible();
+      await expect(page.locator("#scope-demo")).toBeVisible();
       await expect(page.locator("[data-scope-demo]")).toBeEmpty();
       await expect(page.getByText(lang === "fr" ? /a besoin de JavaScript/ : /needs JavaScript/)).toBeVisible();
     });
   });
 }
+
+// Sections that moved off How repeaters work: old links keep their anchor and are sent on.
+const movedAnchors = [
+  ["/config/guide/#scopes-and-regions", /\/config\/scopes\/$/],
+  ["/config/guide/#starter-regions", /\/config\/scopes\/#starter-regions$/],
+  ["/config/guide/#companions", /\/start\/companion\/#choose-a-scope$/],
+  ["/config/guide/#scope-a-channel", /\/start\/companion\/#scope-a-channel$/],
+  ["/fr/config/guide/#companions", /\/fr\/start\/companion\/#choisir-un-scope$/],
+  ["/fr/config/guide/#bots-and-meshmapper", /\/fr\/start\/companion\/#bots-and-meshmapper$/]
+];
+
+test("old links to sections that moved off How repeaters work land on their new page", async ({ page }) => {
+  for (const [from, to] of movedAnchors) {
+    await page.goto(siteRoute(from), { waitUntil: "load" });
+    await expect(page).toHaveURL(to);
+    const hash = new URL(page.url()).hash;
+    if (hash) await expect(page.locator(hash)).toBeVisible();
+  }
+  // A section that stayed is left alone.
+  await page.goto(siteRoute("/config/guide/#settings"), { waitUntil: "load" });
+  await expect(page).toHaveURL(/\/config\/guide\/#settings$/);
+});

@@ -88,10 +88,10 @@ test("the page says label and pass it on, in French étiquette and relayer", () 
 
 // ---- The guide pages ----
 
-const pages = { en: "docs/config/guide.md", fr: "docs/config/guide.fr.md" };
+const pages = { en: "docs/config/scopes.md", fr: "docs/config/scopes.fr.md" };
 const read = (path) => readFileSync(path, "utf8");
 const section = (source) => {
-  const start = source.search(/^## .*\{ ?#scopes-and-regions ?\}$/m);
+  const start = source.search(/^## .*\{ ?#scope-demo ?\}$/m);
   assert.ok(start >= 0, "scopes section");
   const rest = source.slice(start + 1);
   const end = rest.search(/^## /m);
@@ -99,16 +99,16 @@ const section = (source) => {
 };
 const frontMatter = (source) => source.match(/^---\n([\s\S]*?)\n---\n/)[1];
 
-test("both guide pages mount the demo once, inside the scopes section", () => {
+test("both scopes pages mount the demo once, in its own section", () => {
   for (const path of Object.values(pages)) {
     const source = read(path);
     assert.equal((source.match(/<div data-scope-demo><\/div>/g) || []).length, 1, path);
-    assert.ok(section(source).includes("<div data-scope-demo></div>"), `${path}: the mount belongs in #scopes-and-regions`);
+    assert.ok(section(source).includes("<div data-scope-demo></div>"), `${path}: the mount belongs in #scope-demo`);
     assert.match(section(source), /<noscript>/, `${path}: say what is missing without JavaScript`);
   }
 });
 
-test("both guide pages load only the scripts the demo needs, in order, with cache keys", () => {
+test("both scopes pages load only the scripts the demo needs, in order, with cache keys", () => {
   for (const path of Object.values(pages)) {
     const meta = frontMatter(read(path));
     const scripts = [...meta.matchAll(/^ {2}- (assets\/\S+\.js\?v=\d{8}-\d+)$/gm)].map((match) => match[1]);

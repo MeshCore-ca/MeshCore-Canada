@@ -92,7 +92,13 @@ before trying anything else.
 Use **Canada** unless your community lists different settings. If Canada isn't
 in your app, follow the [older-preset instructions](../provinces/index.md#canada-baseline).
 
-## 3. Set your default scope {#choose-a-scope}
+## 3. Set your scopes {#choose-a-scope}
+
+Your companion puts a scope on what you send. Each channel can have its own,
+and everything else uses your **default scope**. Set two things:
+
+1. **Your default scope**, so direct messages get through between cities.
+2. **Your region on every channel**, so local chatter stays local.
 
 !!! note "Set your default scope now"
     Repeaters set up with the [meshcore.ca setup tool](../config/index.md) pass messages
@@ -103,9 +109,10 @@ in your app, follow the [older-preset instructions](../provinces/index.md#canada
     - **Elsewhere:** use your province's code, such as `ns` or `bc`, unless
       your community has agreed on something else.
 
-### Set it in the MeshCore app {#set-your-default-scope}
+### Set your default scope {#set-your-default-scope}
 
-The screenshots use `onqc`; type your own scope if you're elsewhere.
+The screenshots use `onqc`; type your own scope if you're elsewhere. The yellow
+boxes show where to tap.
 
 1. Connect your companion to the MeshCore app and tap the **settings cog** in the top right.
 
@@ -131,15 +138,91 @@ The screenshots use `onqc`; type your own scope if you're elsewhere.
 
     [![Settings showing onqc as the default region scope and a Settings Saved message](../assets/images/onqc-scopes/companion-06-saved.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-06-saved.webp)
 
-- Find your city code on the [Find your zone](../config/map.md) page.
-- **Ontario and Québec:** also use `onqc` on the Public channel, and your city
-  scope (such as `yow`) on test channels. Open the channel, tap **⋮** and choose
-  **Set Region Scope**.
-- Leave `can` and `na` for future use.
-- Running a bot or MeshMapper? Follow the
-  [bot and MeshMapper instructions](../config/guide.md#bots-and-meshmapper).
+**Why a wide default scope?** The default scope is there for direct messages:
+you can't give a single one its own scope. The first one to a contact uses your
+default scope, and the reply that sets up the path uses your contact's (see
+[How messages find their way between cities](../config/scopes.md#route-discovery)). So the default
+has to be a label passed on everywhere you want to reach.
 
-[How repeaters work](../config/guide.md#companions) explains scopes with
+- **Ontario and Québec:** `onqc` is passed on across both provinces, so it works
+  between any two cities there.
+- **Elsewhere:** use what your community has decided on. That's often your
+  province's code, and it can be `can`, `na` or another label your mesh has
+  agreed to carry.
+
+### Set every channel to your region {#scope-a-channel}
+
+!!! warning "Then set Public and every other channel to your region"
+    A channel without its own scope uses your default scope. Your messages can
+    then travel across the province or, with `onqc`, across Ontario and Québec.
+    Once you have a default scope,
+    give each channel your region code, such as `yow`.
+
+Find your region code on the [Find your zone](../config/map.md) page.
+
+Every channel gets your region code, unless it's meant to reach further:
+
+| Channel | Scope |
+| --- | --- |
+| `Public` | Your region, such as `yow` |
+| Every other channel, such as `#testing`, `#bots` or your own | Your region |
+| `#onqc` | `onqc`: the channel for talking across Ontario and Québec |
+| Another channel meant to reach further | Your province or `onqc`, as the people using it agree |
+
+Start with `Public`. The later screenshots were taken in `#testing` with the
+scope `yow`: the steps are the same in every channel, with your own label.
+
+1. Tap **Channels** in the bottom menu bar and open `Public`.
+
+    [![Channels list with Public at the top](../assets/images/onqc-scopes/companion-07-channels.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-07-channels.webp)
+
+2. Tap **⋮** in the top right and choose **Set Region Scope**.
+
+    [![#testing channel menu with Set Region Scope](../assets/images/onqc-scopes/companion-13-testing-menu.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-13-testing-menu.webp)
+
+3. If your label isn't listed, tap **+**, type it (for example `yow`) and tap the
+   **checkmark**.
+
+    [![Add Region screen with yow typed in](../assets/images/onqc-scopes/companion-15-add-yow.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-15-add-yow.webp)
+
+4. If you added one, you'll see **Region has been added!** Tap your label to
+   select it.
+
+    [![Select Region list with onqc and yow and a Region has been added message](../assets/images/onqc-scopes/companion-16-yow-added.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-16-yow-added.webp)
+
+5. The header now shows **Region: yow**. Only repeaters with that label on their
+   region list pass this channel's messages on.
+
+    [![#testing channel header showing Region: yow](../assets/images/onqc-scopes/companion-17-testing-scoped.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-17-testing-scoped.webp)
+
+6. Now do the same for every other channel you're in.
+
+**Why keep channels local?** With Ottawa, Montréal and Québec City all on one
+`Public`, conversations were impossible to follow and repeaters spent far more
+time transmitting. To talk beyond your region, use a wider channel such as
+`#onqc`.
+
+No channel has an admin, so nobody can set this for you. Scoping your channels
+is the final phase of the scopes rollout: from January 2027, expect reminders on the
+mesh and on [Discord](https://discord.gg/GBCP4xdgNv).
+
+Scoped messages are a little shorter: the app allows fewer characters per
+message. On `Public`, the limit dropped from 137 to 127 characters in our
+testing.
+
+### Bots and MeshMapper {#bots-and-meshmapper}
+
+Bots and [MeshMapper](https://meshmapper.net/) use their region's label, such as
+`ytr`, so their messages stay in their own area.
+
+- **Bots:** on the bot's companion, set **Default Region Scope** to your region
+  code, the same way as above. Set the channels it posts in to your region too.
+- **MeshMapper:** use your region code as the scope for its messages.
+
+A labelled message only travels through repeaters that have its label, so check
+that the repeaters around you have been set up with it.
+
+[Scopes and regions](../config/scopes.md) explains how scopes work, with
 examples. Scopes don't change your radio settings.
 
 ## Test it

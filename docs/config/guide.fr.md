@@ -1,6 +1,6 @@
 ---
 title: Comprendre les répéteurs
-description: Ce que font les répéteurs et les répéteurs observateurs, comment les portées et les régions guident les messages, et ce que fait chaque commande.
+description: Ce que font les répéteurs et les répéteurs observateurs, ce que fait chaque commande, et la différence entre répéteur de ville et de bordure.
 audience:
   - repeater-operator
   - companion-user
@@ -9,34 +9,31 @@ task: understand-repeaters
 scope: canada-baseline
 status: verified
 owner: region-maintainers
-last_reviewed: 2026-11-02
+last_reviewed: 2026-12-12
 review_by: 2027-05-02
 evidence: tests/content/setup-guide.test.mjs
 difficulty: beginner
 estimated_time: 10 minutes
 destructive: false
-page_styles:
-  - assets/setup/scope-demo.css?v=20261102-1
 page_scripts:
-  - assets/regions/modules/iata-scopes.js?v=20261130-1
-  - assets/setup/scope-demo.js?v=20261102-1
+  - assets/javascripts/guide-moved.js?v=20261212-1
 ---
 
 # Comprendre les répéteurs
 
 Cette page explique les idées derrière l’[outil de configuration](index.md) : ce
-que fait un répéteur, comment les portées et les régions décident où vont les
-messages, et ce que fait chaque commande de la liste de l’outil. Pas besoin de
-la lire d’abord : l’outil pose une question à la fois et explique chaque
-commande au fur et à mesure.
+que fait un répéteur et ce que fait chaque commande de la liste de l’outil. Pas
+besoin de la lire d’abord : l’outil pose une question à la fois et explique
+chaque commande au fur et à mesure.
+
+La façon dont les étiquettes décident où va un message a sa propre page,
+[Portées et régions](scopes.md). Les portées de votre propre radio sont dans
+[Configurer un compagnon](../start/companion.md#choisir-un-scope).
 
 **Sur cette page :** [Ce qu’est un répéteur](#what-a-repeater-is) ·
 [Répéteurs observateurs](#repeater-observers) ·
-[Portées et régions](#scopes-and-regions) ·
 [Ce que fait chaque réglage](#settings) ·
-[Ville ou bordure](#city-or-edge) ·
-[Portées des compagnons](#companions) ·
-[Régions initiales](#starter-regions)
+[Ville ou bordure](#city-or-edge)
 
 ## Ce qu’est un répéteur { #what-a-repeater-is }
 
@@ -53,7 +50,7 @@ l’appareil compagnon. Chaque répéteur qui relaie un message compte pour un
 Avant de relayer un message, un répéteur vérifie deux choses :
 
 - **Le message porte-t-il l’étiquette d’un secteur qu’il dessert?** C’est sa
-  liste de régions qui en décide. Voir [Les portées et les régions](#scopes-and-regions).
+  liste de régions qui en décide. Voir [Les portées et les régions](scopes.md).
 - **Le message est-il déjà allé trop loin?** Après 16 sauts, plus aucun
   répéteur ne le relaie.
 
@@ -101,245 +98,6 @@ RemoteTerm, Home Assistant ou un petit ordinateur branché à une radio :
 [Configurer un observateur](../analyzer/intro.md) vous aide à choisir.
 [Données d’observation et confidentialité](../analyzer/data-collection-access.md)
 explique ce que contiennent les rapports.
-
-## Les portées et les régions { #scopes-and-regions }
-
-**Une portée est une étiquette sur un message qui indique jusqu’où il doit aller.
-Une liste de régions, ce sont les étiquettes qu’un répéteur accepte de relayer.**
-
-C’est toute l’idée. Par exemple :
-
-- **Un message étiqueté `ytr` reste autour de Belleville.** Les répéteurs de
-  Quinte West ont `ytr` dans leur liste, donc ils le relaient. Ceux de Kingston
-  ne l’ont pas, donc il s’arrête là.
-- **Un message étiqueté `on` traverse l’Ontario**, parce que tous les
-  répéteurs de l’Ontario ont `on` dans leur liste.
-
-### Un code, deux noms
-
-Les mêmes codes courts apparaissent à deux endroits :
-
-- **Sur un message, l’étiquette est une portée.** Vous la réglez sur votre
-  appareil compagnon et sur chaque canal. L’application MeshCore l’appelle
-  *region scope*.
-- **Sur un répéteur, les étiquettes qu’il relaie sont ses régions**, gardées
-  dans sa liste de régions.
-
-Une région, c’est aussi le secteur que dessert un répéteur. Utilisez le code de la
-carte, pas celui de l’aéroport le plus proche : Belleville est dans `ytr`, Quinte
-West. La région d’un répéteur décide quels messages il relaie.
-
-### Quelle est ma région?
-
-L’[outil de configuration](index.md) la trouve à partir de la ville, de
-l’adresse ou des coordonnées où sera le répéteur, et la page
-[Trouver votre zone](map.md) les montre toutes. Les coordonnées ne sont envoyées
-à aucune recherche; une ville ou une adresse est cherchée avec l’outil de
-recherche de lieux du gouvernement du Canada (geo.ca).
-
-- **Près d’une frontière provinciale, choisissez le côté où il se trouve
-  vraiment.** La région `yow` traverse la rivière des Outaouais : un répéteur
-  d’Ottawa a `yow` et `on`, un répéteur de Gatineau `yow` et `qc`. Une adresse
-  ou des coordonnées règlent la question.
-- **Les villes d’une même région partagent son code.** Ottawa et Gatineau sont
-  toutes deux dans `yow`.
-- **Laval et les Laurentides :** Laval, Blainville et Saint-Jérôme se trouvent
-  dans `yul` sur la carte actuelle. Plus à l’ouest, `yul` et `yow` se chevauchent
-  par endroits. Vérifiez l’emplacement dans [Trouver votre zone](map.md) et
-  consultez les opérateurs locaux si deux choix s’affichent. Les anciennes
-  régions `mtl` et `laur` ne déterminent plus la portée.
-- **Aucune zone pour votre secteur?** [MeshMapper](https://meshmapper.net/),
-  la carte communautaire qui dessine le secteur de chaque région, ne couvre pas
-  tout. La page Trouver votre zone montre alors plutôt une
-  [région initiale](#starter-regions) de MeshCore Canada.
-- **Écrivez les codes en minuscules.** Vous pouvez chercher `YTR`, mais sur les
-  ondes, `ytr` et `YTR` sont deux étiquettes différentes.
-
-### Les cinq étiquettes
-
-De la plus petite à la plus grande :
-
-| Étiquette | Exemple | Ce qu’elle couvre |
-| --- | --- | --- |
-| Région | `ytr`, `yow`, `yhz` | Un secteur, nommé d’après son code d’aéroport |
-| Province ou territoire | `on`, `qc`, `ns` | La province où se trouve le répéteur |
-| Ontario + Québec | `onqc` | Les deux provinces, comme un seul réseau partagé |
-| Canada | `can` | Tout le Canada. Dans chaque liste, pas encore utilisée |
-| Amérique du Nord | `na` | Le Canada et les États-Unis. Dans chaque liste, pas encore utilisée |
-
-Un répéteur de Belleville a `ytr`, `on`, `onqc`, `can` et `na`. Un répéteur de
-Halifax a `yhz`, `ns`, `can` et `na` : `onqc` est réservée à l’Ontario et au
-Québec.
-
-`can` et `na` sont dans chaque liste pour que des messages pancanadiens ou
-transfrontaliers puissent un jour fonctionner sans que personne ait à
-reconfigurer son répéteur. Ne les utilisez pas encore sur votre appareil
-compagnon ni dans vos canaux : à elles seules, elles ne permettent pas à un
-message d’atteindre une autre province ou un autre pays.
-
-**Chaque étiquette est indépendante.** Les étiquettes vont de la plus petite à
-la plus grande, mais elles ne s’emboîtent pas : avoir `on` ne veut pas dire
-avoir `ytr`. Chaque étiquette doit être dans la liste séparément. C’est
-pourquoi l’outil de configuration met sur chaque répéteur toutes celles qui
-s’appliquent.
-
-### Comment un répéteur décide
-
-Quand un message arrive à un répéteur, celui-ci compare son étiquette à sa liste :
-
-- **L’étiquette est dans sa liste :** il relaie le message.
-- **L’étiquette n’est pas dans sa liste :** il ne le relaie pas.
-- **Aucune étiquette :** le message compte comme `*`, l’étoile qui veut dire
-  « sans étiquette ». Il est relayé seulement si `*` est permis, ce que font les
-  répéteurs de ville et pas les répéteurs de bordure. Les anciennes applications
-  envoient des messages sans étiquette, tout comme un appareil compagnon sans
-  portée par défaut.
-- **Trop de sauts :** après 16 sauts, le message s’arrête, quelle que soit son
-  étiquette.
-
-La liste d’un répéteur de ville de Belleville contient `*`, `ytr`, `on`, `onqc`,
-`can` et `na`. Donc :
-
-| Message | Étiquette | Répéteur de ville de Belleville |
-| --- | --- | --- |
-| Canal de test de Belleville | `ytr` | Le relaie |
-| Premier message à une amie à Montréal | `onqc` | Le relaie |
-| Quelqu’un avec une ancienne application | aucune | Le relaie |
-| Canal de Kingston | `ygk` | Ne le relaie pas |
-| Canal de tout le Québec | `qc` | Ne le relaie pas |
-
-Le répéteur entend quand même tous les messages : sa liste décide seulement
-lesquels il relaie. Votre appareil compagnon reçoit tout ce qui l’atteint.
-
-Quelques pièges fréquents :
-
-- **L’orthographe doit être exacte.** `ytr`, `YTR` et `quinte` sont trois
-  étiquettes différentes.
-- **Seuls les messages qui se répandent sont vérifiés.** Les messages de canal,
-  et le premier message privé à un contact, se répandent par tous les
-  répéteurs prêts à les relayer. C’est ce qu’on appelle une *diffusion* (flood).
-  Dès qu’un message privé a un chemin connu, il suit ce chemin et les étiquettes
-  ne comptent plus.
-- **Un répéteur sans régions ne relaie que les messages sans étiquette.** Un
-  message étiqueté ne circule qu’une fois que les répéteurs du trajet ont son
-  étiquette.
-- **Une étiquette n’est ni un cadenas ni une clôture.** N’importe qui peut
-  mettre n’importe quelle étiquette sur un message, et elle ne vérifie pas où
-  vous êtes. Elle indique seulement aux répéteurs s’ils doivent relayer le
-  message.
-
-### Qui relaie quoi
-
-Voici un bout de réseau entre Belleville et Kingston, avec un répéteur de
-bordure entre les deux :
-
-- **Les répéteurs de ville de Belleville** ont `*`, `ytr`, `on`, `onqc`, `can`
-  et `na`.
-- **Le répéteur de bordure** a `ytr`, `ygk`, `on`, `onqc`, `can` et `na`, mais
-  pas `*`.
-- **Les répéteurs de ville de Kingston** ont `*`, `ygk`, `on`, `onqc`, `can` et
-  `na`.
-
-Chaque répéteur relaie-t-il le message?
-
-- **Sans étiquette, envoyé à Belleville :** Belleville le relaie. Le répéteur de
-  bordure ne le relaie pas, donc Kingston n’est pas atteint. Il reste autour de
-  Belleville.
-- **`ytr`, un canal de Belleville :** Belleville et le répéteur de bordure le
-  relaient. Les répéteurs de Kingston ne le relaient pas, donc il s’arrête là.
-- **`ygk`, un canal de Kingston :** le répéteur de bordure et Kingston le
-  relaient. Belleville ne le relaie pas, donc il reste autour de Kingston.
-- **`on`, un canal de l’Ontario :** les trois le relaient, donc il va partout en
-  Ontario.
-- **`onqc`, la portée par défaut d’un compagnon :** les trois le relaient, donc
-  il va partout en Ontario et au Québec.
-
-Cette liste montre quels répéteurs relaient un message, pas la couverture radio.
-Quiconque est à portée d’un répéteur entend quand même ce qu’il transmet, et un
-vrai réseau a plus de trajets que celui-ci.
-
-### Essayez : quelles villes une étiquette atteint-elle? { #scope-demo }
-
-Cet exemple montre quels répéteurs de ville relaient un message, selon
-l’étiquette qu’on y met.
-
-<div data-scope-demo></div>
-
-<noscript><p>L’exemple a besoin de JavaScript pour fonctionner. Le tableau et la liste ci-dessus montrent la même chose.</p></noscript>
-
-### Pourquoi des codes d’aéroport?
-
-- **MeshMapper les utilise déjà**, par exemple `ytr.meshmapper.net`.
-- **MeshCore les utilise déjà ailleurs**, par exemple pour le
-  [code d’emplacement que chaque observateur transmet](map.md).
-  D’autres noms seulement pour les régions ne feraient qu’ajouter de la
-  confusion.
-- **Aucun accent ni majuscule où se tromper.** `montréal`, `Montreal` et
-  `montreal` seraient trois étiquettes différentes.
-- **Ils sont faciles à diviser plus tard.** Si une ville veut un jour son propre
-  secteur, elle peut prendre son propre code d’aéroport et garder sa province
-  et `onqc`.
-
-Le code désigne le secteur, pas l’aéroport. Les codes viennent de l’IATA,
-l’association du transport aérien qui attribue les codes d’aéroport. C’est
-pourquoi on parle de codes IATA.
-
-### Lire une ligne `region def`
-
-Pas besoin de cette section pour configurer un répéteur : l’outil donne la ligne
-exacte. Elle aide quand vous voulez en lire une.
-
-```text
-region def ytr|* on|* onqc|* can|* na
-```
-
-`region def` construit la liste du répéteur en une ligne. La commande ajoute
-chaque nom à son tour, et `|*` veut dire « revenir en haut » avant le suivant :
-les noms se retrouvent côte à côte, pas les uns dans les autres. Envoyez ensuite
-`region` pour voir la liste :
-
-```text
-*^ F
- ytr F
- on F
- onqc F
- can F
- na F
-```
-
-- **`F`** veut dire qu’il relaie ces messages.
-- **La ligne `*`** concerne les messages sans étiquette. Elle a `F` sur un
-  répéteur de ville et pas de `F` sur un répéteur de bordure.
-- **`^`** marque sa région d’attache. Sur un nouveau répéteur, il est sur `*`.
-  Vous pouvez l’ignorer.
-
-`region def` ajoute seulement des noms. La commande ne retire jamais ceux qui
-sont déjà là : sur un répéteur déjà en service, les anciennes régions sont donc
-retirées d’abord. Voir [Retirer les anciennes régions](#old-regions). Avant la
-version 1.16, le micrologiciel construit la même liste un nom par ligne. Voir
-[Micrologiciels plus anciens](#older-firmware).
-
-### Comment les messages trouvent leur chemin d’une ville à l’autre { #route-discovery }
-
-Pas besoin d’entendre chaque répéteur du trajet pour écrire à quelqu’un d’une
-autre ville. Le premier message privé à un contact, avant qu’un chemin soit
-connu, se répand dans le réseau avec votre **portée par défaut**. La réponse qui
-indique le chemin à votre appareil compagnon revient avec la portée par défaut
-**de votre contact**. Ensuite, les messages suivent le chemin enregistré et les
-étiquettes ne comptent plus.
-
-Les deux portées par défaut doivent donc être des étiquettes que les répéteurs
-entre les deux relaient. Les répéteurs configurés avec l’outil en Ontario et au
-Québec ont tous `onqc` : cette étiquette fonctionne entre Belleville et
-Montréal, dans les deux sens. Une étiquette de région comme `ytr` s’arrête au
-premier répéteur qui ne l’a pas, juste après Quinte West, et un message sans
-étiquette s’arrête au premier répéteur de bordure. C’est pourquoi les appareils compagnons ont une
-portée par défaut. Voir [Portées des appareils compagnons](#companions).
-
-Il faut quand même les coordonnées de votre contact et des liaisons radio
-fonctionnelles entre vous. La
-[FAQ de MeshCore (en anglais)](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#54-q-how-does-a-node-discover-a-path-to-its-destination-and-then-use-it-to-send-messages-in-the-future-instead-of-flooding-every-message-it-sends-like-meshtastic)
-explique comment les chemins sont trouvés.
 
 ## Ce que fait chaque réglage { #settings }
 
@@ -663,7 +421,8 @@ bordure gardent ces échanges locaux dans leur région, tandis que les messages
 
 - **Être près d’une limite ne suffit pas.** Ce qui compte, ce sont les
   répéteurs qu’il entend régulièrement.
-- **Vérifiez ses voisins sur [MeshMapper](https://meshmapper.net/).** Cliquez
+- **Vérifiez ses voisins sur [MeshMapper](https://meshmapper.net/), la carte
+  communautaire du réseau.** Cliquez
   sur votre répéteur pour voir les répéteurs qu’il entend, avec la fréquence et
   la date des derniers échanges sur chaque liaison. Plusieurs voisins dans une
   autre région, entendus souvent et récemment, en font un répéteur de bordure.
@@ -710,152 +469,6 @@ répéteurs peuvent aussi limiter leur parcours avec `set flood.max.unscoped 3`.
 Les messages étiquetés gardent la limite de 16 sauts. L’outil n’ajoute pas
 cette ligne : utilisez-la seulement si les opérateurs de votre secteur sont
 d’accord.
-
-## Portées des appareils compagnons { #companions }
-
-Votre appareil compagnon met une portée sur ce que vous envoyez. Chaque canal
-peut avoir la sienne, et tout le reste utilise votre **portée par défaut**.
-
-!!! note "Réglez dès maintenant votre portée par défaut"
-    Les répéteurs configurés avec l’[outil de configuration de meshcore.ca](index.md)
-    relaient les messages selon leur portée. Les répéteurs de bordure ne
-    relaient pas les messages sans portée : sans portée par défaut, vos
-    messages risquent de ne pas dépasser votre secteur.
-
-    - **Ontario ou Québec :** utilisez `onqc`.
-    - **Ailleurs :** utilisez le code de votre province, comme `ns` ou `bc`,
-      sauf si votre communauté a convenu d’autre chose.
-
-Dans l’application MeshCore, version 1.43 ou plus récente, ce réglage se trouve
-sous **Settings → Network Settings → Default Region Scope**. Le
-[guide de l’appareil compagnon](../start/companion.md#regler-votre-portee-par-defaut)
-montre chaque étape avec des captures d’écran.
-
-**Pourquoi `onqc`?** On ne peut pas donner sa propre portée à un seul message
-privé. Le premier message à un contact utilise votre portée par défaut, et la
-réponse qui établit le chemin utilise celle de votre contact (voir
-[Comment les messages trouvent leur chemin d’une ville à l’autre](#route-discovery)).
-`onqc` est relayée dans les deux provinces : elle fonctionne donc entre
-n’importe quelles villes de l’Ontario et du Québec. Ailleurs, aucune étiquette
-n’est partagée entre provinces : le code de votre province est donc la plus
-large en usage. N’utilisez pas encore `can` ni `na`.
-
-### Donner une portée à un canal
-
-Un canal sans portée propre utilise votre portée par défaut. Pour donner sa
-propre portée à un canal, choisissez son étiquette dans ce tableau, puis suivez
-les étapes ci-dessous.
-
-| Canal | Portée |
-| --- | --- |
-| `Public` | `onqc` en Ontario et au Québec; le code de votre province ailleurs |
-| Canaux de test, comme `#testing` | Votre région, par exemple `ytr` |
-| Canaux de robots, comme `#bots` | Votre région |
-| Vos propres canaux | Votre région, votre province ou `onqc`, selon l’entente entre les personnes qui les utilisent |
-
-Faites-le pour chaque canal. Les captures d’écran règlent `#testing` sur `yow`;
-utilisez plutôt votre propre étiquette.
-
-1. Touchez **Channels** dans la barre du bas et ouvrez le canal.
-
-    [![Liste des canaux avec Public en haut](../assets/images/onqc-scopes/companion-07-channels.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-07-channels.webp)
-
-2. Touchez **⋮** en haut à droite et choisissez **Set Region Scope**.
-
-    [![Menu du canal #testing avec Set Region Scope](../assets/images/onqc-scopes/companion-13-testing-menu.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-13-testing-menu.webp)
-
-3. Si votre étiquette n’est pas dans la liste, touchez **+**, tapez-la (par
-   exemple `yow`) et touchez le **crochet**.
-
-    [![Écran Add Region avec yow tapé](../assets/images/onqc-scopes/companion-15-add-yow.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-15-add-yow.webp)
-
-4. Si vous en avez ajouté une, vous verrez **Region has been added!** Touchez
-   votre étiquette pour la sélectionner.
-
-    [![Liste Select Region avec onqc et yow et le message Region has been added](../assets/images/onqc-scopes/companion-16-yow-added.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-16-yow-added.webp)
-
-5. L’en-tête affiche maintenant **Region: yow**. Seuls les répéteurs qui ont cette
-   étiquette dans leur liste de régions relaient les messages de ce canal.
-
-    [![En-tête du canal #testing affichant Region: yow](../assets/images/onqc-scopes/companion-17-testing-scoped.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-17-testing-scoped.webp)
-
-Les messages avec portée sont un peu plus courts : l’application permet moins
-de caractères par message. Sur `Public`, la limite est passée de 137 à 127
-caractères lors de nos essais.
-
-### Robots et MeshMapper { #bots-and-meshmapper }
-
-Les robots et [MeshMapper](https://meshmapper.net/) utilisent l’étiquette de
-leur région, comme `ytr`, pour que leurs messages restent dans leur secteur.
-
-- **Robots :** sur l’appareil compagnon du robot, réglez **Default Region
-  Scope** sur le code de votre région, de la même façon que ci-dessus. Réglez
-  aussi sur votre région les canaux où il publie.
-- **MeshMapper :** utilisez le code de votre région comme portée pour ses
-  messages.
-
-Un message étiqueté ne passe que par les répéteurs qui ont son étiquette :
-vérifiez donc que les répéteurs autour de vous ont été configurés avec elle.
-
-## Régions initiales { #starter-regions }
-
-Là où MeshMapper n’a pas encore de zone, MeshCore Canada comble le vide avec une
-région initiale. Les régions initiales utilisent de vrais codes d’aéroport et
-fonctionnent comme les autres régions, mais **ce ne sont pas des zones
-MeshMapper, et elles ne garantissent aucune couverture radio**. La page Trouver votre zone les
-trace avec des contours gris en pointillé. Vérifiez auprès des opérateurs de
-votre secteur avant de vous y fier.
-
-| Secteur | Région | Origine du code |
-| --- | --- | --- |
-| Île-du-Prince-Édouard | `yyg` | [Charlottetown](https://flyyyg.com/) |
-| Terre-Neuve | `yyt` | [Saint-Jean](https://stjohnsairport.com/) |
-| Labrador | `yyr` | [Happy Valley–Goose Bay](https://goosebayairport.com/) |
-| Yukon | `yxy` | [Whitehorse](https://yukonairports.ca/contact-information) |
-| Territoires du Nord-Ouest | `yzf` | [Yellowknife](https://tc.canada.ca/fr/aviation/exploitation-aeroports-aerodromes/liste-aeroports-appartenant-transports-canada) |
-| Nunavut | `yfb` | [Iqaluit](https://tc.canada.ca/fr/aviation/exploitation-aeroports-aerodromes/liste-aeroports-appartenant-transports-canada) |
-
-Dans les autres provinces, ces pôles comblent les espaces restants :
-
-| Province | Régions initiales |
-| --- | --- |
-| C.-B. | `ylw` Kelowna, `yxs` Prince George, `yxt` Terrace, `yxc` Cranbrook |
-| Alb. | `ymm` Fort McMurray, `yqu` Grande Prairie |
-| Sask. | `yxe` Saskatoon, `yqr` Regina |
-| Man. | `ybr` Brandon, `yth` Thompson, `yyq` Churchill |
-| Ont. | `ysb` Sudbury, `yam` Sault-Sainte-Marie, `yts` Timmins, `yqk` Kenora |
-| Qc | `yvo` Val-d’Or, `yzv` Sept-Îles, `yvp` Kuujjuaq |
-| N.-B. | `yqm` Moncton, `yfc` Fredericton |
-| N.-É. | `yqi` Yarmouth |
-
-Les terres qu’aucune région ne couvre vont au centre régional le plus proche
-dans leur province : une région MeshMapper ou un des pôles ci-dessus.
-
-Un répéteur à Charlottetown a `yyg`, `pe`, `can` et `na`; un répéteur à
-Whitehorse a `yxy`, `yt`, `can` et `na`. Ni l’un ni l’autre n’utilise `onqc`.
-L’[outil de configuration](index.md) donne les commandes.
-
-### Extensions proposées { #planning-extensions }
-
-Un espace juste à côté d’une région MeshMapper peut reprendre son code comme
-**extension proposée**. Par exemple, le point `43.8678, -81.2619` près de
-Wingham est dans `ykf`, pas dans `ysb` (Sudbury). Goderich est dans `yxu`, et
-Kincardine dans `ylk`.
-
-Les extensions sont des surfaces distinctes en pointillé sur la carte. Elles ne
-changent pas les zones de MeshMapper, et la page Trouver votre zone indique quel genre de surface
-contient votre point. Comme les régions initiales, elles doivent être revues
-localement et ne représentent pas la couverture radio mesurée.
-
-Les régions initiales et les extensions sont de grands points de départ, pas la
-promesse que des villes éloignées peuvent s’entendre. Les zones de MeshMapper
-ont toujours priorité : demandez dans [MeshMapper](https://meshmapper.net/)
-l’ajout ou la modification d’une zone. Pour proposer un changement à une région
-initiale ou à une extension, [envoyez une proposition communautaire](../submit-idea.md).
-
-Les contours suivent les limites des provinces et des territoires de
-Statistique Canada. Le Labrador correspond aux divisions de recensement 10 et
-11; Terre-Neuve couvre le reste de la province.
 
 ## Sources
 

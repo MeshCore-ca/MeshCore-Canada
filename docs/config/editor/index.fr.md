@@ -26,7 +26,7 @@ Les anciennes étiquettes de recensement `mtl` et `laur` ne correspondent pas à
 deux zones IATA distinctes. En cas de chevauchement, consultez les opérateurs
 locaux avant de choisir une portée.
 
-Pour les [régions initiales de MeshCore Canada](../guide.md#starter-regions),
+Pour les [régions initiales de MeshCore Canada](../scopes.md#starter-regions),
 [envoyez une proposition communautaire](../../submit-idea.md). Ces ajouts sont
 identifiés séparément et ne modifient pas les zones publiées par MeshMapper.
 
@@ -48,4 +48,4 @@ Pour modifier les coordonnées ou la description d’une communauté,
 [envoyez une mise à jour](../../submit-idea.md). Ce formulaire reste indépendant
 des limites régionales.
 
-[Comprendre les répéteurs](../guide.md) explique les portées et les régions.
+[Portées et régions](../scopes.md) explique leur fonctionnement.

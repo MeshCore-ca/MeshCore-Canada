@@ -12,21 +12,22 @@ vm.runInThisContext(read("docs/assets/setup/setup-text.js"), { filename: "setup-
 const text = globalThis.MeshCoreSetupText;
 
 const pages = { en: "docs/config/guide.md", fr: "docs/config/guide.fr.md" };
+// Scopes and regions has its own page, and the companion scope steps are on the companion page.
+const scopesPages = { en: "docs/config/scopes.md", fr: "docs/config/scopes.fr.md" };
+const companionPages = { en: "docs/start/companion.md", fr: "docs/start/companion.fr.md" };
 
 // The sections the setup tool's "?" help and the zone finder link to. Both languages keep these ids.
 const anchors = [
   "what-a-repeater-is",
   "repeater-observers",
-  "scopes-and-regions",
   "settings",
   "city-or-edge",
-  "companions",
-  "starter-regions",
-  "planning-extensions",
   "back-up",
   "old-regions",
   "older-firmware",
 ];
+// The sections of the scopes page that the tool, the zone finder and old guide links point to.
+const scopeAnchors = ["scope-demo", "route-discovery", "starter-regions", "planning-extensions"];
 
 // The values the page's "What each setting does" examples use: a Belleville repeater in ytr (Quinte West),
 // with BC Mesh as the example of a local group's own radio settings.
@@ -87,13 +88,38 @@ test("every section the tool links to is on both pages, with the same ids", () =
       assert.match(source, new RegExp(`^#{2,3} .+\\{ ?#${id} ?\\}$`, "m"), `${path} needs #${id}`);
     }
   }
+  for (const path of Object.values(scopesPages)) {
+    for (const id of scopeAnchors) {
+      assert.match(read(path), new RegExp(`^#{2,3} .+\\{ ?#${id} ?\\}$`, "m"), `${path} needs #${id}`);
+    }
+  }
+});
+
+test("old links to the sections that moved off the guide are sent on to their new page", () => {
+  const moved = read("docs/assets/javascripts/guide-moved.js");
+  for (const id of ["scopes-and-regions", ...scopeAnchors, "companions", "scope-a-channel", "bots-and-meshmapper"]) {
+    assert.match(moved, new RegExp(`"${id}":`), `guide-moved.js sends #${id} on`);
+  }
+  for (const path of Object.values(pages)) {
+    assert.match(frontMatter(read(path)), /^ {2}- assets\/javascripts\/guide-moved\.js\?v=\d{8}-\d+$/m, path);
+  }
+  for (const [lang, path] of Object.entries(companionPages)) {
+    const source = read(path);
+    for (const id of [lang === "en" ? "choose-a-scope" : "choisir-un-scope", "scope-a-channel", "bots-and-meshmapper"]) {
+      assert.match(source, new RegExp(`^#{2,3} .+\\{ ?#${id} ?\\}$`, "m"), `${path} needs #${id}`);
+    }
+  }
 });
 
 test("every guide link in the tool points at a section both pages have", () => {
   const ui = read("docs/assets/setup/setup-ui.js");
   const used = [...ui.matchAll(/anchor: "([a-z-]+)"|LINKS\.guide \+ "#([a-z-]+)"/g)].map((match) => match[1] || match[2]);
-  assert.ok(used.length >= 12, `expected the tool's guide links, found ${used.length}`);
+  assert.ok(used.length >= 10, `expected the tool's guide links, found ${used.length}`);
   for (const id of used) assert.ok(anchors.includes(id), `#${id} belongs in the list of sections the tool links to`);
+  const scoped = [...ui.matchAll(/LINKS\.scopes \+ "#([a-z-]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(scoped.sort(), ["planning-extensions", "starter-regions"]);
+  for (const id of scoped) assert.ok(scopeAnchors.includes(id), `#${id} is on the scopes page`);
+  assert.equal((ui.match(/page: "scopes"/g) || []).length, 2, "the town and scopes help link to the scopes page");
 });
 
 test("the back-up advice says how to save the private key (app or USB) and put it back, in the tool and on the guide", () => {
@@ -153,7 +179,7 @@ test("the guide says `clock sync` is sent from the app and doesn't work from the
 });
 
 test("the pages say what a scope and a region list are in the same words", () => {
-  for (const [lang, path] of Object.entries(pages)) {
+  for (const [lang, path] of Object.entries(scopesPages)) {
     assert.ok(flat(read(path)).includes(coreSentence[lang]), `${path} needs the core sentence`);
   }
 });
@@ -317,13 +343,14 @@ test("under the tool there is only the region data credit, linked to the notice"
   }
 });
 
-test("the pages set scopes now: no phase, preparation or activation wording", () => {
+test("the pages set scopes now: no waiting phase, preparation or activation wording", () => {
   for (const path of Object.values(pages)) {
     const source = read(path);
-    assert.doesNotMatch(source, /phase/i, path);
+    // Only the reminder that scoping Public is the final phase may use the word.
+    assert.doesNotMatch(source, /(?<!final |dernière )phase/i, path);
     assert.doesNotMatch(source, /pr[ée]par/i, path);
     assert.doesNotMatch(source, /activat/i, path);
-    assert.doesNotMatch(source, /January 2027|janvier 2027|proposals\/onqc-scopes/, path);
+    assert.doesNotMatch(source, /proposals\/onqc-scopes/, path);
   }
 });
 
@@ -332,11 +359,16 @@ test("the region standard page is gone and its old addresses lead to the explain
     assert.equal(existsSync(resolve(root, path)), false, `${path} must be removed`);
   }
   const config = read("mkdocs.yml");
-  assert.match(config, /^ {8}config\/standard\.md: config\/guide\.md$/m);
-  assert.match(config, /^ {8}regions\/standard\.md: config\/guide\.md$/m, "the old regions link must not chain through a redirect");
+  assert.match(config, /^ {8}config\/standard\.md: config\/scopes\.md$/m);
+  assert.match(config, /^ {8}regions\/standard\.md: config\/scopes\.md$/m, "the old regions link must not chain through a redirect");
   assert.doesNotMatch(config, /: config\/standard(\.fr)?\.md$/m, "no redirect may point at the removed page");
   assert.match(config, /^ {6}- How repeaters work: config\/guide\.md$/m);
   assert.match(config, /^ {12}How repeaters work: Comprendre les répéteurs$/m);
+  assert.match(config, /^ {6}- Scopes and regions: config\/scopes\.md$/m);
+  // Both explainers sit under Learn, which comes before Network Tools in the menu.
+  const learn = config.slice(config.indexOf("  - Learn:\n"), config.indexOf("  - Network Tools:\n"));
+  assert.match(learn, /config\/scopes\.md\n {6}- How repeaters work: config\/guide\.md/, "Learn holds both explainers");
+  assert.match(config, /^ {12}Scopes and regions: Portées et régions$/m);
 });
 
 test("no page or script still links to the region standard", () => {
@@ -365,7 +397,7 @@ test("the observer settings heading uses the tool's device name, never just Obse
 
 test("MeshMapper is explained where the page first mentions it", () => {
   const explained = { en: /community map/, fr: /carte communautaire/ };
-  for (const [lang, path] of Object.entries(pages)) {
+  for (const [lang, path] of [...Object.entries(pages), ...Object.entries(scopesPages)]) {
     const body = flat(read(path));
     const first = body.indexOf("MeshMapper");
     assert.ok(first >= 0, path);
@@ -385,15 +417,15 @@ test("the glossary points at the setup tool and defines the scope terms in the e
   // The new entries (term, then the explainer section the entry links to), Scope and Region first.
   const entries = {
     en: [
-      ["Scope", "scopes-and-regions"],
-      ["Region", "scopes-and-regions"],
+      ["Scope", null],
+      ["Region", null],
       ["Repeater observer", "repeater-observers"],
       ["City repeater", "city-or-edge"],
       ["Edge repeater", "city-or-edge"],
     ],
     fr: [
-      ["Portée", "scopes-and-regions"],
-      ["Région", "scopes-and-regions"],
+      ["Portée", null],
+      ["Région", null],
       ["Répéteur observateur", "repeater-observers"],
       ["Répéteur de ville", "city-or-edge"],
       ["Répéteur de bordure", "city-or-edge"],
@@ -403,14 +435,14 @@ test("the glossary points at the setup tool and defines the scope terms in the e
   const wording = {
     en: {
       "Scope": "A scope is a label on a message saying how far it should travel. You set a default on your companion, and a channel can have its own.",
-      "Region": "The area a repeater serves, named after the nearest airport code. A region list is the labels a repeater agrees to pass on.",
+      "Region": "The area a repeater serves. Use the code shown on the zone map for that location. A region list is the labels a repeater agrees to pass on.",
       "Repeater observer": "A repeater that also reports what it hears to live.meshcore.ca, so everyone can see how the mesh is doing. It needs Wi-Fi, so it needs an ESP32 board.",
       "City repeater": "A repeater that passes on messages with no label, so people nearby who haven't set a scope are still heard. Every repeater that isn't an edge repeater is a city repeater.",
       "Edge repeater": "A repeater that regularly hears repeaters in another region, for example one between Belleville and Kingston. It doesn't pass on messages with no label, so they don't spill into the next region.",
     },
     fr: {
       "Portée": "Une portée est une étiquette sur un message qui indique jusqu’où il doit aller. Vous réglez une portée par défaut sur votre appareil compagnon, et chaque canal peut avoir la sienne.",
-      "Région": "Le secteur que dessert un répéteur, nommé d’après le code d’aéroport le plus proche. Une liste de régions, ce sont les étiquettes qu’un répéteur accepte de relayer.",
+      "Région": "Le secteur que dessert un répéteur. Utilisez le code indiqué sur la carte des zones à cet endroit. Une liste de régions, ce sont les étiquettes qu’un répéteur accepte de relayer.",
       "Répéteur observateur": "Un répéteur qui rapporte aussi ce qu’il entend à live.meshcore.ca, pour que tout le monde puisse voir l’état du réseau. Il lui faut le Wi-Fi, donc une carte ESP32.",
       "Répéteur de ville": "Un répéteur qui relaie les messages sans étiquette, pour que les gens des environs qui n’ont pas réglé de portée soient quand même entendus. Tout répéteur qui n’est pas de bordure est un répéteur de ville.",
       "Répéteur de bordure": "Un répéteur qui entend régulièrement des répéteurs d’une autre région, par exemple entre Belleville et Kingston. Il ne relaie pas les messages sans étiquette, pour qu’ils ne débordent pas dans la région voisine.",
@@ -425,7 +457,9 @@ test("the glossary points at the setup tool and defines the scope terms in the e
     for (const [term, anchor] of entries[lang]) {
       const entry = entryOf(source, term);
       assert.ok(entry, `${path} needs an entry for ${term}`);
-      assert.ok(entry.includes(`](../config/guide.md#${anchor})`), `${path}: ${term} links to #${anchor}`);
+      // Scope and Region point at the scopes page; the rest at their section of How repeaters work.
+      const target = anchor ? `](../config/guide.md#${anchor})` : "](../config/scopes.md)";
+      assert.ok(entry.includes(target), `${path}: ${term} links to ${target}`);
       assert.ok(flat(entry).replace(/^:\s*/, "").startsWith(`${wording[lang][term]} ${lang === "en" ? "See" : "Voir"} [`), `${path}: ${term} says "${wording[lang][term]}"`);
     }
     // Scope carries the explainer's first sentence and Region its second, word for word.
@@ -446,9 +480,9 @@ const channelShots = [
 
 test("the channel scope steps show each screenshot on both pages, as a link to the full-size file", () => {
   const alts = {};
-  for (const [lang, path] of Object.entries(pages)) {
+  for (const [lang, path] of Object.entries(companionPages)) {
     const source = read(path);
-    const section = source.slice(source.search(/\{ ?#companions ?\}/), source.search(/\{ ?#bots-and-meshmapper ?\}/));
+    const section = source.slice(source.search(/\{ ?#scope-a-channel ?\}/), source.search(/\{ ?#bots-and-meshmapper ?\}/));
     assert.ok(section.length > 500, `${path} needs the companion section before the bots section`);
     const shots = [...section.matchAll(/\[!\[([^\]]+)\]\(\.\.\/assets\/images\/onqc-scopes\/([^)\s]+)\)\{ loading=lazy width="300" height="652" \}\]\(\.\.\/assets\/images\/onqc-scopes\/([^)\s]+)\)/g)];
     assert.deepEqual(shots.map((shot) => shot[2]), channelShots, `${path}: the steps use these screenshots, in this order`);
@@ -464,8 +498,8 @@ test("the channel scope steps show each screenshot on both pages, as a link to t
   });
 });
 
-test("every image the explainer pages show exists", () => {
-  for (const path of Object.values(pages)) {
+test("every image the companion pages show exists", () => {
+  for (const path of Object.values(companionPages)) {
     const source = read(path);
     const images = [...source.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map((match) => match[1]);
     assert.ok(images.length >= channelShots.length, `${path} should show its screenshots`);

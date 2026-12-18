@@ -106,9 +106,10 @@ the linked guides explain how to use each setting or device.
 :   A named group of radio settings.
 
 **Region**
-:   The area a repeater serves, named after the nearest airport code.
+:   The area a repeater serves. Use the code shown on the zone map for that
+    location.
     A region list is the labels a repeater agrees to pass on. See
-    [Scopes and regions](../config/guide.md#scopes-and-regions).
+    [Scopes and regions](../config/scopes.md).
 
 **Repeater**
 :   A normally fixed MeshCore device that relays packets to extend network
@@ -128,7 +129,7 @@ the linked guides explain how to use each setting or device.
 **Scope (region scope)**
 :   A scope is a label on a message saying how far it should travel. You set a
     default on your companion, and a channel can have its own. See
-    [Scopes and regions](../config/guide.md#scopes-and-regions).
+    [Scopes and regions](../config/scopes.md).
 
 **Signal-to-noise ratio (SNR)**
 :   A measurement comparing a received signal with background noise.

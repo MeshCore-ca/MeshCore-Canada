@@ -134,7 +134,7 @@ test("retired visitor pages use canonical redirects instead of searchable bridge
     // The flash guide, the MQTT observer page and the ON/QC proposal now live in the setup tool and its explainer.
     ["meshcore/flash-repeater.md", "config/index.md"],
     ["analyzer/builds/mqtt-firmware.md", "config/index.md"],
-    ["proposals/onqc-scopes.md", "config/guide.md"],
+    ["proposals/onqc-scopes.md", "config/scopes.md"],
   ]) {
     assert.match(config, new RegExp(`${oldPath.replaceAll("/", "\\/")}: ${currentPath.replaceAll("/", "\\/")}`));
     assert.equal(existsSync(resolve(docsRoot, oldPath)), false, `${oldPath} must not remain searchable`);

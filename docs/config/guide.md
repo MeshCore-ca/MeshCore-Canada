@@ -1,6 +1,6 @@
 ---
 title: How repeaters work
-description: What repeaters and repeater observers do, how scopes and regions decide where messages go, and what each setup command means.
+description: What repeaters and repeater observers do, what each setup command means, and how city and edge repeaters differ.
 audience:
   - repeater-operator
   - companion-user
@@ -9,33 +9,30 @@ task: understand-repeaters
 scope: canada-baseline
 status: verified
 owner: region-maintainers
-last_reviewed: 2026-11-02
+last_reviewed: 2026-12-12
 review_by: 2027-05-02
 evidence: tests/content/setup-guide.test.mjs
 difficulty: beginner
 estimated_time: 10 minutes
 destructive: false
-page_styles:
-  - assets/setup/scope-demo.css?v=20261102-1
 page_scripts:
-  - assets/regions/modules/iata-scopes.js?v=20261130-1
-  - assets/setup/scope-demo.js?v=20261102-1
+  - assets/javascripts/guide-moved.js?v=20261212-1
 ---
 
 # How repeaters work
 
 This page explains the ideas behind the [setup tool](index.md): what a repeater
-does, how scopes and regions decide where messages go, and what each command in
-the tool's list means. You don't need to read it first: the tool asks one
-question at a time and explains every command as you go.
+does and what each command in the tool's list means. You don't need to read it
+first: the tool asks one question at a time and explains every command as you go.
+
+How labels decide where a message goes is on its own page,
+[Scopes and regions](scopes.md). The scopes for your own radio are in
+[Set up a companion](../start/companion.md#choose-a-scope).
 
 **On this page:** [What a repeater is](#what-a-repeater-is) ·
 [Repeater observers](#repeater-observers) ·
-[Scopes and regions](#scopes-and-regions) ·
 [What each setting does](#settings) ·
-[City or edge repeater](#city-or-edge) ·
-[Companion scopes](#companions) ·
-[Starter regions](#starter-regions)
+[City or edge repeater](#city-or-edge)
 
 ## What a repeater is {#what-a-repeater-is}
 
@@ -51,7 +48,7 @@ is one **hop**.
 Before it passes a message on, a repeater checks two things:
 
 - **Is the message labelled for somewhere it serves?** Its region list decides
-  that. See [Scopes and regions](#scopes-and-regions).
+  that. See [Scopes and regions](scopes.md).
 - **Has it gone too far already?** After 16 hops, no repeater passes it on.
 
 Every device nearby has to use the same radio settings, or they can't hear each
@@ -95,221 +92,6 @@ Assistant or a small computer next to a radio:
 [Set up a network observer](../analyzer/intro.md) helps you choose one.
 [Observer data and privacy](../analyzer/data-collection-access.md) explains
 what the reports contain.
-
-## Scopes and regions {#scopes-and-regions}
-
-**A scope is a label on a message saying how far it should travel. A region list
-is the labels a repeater agrees to pass on.**
-
-That's the whole idea. For example:
-
-- **A message labelled `ytr` stays around Belleville.** Repeaters in Quinte
-  West have `ytr` on their list, so they pass it on. Kingston's repeaters
-  don't, so it stops there.
-- **A message labelled `on` crosses Ontario**, because every Ontario repeater
-  has `on` on its list.
-
-### One code, two names
-
-The same short codes show up in two places:
-
-- **On a message, the label is a scope.** You set it on your companion and on
-  each channel. The MeshCore app calls it a *region scope*.
-- **On a repeater, the labels it passes on are its regions**, kept in its
-  region list.
-
-A region is also the area a repeater serves. Use the code on the zone map,
-not the nearest airport: Belleville is in `ytr`, Quinte West. A repeater's region
-decides which messages it passes on.
-
-### Which region is mine?
-
-The [setup tool](index.md) finds it from the town, street address or
-coordinates where the repeater will be, and the [Find your zone](map.md) page
-shows them all. Coordinates aren't sent to any search; a town or street address is looked
-up with the Government of Canada's place search (geo.ca).
-
-- **Near a provincial border, pick the side it's really on.** The `yow` region
-  crosses the Ottawa River: an Ottawa repeater has `yow` and `on`, a Gatineau
-  repeater `yow` and `qc`. A street address or coordinates settle it.
-- **Towns in the same region share its code.** Ottawa and Gatineau are both
-  `yow`.
-- **Laval and the Laurentides:** Laval, Blainville and Saint-Jérôme are in
-  `yul` on the current map. Farther west, `yul` and `yow` overlap in places.
-  Check the actual site in [Find your zone](map.md) and confirm with local
-  operators if you see two choices. The old `mtl` and `laur` areas no longer
-  determine the scope.
-- **No zone for your area?** [MeshMapper](https://meshmapper.net/), the
-  community map that draws each region's area, doesn't cover everywhere. The Find
-  your zone page then shows a MeshCore Canada [starter region](#starter-regions)
-  instead.
-- **Write codes in lowercase.** You can search for `YTR`, but on the air `ytr`
-  and `YTR` are two different labels.
-
-### The five labels
-
-From smallest to largest:
-
-| Label | Example | What it covers |
-| --- | --- | --- |
-| Region | `ytr`, `yow`, `yhz` | One area, named after its airport code |
-| Province or territory | `on`, `qc`, `ns` | The province the repeater is in |
-| Ontario + Québec | `onqc` | Both provinces, as one shared mesh |
-| Canada | `can` | All of Canada. On every list, not used yet |
-| North America | `na` | Canada and the US. On every list, not used yet |
-
-A Belleville repeater has `ytr`, `on`, `onqc`, `can` and `na`. A Halifax repeater
-has `yhz`, `ns`, `can` and `na`: `onqc` is only for Ontario and Québec.
-
-`can` and `na` are on every list so that Canada-wide or cross-border messages
-can work one day without anyone setting up their repeater again. Don't use them
-on your companion or channels yet: on their own, they don't make a message reach
-another province or country.
-
-**Each label stands alone.** The labels go from small to large, but they don't
-sit inside each other: having `on` doesn't mean having `ytr`. Each label has
-to be on the list by itself, which is why the setup tool puts every one that
-applies on every repeater.
-
-### How a repeater decides
-
-When a message reaches a repeater, the repeater compares its label with its list:
-
-- **The label is on its list:** it passes the message on.
-- **The label isn't on its list:** it doesn't.
-- **No label at all:** the message counts as `*`, the star that stands for "no
-  label". It's passed on only if `*` is allowed, which city repeaters do and
-  edge repeaters don't. Older apps send messages with no label, and so does a
-  companion with no default scope.
-- **Too many hops:** after 16 hops it stops, whatever its label.
-
-A Belleville city repeater's list is `*`, `ytr`, `on`, `onqc`, `can` and `na`. So:
-
-| Message | Label | Belleville city repeater |
-| --- | --- | --- |
-| Belleville test channel | `ytr` | Passes it on |
-| First message to a friend in Montréal | `onqc` | Passes it on |
-| Someone on an older app | none | Passes it on |
-| Kingston channel | `ygk` | Doesn't pass it on |
-| Québec-wide channel | `qc` | Doesn't pass it on |
-
-The repeater still hears every message: its list only decides which ones it
-passes on. Your companion receives everything that reaches it.
-
-A few details catch people out:
-
-- **Spelling must be exact.** `ytr`, `YTR` and `quinte` are three different labels.
-- **Only messages that spread out are checked.** Channel messages, and the first
-  direct message to a contact, spread out through every repeater that will pass
-  them on. This is called a *flood*. Once a direct message has a known path, it
-  follows that path and labels no longer matter.
-- **A repeater with no regions set passes on only messages with no label.**
-  A labelled message only travels once the repeaters along the way have its label.
-- **A label isn't a lock or a fence.** Anyone can put any label on a message,
-  and it doesn't check where you are. It only tells repeaters whether to pass the
-  message on.
-
-### Who passes on what
-
-Here's a stretch of mesh from Belleville to Kingston, with an edge repeater in
-between:
-
-- **Belleville city repeaters** have `*`, `ytr`, `on`, `onqc`, `can` and `na`.
-- **The edge repeater** has `ytr`, `ygk`, `on`, `onqc`, `can` and `na`, but not `*`.
-- **Kingston city repeaters** have `*`, `ygk`, `on`, `onqc`, `can` and `na`.
-
-Does each repeater pass the message on?
-
-- **No label, sent in Belleville:** Belleville passes it on. The edge repeater
-  doesn't, so Kingston isn't reached. It stays around Belleville.
-- **`ytr`, a Belleville channel:** Belleville and the edge repeater pass it on.
-  Kingston's repeaters don't, so it stops there.
-- **`ygk`, a Kingston channel:** the edge repeater and Kingston pass it on.
-  Belleville doesn't, so it stays around Kingston.
-- **`on`, an Ontario channel:** all three pass it on, so it goes across
-  Ontario.
-- **`onqc`, a companion's default:** all three pass it on, so it goes across
-  Ontario and Québec.
-
-This shows which repeaters pass a message on, not radio coverage. Anyone in
-range of a repeater still hears what it sends, and real meshes have more paths
-than this.
-
-### Try it: which towns does a label reach? {#scope-demo}
-
-This example shows which towns' city repeaters pass on a message, for each label
-you could put on it.
-
-<div data-scope-demo></div>
-
-<noscript><p>The example needs JavaScript to run. The table and list above show the same idea.</p></noscript>
-
-### Why airport codes?
-
-- **MeshMapper already uses them**, for example `ytr.meshmapper.net`.
-- **MeshCore already uses them elsewhere**, such as the
-  [location code every observer reports](map.md). A second
-  set of names just for regions would only add confusion.
-- **There are no accents or capital letters to get wrong.** `montréal`,
-  `Montreal` and `montreal` would be three different labels.
-- **They're easy to split later.** If a town wants its own area one day, it can
-  use its own airport code and still keep its province and `onqc`.
-
-The code names the area, not the airport. The codes come from IATA, the airline
-industry group that assigns airport codes, which is why they are called IATA
-codes.
-
-### Reading a `region def` line
-
-You don't need this to set up a repeater: the tool gives you the exact line. It
-helps when you want to read one.
-
-```text
-region def ytr|* on|* onqc|* can|* na
-```
-
-`region def` builds the repeater's list in one line. It adds each name in turn,
-and `|*` means "go back to the top" before the next one, so the names end up side
-by side, not inside each other. Send `region` afterwards to see the list:
-
-```text
-*^ F
- ytr F
- on F
- onqc F
- can F
- na F
-```
-
-- **`F`** means it passes those messages on.
-- **The `*` line** is for messages with no label. It has `F` on a city repeater
-  and no `F` on an edge repeater.
-- **`^`** marks its home region. On a new repeater it sits on `*`. You can
-  ignore it.
-
-`region def` only adds names. It never removes the ones already there, so a
-repeater that's already running has its old regions cleared first: see
-[Clearing old regions](#old-regions). Firmware older than 1.16 builds the same
-list one name per line: see [Older firmware](#older-firmware).
-
-### How messages find their way between cities {#route-discovery}
-
-You don't need to hear every repeater along the way to message someone in
-another city. The first direct message to a contact, before a path is known,
-spreads out through the mesh with your **default scope**. The reply that tells
-your companion the path comes back with **your contact's** default scope. After
-that, messages follow the saved path and labels no longer matter.
-
-So both default scopes have to be labels the repeaters in between pass on.
-Repeaters set up with the tool in Ontario and Québec all have `onqc`, so it works
-between Belleville and Montréal in both directions. A region label like `ytr`
-stops at the first repeater without it, just outside Quinte West, and a message
-with no label stops at the first edge repeater. That's why companions set a default scope: see
-[Companion scopes](#companions).
-
-You still need your contact's details and working radio links between you. The
-[MeshCore FAQ](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#54-q-how-does-a-node-discover-a-path-to-its-destination-and-then-use-it-to-send-messages-in-the-future-instead-of-flooding-every-message-it-sends-like-meshtastic)
-explains how paths are found.
 
 ## What each setting does {#settings}
 
@@ -620,7 +402,8 @@ far as their label says.
 
 - **Being near a boundary isn't enough.** What counts is which repeaters it
   regularly hears.
-- **Check its neighbours on [MeshMapper](https://meshmapper.net/).** Click your
+- **Check its neighbours on [MeshMapper](https://meshmapper.net/), the community
+  map of the mesh.** Click your
   repeater to see the repeaters it hears, with how often and how recently each
   link was seen. Several neighbours in another region, heard often and
   recently, make it an edge repeater. A single link seen a few times, or not
@@ -661,143 +444,6 @@ If messages with no label are still too noisy inside a region, repeaters can
 also limit how far they travel with `set flood.max.unscoped 3`. Labelled
 messages keep the 16-hop limit. The tool doesn't add this line: only use it if
 your local operators agree.
-
-## Companion scopes {#companions}
-
-Your companion puts a scope on what you send. Each channel can have its own,
-and everything else uses your **default scope**.
-
-!!! note "Set your default scope now"
-    Repeaters set up with the [meshcore.ca setup tool](index.md) pass messages
-    on by scope. Edge repeaters don't pass on messages that have no scope, so
-    without a default scope your messages may not reach beyond your own area.
-
-    - **Ontario or Québec:** use `onqc`.
-    - **Elsewhere:** use your province's code, such as `ns` or `bc`, unless
-      your community has agreed on something else.
-
-In the MeshCore app, version 1.43 or newer, it's under
-**Settings → Network Settings → Default Region Scope**. The
-[companion guide](../start/companion.md#set-your-default-scope) shows each step
-with screenshots.
-
-**Why `onqc`?** You can't give a single direct message its own scope. The first
-one to a contact uses your default scope, and the reply that sets up the path
-uses your contact's (see
-[How messages find their way between cities](#route-discovery)). `onqc` is
-passed on across both provinces, so it works between any two cities there.
-Elsewhere there's no label shared between provinces, so your province's code is
-the widest one in use. Don't use `can` or `na` yet.
-
-### Scope a channel
-
-A channel with no scope of its own uses your default scope. To give a channel
-its own, pick its label from this table, then follow the steps below.
-
-| Channel | Scope |
-| --- | --- |
-| `Public` | `onqc` in Ontario and Québec; your province's code elsewhere |
-| Test channels, such as `#testing` | Your region, such as `ytr` |
-| Bot channels, such as `#bots` | Your region |
-| Your own channels | Your region, your province or `onqc`, as the people using it agree |
-
-Do this for each channel. The screenshots set `#testing` to `yow`; use your
-own label instead.
-
-1. Tap **Channels** in the bottom menu bar and open the channel.
-
-    [![Channels list with Public at the top](../assets/images/onqc-scopes/companion-07-channels.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-07-channels.webp)
-
-2. Tap **⋮** in the top right and choose **Set Region Scope**.
-
-    [![#testing channel menu with Set Region Scope](../assets/images/onqc-scopes/companion-13-testing-menu.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-13-testing-menu.webp)
-
-3. If your label isn't listed, tap **+**, type it (for example `yow`) and tap the
-   **checkmark**.
-
-    [![Add Region screen with yow typed in](../assets/images/onqc-scopes/companion-15-add-yow.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-15-add-yow.webp)
-
-4. If you added one, you'll see **Region has been added!** Tap your label to
-   select it.
-
-    [![Select Region list with onqc and yow and a Region has been added message](../assets/images/onqc-scopes/companion-16-yow-added.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-16-yow-added.webp)
-
-5. The header now shows **Region: yow**. Only repeaters with that label on their
-   region list pass this channel's messages on.
-
-    [![#testing channel header showing Region: yow](../assets/images/onqc-scopes/companion-17-testing-scoped.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-17-testing-scoped.webp)
-
-Scoped messages are a little shorter: the app allows fewer characters per
-message. On `Public`, the limit dropped from 137 to 127 characters in our
-testing.
-
-### Bots and MeshMapper {#bots-and-meshmapper}
-
-Bots and [MeshMapper](https://meshmapper.net/) use their region's label, such as
-`ytr`, so their messages stay in their own area.
-
-- **Bots:** on the bot's companion, set **Default Region Scope** to your region
-  code, the same way as above. Set the channels it posts in to your region too.
-- **MeshMapper:** use your region code as the scope for its messages.
-
-A labelled message only travels through repeaters that have its label, so check
-that the repeaters around you have been set up with it.
-
-## Starter regions {#starter-regions}
-
-Where MeshMapper has no zone yet, MeshCore Canada fills the gap with a starter
-region. Starter regions use real airport codes and work like any other region,
-but they're **not MeshMapper zones, and they don't claim radio coverage**. The Find your
-zone page draws them with dashed grey outlines. Check with local operators before
-relying on one.
-
-| Area | Region | Code from |
-| --- | --- | --- |
-| Prince Edward Island | `yyg` | [Charlottetown](https://flyyyg.com/) |
-| Newfoundland | `yyt` | [St. John's](https://stjohnsairport.com/) |
-| Labrador | `yyr` | [Happy Valley–Goose Bay](https://goosebayairport.com/) |
-| Yukon | `yxy` | [Whitehorse](https://yukonairports.ca/contact-information) |
-| Northwest Territories | `yzf` | [Yellowknife](https://tc.canada.ca/en/aviation/operating-airports-aerodromes/list-airports-owned-transport-canada) |
-| Nunavut | `yfb` | [Iqaluit](https://tc.canada.ca/en/aviation/operating-airports-aerodromes/list-airports-owned-transport-canada) |
-
-In the other provinces, these hubs fill the remaining gaps:
-
-| Province | Starter regions |
-| --- | --- |
-| BC | `ylw` Kelowna, `yxs` Prince George, `yxt` Terrace, `yxc` Cranbrook |
-| AB | `ymm` Fort McMurray, `yqu` Grande Prairie |
-| SK | `yxe` Saskatoon, `yqr` Regina |
-| MB | `ybr` Brandon, `yth` Thompson, `yyq` Churchill |
-| ON | `ysb` Sudbury, `yam` Sault Ste. Marie, `yts` Timmins, `yqk` Kenora |
-| QC | `yvo` Val-d’Or, `yzv` Sept-Îles, `yvp` Kuujjuaq |
-| NB | `yqm` Moncton, `yfc` Fredericton |
-| NS | `yqi` Yarmouth |
-
-Land that no region covers goes to the closest regional centre in its province:
-a MeshMapper region or one of the hubs above.
-
-A repeater in Charlottetown has `yyg`, `pe`, `can` and `na`; one in Whitehorse
-has `yxy`, `yt`, `can` and `na`. Neither uses `onqc`. The [setup tool](index.md)
-gives the commands.
-
-### Planning extensions {#planning-extensions}
-
-A gap right next to a MeshMapper region can use that region's code as a
-**planning extension**. For example, the Wingham-area point `43.8678, -81.2619`
-is in `ykf`, not Sudbury's `ysb`. Goderich is in `yxu`, and Kincardine in `ylk`.
-
-Extensions are separate dashed areas on the map. They don't change MeshMapper's
-zones, and the Find your zone page says which kind of area your point is in. Like starter
-regions, they need local review and don't show measured radio coverage.
-
-Starter regions and extensions are broad starting points, not a promise that
-distant towns can hear each other. MeshMapper's zones always come first: ask in
-[MeshMapper](https://meshmapper.net/) to add or change a zone. To suggest a
-change to a starter region or an extension,
-[send a community proposal](../submit-idea.md).
-
-The outlines follow Statistics Canada's province and territory boundaries.
-Labrador is census divisions 10 and 11; Newfoundland is the rest of the province.
 
 ## Sources
 

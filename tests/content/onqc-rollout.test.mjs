@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-const companionPages = ["start/companion", "config/guide"];
+// The companion page is the one place that tells people which scopes to set.
+const companionPages = ["start/companion"];
 
 // The admonition that starts with `!!! note "..."`: its title line and its indented body.
 function scopeNote(source, path) {
@@ -19,7 +20,7 @@ test("every personal companion entry point tells people to set a default scope n
     for (const page of companionPages) {
       const path = `docs/${page}${french ? ".fr" : ""}.md`;
       const source = readFileSync(path, "utf8");
-      assert.doesNotMatch(source, /Phase 2|phase 2|January 2027|janvier 2027|Default Region Scope\*\* (empty|vide)/, path);
+      assert.doesNotMatch(source, /Phase 2|phase 2|Default Region Scope\*\* (empty|vide)/, path);
       const note = scopeNote(source, path);
       assert.match(note, french ? /^!!! note "Réglez dès maintenant votre portée par défaut"/ : /^!!! note "Set your default scope now"/, path);
       assert.match(note, french
@@ -36,6 +37,22 @@ test("every personal companion entry point tells people to set a default scope n
   }
 });
 
+test("Public is scoped to the region, and #onqc is the channel for both provinces", () => {
+  for (const french of [false, true]) {
+    const guide = readFileSync(`docs/start/companion${french ? ".fr" : ""}.md`, "utf8");
+    assert.match(guide, french ? /^\| `Public` \| Votre région/m : /^\| `Public` \| Your region/m);
+    assert.match(guide, /^\| `#onqc` \| `onqc`/m);
+    assert.match(guide, /^!!! warning ".*Public/m);
+    assert.match(guide, french ? /janvier 2027/ : /January 2027/);
+    const companion = readFileSync(`docs/start/companion${french ? ".fr" : ""}.md`, "utf8");
+    assert.match(companion, /\{ ?#scope-a-channel ?\}/);
+    assert.match(companion, /\{ ?#bots-and-meshmapper ?\}/);
+    assert.match(companion, /`#onqc`/);
+    // Public on onqc is what flooded both provinces.
+    assert.doesNotMatch(guide + companion, /`onqc` (on the Public|pour le canal Public)|`Public` \| `onqc`/);
+  }
+});
+
 test("the companion guide shows the default scope steps with its six screenshots", () => {
   const shots = ["01-connected", "02-settings", "03-select-region", "04-add-region", "05-pick-onqc", "06-saved"];
   for (const french of [false, true]) {
@@ -46,16 +63,16 @@ test("the companion guide shows the default scope steps with its six screenshots
       assert.ok(image, `${french ? "FR" : "EN"} companion guide needs ${shot} with alt text`);
     }
     // The other pages point to those steps instead of repeating them.
-    for (const page of ["config/guide"]) {
+    for (const page of ["config/guide", "config/scopes"]) {
       const other = readFileSync(`docs/${page}${french ? ".fr" : ""}.md`, "utf8");
-      assert.match(other, french ? /companion\.md#regler-votre-portee-par-defaut/ : /companion\.md#set-your-default-scope/, page);
+      assert.match(other, french ? /companion\.md#choisir-un-scope/ : /companion\.md#choose-a-scope/, page);
     }
   }
 });
 
 test("the companion pages keep the how-to for the Default Region Scope setting", () => {
   for (const french of [false, true]) {
-    for (const page of ["start/companion", "config/guide"]) {
+    for (const page of ["start/companion"]) {
       const source = readFileSync(`docs/${page}${french ? ".fr" : ""}.md`, "utf8");
       assert.match(source, /Network Settings/, page);
       assert.match(source, /Default Region Scope/, page);
@@ -74,7 +91,7 @@ test("standard settings come from the setup tool, not the zone finder, and start
   assert.doesNotMatch(script, /standardCommands|data-onqc-settings-summary|ON\/QC Phase 1/);
   assert.match(readFileSync("docs/assets/setup/setup-commands.js", "utf8"), /\.standardCommands\(s\.firmware, !s\.keepHash\)/);
   for (const french of [false, true]) {
-    const source = readFileSync(`docs/config/guide${french ? ".fr" : ""}.md`, "utf8").replace(/\s+/g, " ");
+    const source = readFileSync(`docs/config/scopes${french ? ".fr" : ""}.md`, "utf8").replace(/\s+/g, " ");
     assert.match(source, french ? /ce ne sont pas des zones MeshMapper/ : /not MeshMapper zones, and they don't claim radio coverage/);
   }
 });
@@ -87,7 +104,7 @@ test("current country-scope guidance uses can in both languages without rewritin
       assert.match(source, /`can`/, path);
       assert.doesNotMatch(source, /`ca`/, path);
     }
-    const guide = readFileSync(`docs/config/guide${french ? ".fr" : ""}.md`, "utf8");
+    const guide = readFileSync(`docs/config/scopes${french ? ".fr" : ""}.md`, "utf8");
     assert.match(guide, /`can`/, "the explainer names can");
     assert.doesNotMatch(guide, /`ca`/, "the explainer never names the old ca");
   }
@@ -95,8 +112,8 @@ test("current country-scope guidance uses can in both languages without rewritin
 });
 
 test("scope explanations do not promise universal delivery or geographic containment", () => {
-  const english = readFileSync("docs/config/guide.md", "utf8");
-  const french = readFileSync("docs/config/guide.fr.md", "utf8");
+  const english = readFileSync("docs/config/scopes.md", "utf8");
+  const french = readFileSync("docs/config/scopes.fr.md", "utf8");
   assert.doesNotMatch(english, /Everyone in Ontario and Québec can talk|contained no matter what|still reaches everyone|Every repeater carries `can` now|Edge repeaters still block/);
   assert.doesNotMatch(french, /Tout le monde en Ontario et au Québec peut se parler|contenus quoi qu’il arrive|joint quand même tout le monde|Chaque répéteur porte `can` dès maintenant|bordure bloquent toujours/);
   assert.match(english, /A label isn't a lock or a fence/);
