@@ -3172,8 +3172,8 @@
 
   
 <p>This page explains how messages are kept local or sent further on the mesh.
-To set scopes on your own radio, follow <a href="../../start/companion/#choose-a-scope">Set up a companion</a>;
-for a repeater, the <a href="../">setup tool</a> gives you the commands.</p>
+For the app steps, see <a href="../../start/companion/#choose-a-scope">Configure your companion scopes</a>.
+For a repeater, the <a href="../">setup tool</a> gives you the commands.</p>
 <p><strong>A scope is a label on a message saying how far it should travel. A region list
 is the labels a repeater agrees to pass on.</strong></p>
 <p>That's the whole idea. For example:</p>
@@ -3187,8 +3187,8 @@ is the labels a repeater agrees to pass on.</strong></p>
 <h2 id="one-code-two-names">One code, two names<a class="headerlink" href="#one-code-two-names" title="Permanent link">&para;</a></h2>
 <p>The same short codes show up in two places:</p>
 <ul>
-<li><strong>On a message, the label is a scope.</strong> You set it on your companion and on
-  each channel. The MeshCore app calls it a <em>region scope</em>.</li>
+<li><strong>On a message, the label is a scope.</strong> You can set it per channel and
+  optionally set a default on your companion. The MeshCore app calls it a <em>region scope</em>.</li>
 <li><strong>On a repeater, the labels it passes on are its regions</strong>, kept in its
   region list.</li>
 </ul>
@@ -3269,8 +3269,8 @@ applies on every repeater.</p>
 <li><strong>The label isn't on its list:</strong> it doesn't.</li>
 <li><strong>No label at all:</strong> the message counts as <code>*</code>, the star that stands for "no
   label". It's passed on only if <code>*</code> is allowed, which city repeaters do and
-  edge repeaters don't. Older apps send messages with no label, and so does a
-  companion with no default scope.</li>
+  edge repeaters don't. A channel message has no label when
+  both the channel scope and the companion's default are blank.</li>
 <li><strong>Too many hops:</strong> after 16 hops it stops, whatever its label.</li>
 </ul>
 <p>A Belleville city repeater's list is <code>*</code>, <code>ytr</code>, <code>on</code>, <code>onqc</code>, <code>can</code> and <code>na</code>. So:</p>
@@ -3343,8 +3343,8 @@ between:</p>
   Belleville doesn't, so it stays around Kingston.</li>
 <li><strong><code>on</code>, an Ontario channel:</strong> all three pass it on, so it goes across
   Ontario.</li>
-<li><strong><code>onqc</code>, a companion's default:</strong> all three pass it on, so it goes across
-  Ontario and Québec.</li>
+<li><strong><code>onqc</code>, the scope of the <code>#onqc</code> channel:</strong> all three pass it on, even
+  when the sender's default scope is blank.</li>
 </ul>
 <p>This shows which repeaters pass a message on, not radio coverage. Anyone in
 range of a repeater still hears what it sends, and real meshes have more paths
@@ -3402,12 +3402,11 @@ another city. The first direct message to a contact, before a path is known,
 spreads out through the mesh with your <strong>default scope</strong>. The reply that tells
 your companion the path comes back with <strong>your contact's</strong> default scope. After
 that, messages follow the saved path and labels no longer matter.</p>
-<p>So both default scopes have to be labels the repeaters in between pass on.
-Repeaters set up with the tool in Ontario and Québec all have <code>onqc</code>, so it works
-between Belleville and Montréal in both directions. A region label like <code>ytr</code>
-stops at the first repeater without it, just outside Quinte West, and a message
-with no label stops at the first edge repeater. That's why companions set a default scope: see
-<a href="../../start/companion/#choose-a-scope">Set up a companion</a>.</p>
+<p>Local direct messages can work with a blank default. An edge repeater stops
+an unlabelled message, though. For a direct message between Belleville and
+Montréal, both people can use <code>onqc</code> so the repeaters along the way can pass
+on the first message and the reply. A public chat on <code>#onqc</code> uses the channel's
+own scope instead. See <a href="../../start/companion/#choose-a-scope">Configure your companion scopes</a>.</p>
 <p>You still need your contact's details and working radio links between you. The
 <a href="https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#54-q-how-does-a-node-discover-a-path-to-its-destination-and-then-use-it-to-send-messages-in-the-future-instead-of-flooding-every-message-it-sends-like-meshtastic">MeshCore FAQ</a>
 explains how paths are found.</p>

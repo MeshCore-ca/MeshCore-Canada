@@ -812,19 +812,19 @@
   <a href="#choose-a-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Set your scopes
+        3. Configure your companion scopes
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Set your scopes">
+    <nav class="md-nav" aria-label="3. Configure your companion scopes">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#set-your-default-scope" class="md-nav__link">
+  <a href="#scope-a-channel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Set your default scope
+        Set Public and other local channels to your region
       
     </span>
   </a>
@@ -832,10 +832,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#scope-a-channel" class="md-nav__link">
+  <a href="#join-onqc" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Set every channel to your region
+        Join #onqc for public chat across Ontario and Québec
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-your-default-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Direct messages outside your local mesh (optional)
       
     </span>
   </a>
@@ -3039,19 +3050,19 @@
   <a href="#choose-a-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Set your scopes
+        3. Configure your companion scopes
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Set your scopes">
+    <nav class="md-nav" aria-label="3. Configure your companion scopes">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#set-your-default-scope" class="md-nav__link">
+  <a href="#scope-a-channel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Set your default scope
+        Set Public and other local channels to your region
       
     </span>
   </a>
@@ -3059,10 +3070,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#scope-a-channel" class="md-nav__link">
+  <a href="#join-onqc" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Set every channel to your region
+        Join #onqc for public chat across Ontario and Québec
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-your-default-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Direct messages outside your local mesh (optional)
       
     </span>
   </a>
@@ -3252,141 +3274,138 @@ before trying anything else.</p>
 </ol>
 <p>Use <strong>Canada</strong> unless your community lists different settings. If Canada isn't
 in your app, follow the <a href="../../provinces/#canada-baseline">older-preset instructions</a>.</p>
-<h2 id="choose-a-scope">3. Set your scopes<a class="headerlink" href="#choose-a-scope" title="Permanent link">&para;</a></h2>
-<p>Your companion puts a scope on what you send. Each channel can have its own,
-and everything else uses your <strong>default scope</strong>. Set two things:</p>
-<ol>
-<li><strong>Your default scope</strong>, so direct messages get through between cities.</li>
-<li><strong>Your region on every channel</strong>, so local chatter stays local.</li>
-</ol>
+<h2 id="choose-a-scope">3. Configure your companion scopes<a class="headerlink" href="#choose-a-scope" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
-<p class="admonition-title">Set your default scope now</p>
-<p>Repeaters set up with the <a href="../../config/">meshcore.ca setup tool</a> pass messages
-on by scope. Edge repeaters don't pass on messages that have no scope, so
-without a default scope your messages may not reach beyond your own area.</p>
-<ul>
-<li><strong>Ontario or Québec:</strong> use <code>onqc</code>.</li>
-<li><strong>Elsewhere:</strong> use your province's code, such as <code>ns</code> or <code>bc</code>, unless
-  your community has agreed on something else.</li>
-</ul>
+<p class="admonition-title">Leave Default Region Scope blank for local messages and public chat</p>
+<p>If it's already blank, skip Settings. Only change it for <strong>direct messages
+to someone outside your local mesh</strong>. Public chat with Montréal on <code>#onqc</code>
+works with a blank default.</p>
 </div>
-<h3 id="set-your-default-scope">Set your default scope<a class="headerlink" href="#set-your-default-scope" title="Permanent link">&para;</a></h3>
-<p>The screenshots use <code>onqc</code>; type your own scope if you're elsewhere. The yellow
-boxes show where to tap.</p>
+<p><strong>Who do you want to talk to?</strong> Here's how it works from Ottawa (<code>yow</code>).</p>
+<ul>
+<li><strong>Chatting locally?</strong> <a href="#scope-a-channel">Set Public to yow</a>.
+  Local direct messages need no extra setup.</li>
+<li><strong>Chatting publicly with people in Montréal or Québec City?</strong>
+  <a href="#join-onqc">Join #onqc and set its scope to onqc</a>.</li>
+<li><strong>Sending a private message to a friend in Montréal or Québec City?</strong>
+  <a href="#set-your-default-scope">Set your default to onqc for direct messages</a>.</li>
+</ul>
+<p>A scope tells repeaters how far a message should travel. A channel's own
+scope takes priority over <strong>Default Region Scope</strong>.</p>
+<p><strong>Already set a default you don't need?</strong> In <strong>Settings</strong> → <strong>Network Settings</strong>,
+tap the <strong>×</strong> beside <strong>Default Region Scope</strong> and save with the <strong>checkmark</strong>.
+Your channel scopes still work.</p>
+<h3 id="scope-a-channel">Set Public and other local channels to your region<a class="headerlink" href="#scope-a-channel" title="Permanent link">&para;</a></h3>
+<p>Use <code>yow</code> for Ottawa. Elsewhere, <a href="../../config/map/">find your region code</a>
+and use it in place of <code>yow</code>.</p>
 <ol>
-<li>
-<p>Connect your companion to the MeshCore app and tap the <strong>settings cog</strong> in the top right.</p>
-<p><a href="../../assets/images/onqc-scopes/companion-01-connected.webp"><img alt="MeshCore app contacts list with the settings cog at the top right" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-01-connected.webp" width="300" /></a></p>
-</li>
-<li>
-<p>Scroll down to <strong>Network Settings</strong> and tap <strong>Default Region Scope</strong>.</p>
-<p><a href="../../assets/images/onqc-scopes/companion-02-settings.webp"><img alt="Settings screen with Network Settings and Default Region Scope" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-02-settings.webp" width="300" /></a></p>
-</li>
-<li>
-<p>If your scope is not listed, tap <strong>Add Region</strong>, or the <strong>+</strong> at the top right.</p>
-<p><a href="../../assets/images/onqc-scopes/companion-03-select-region.webp"><img alt="Select Region screen with no regions and an Add Region button" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-03-select-region.webp" width="300" /></a></p>
-</li>
-<li>
-<p>Type your scope, all lowercase, and tap the <strong>checkmark</strong> in the top right.</p>
-<p><a href="../../assets/images/onqc-scopes/companion-04-add-region.webp"><img alt="Add Region screen with onqc typed in" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-04-add-region.webp" width="300" /></a></p>
-</li>
-<li>
-<p>Tap your scope to select it.</p>
-<p><a href="../../assets/images/onqc-scopes/companion-05-pick-onqc.webp"><img alt="Select Region screen with onqc listed" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-05-pick-onqc.webp" width="300" /></a></p>
-</li>
-<li>
-<p>Default Region Scope now shows your scope. Tap the <strong>checkmark</strong> in the top right. It spins while saving, then <strong>Settings Saved!</strong> pops up.</p>
-<p><a href="../../assets/images/onqc-scopes/companion-06-saved.webp"><img alt="Settings showing onqc as the default region scope and a Settings Saved message" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-06-saved.webp" width="300" /></a></p>
-</li>
+<li>In the MeshCore app, tap <strong>Channels</strong> and open <strong>Public</strong>.</li>
+<li>Tap <strong>⋮</strong> in the top right, then <strong>Set Region Scope</strong>.</li>
+<li>If <code>yow</code> is missing, tap <strong>+</strong>, type <code>yow</code> and tap the <strong>checkmark</strong>.</li>
+<li>Tap <code>yow</code> in the list. Check that the top of the chat says <strong>Region: yow</strong>.</li>
+<li>Repeat for each local channel, including <code>#testing</code> and <code>#bots</code>.</li>
 </ol>
-<p><strong>Why a wide default scope?</strong> The default scope is there for direct messages:
-you can't give a single one its own scope. The first one to a contact uses your
-default scope, and the reply that sets up the path uses your contact's (see
-<a href="../../config/scopes/#route-discovery">How messages find their way between cities</a>). So the default
-has to be a label passed on everywhere you want to reach.</p>
-<ul>
-<li><strong>Ontario and Québec:</strong> <code>onqc</code> is passed on across both provinces, so it works
-  between any two cities there.</li>
-<li><strong>Elsewhere:</strong> use what your community has decided on. That's often your
-  province's code, and it can be <code>can</code>, <code>na</code> or another label your mesh has
-  agreed to carry.</li>
-</ul>
-<h3 id="scope-a-channel">Set every channel to your region<a class="headerlink" href="#scope-a-channel" title="Permanent link">&para;</a></h3>
-<div class="admonition warning">
-<p class="admonition-title">Then set Public and every other channel to your region</p>
-<p>A channel without its own scope uses your default scope. Your messages can
-then travel across the province or, with <code>onqc</code>, across Ontario and Québec.
-Once you have a default scope,
-give each channel your region code, such as <code>yow</code>.</p>
-</div>
-<p>Find your region code on the <a href="../../config/map/">Find your zone</a> page.</p>
-<p>Every channel gets your region code, unless it's meant to reach further:</p>
-<table>
-<thead>
-<tr>
-<th>Channel</th>
-<th>Scope</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>Public</code></td>
-<td>Your region, such as <code>yow</code></td>
-</tr>
-<tr>
-<td>Every other channel, such as <code>#testing</code>, <code>#bots</code> or your own</td>
-<td>Your region</td>
-</tr>
-<tr>
-<td><code>#onqc</code></td>
-<td><code>onqc</code>: the channel for talking across Ontario and Québec</td>
-</tr>
-<tr>
-<td>Another channel meant to reach further</td>
-<td>Your province or <code>onqc</code>, as the people using it agree</td>
-</tr>
-</tbody>
-</table>
-<p>Start with <code>Public</code>. The later screenshots were taken in <code>#testing</code> with the
-scope <code>yow</code>: the steps are the same in every channel, with your own label.</p>
+<details class="example">
+<summary>Show the channel settings in the app</summary>
+<p>The yellow boxes show where to tap. After the first screen, the example
+uses <code>#testing</code>. The steps are the same for <code>Public</code>.</p>
 <ol>
 <li>
-<p>Tap <strong>Channels</strong> in the bottom menu bar and open <code>Public</code>.</p>
+<p>Open the channel.</p>
 <p><a href="../../assets/images/onqc-scopes/companion-07-channels.webp"><img alt="Channels list with Public at the top" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-07-channels.webp" width="300" /></a></p>
 </li>
 <li>
-<p>Tap <strong>⋮</strong> in the top right and choose <strong>Set Region Scope</strong>.</p>
+<p>Choose <strong>Set Region Scope</strong>.</p>
 <p><a href="../../assets/images/onqc-scopes/companion-13-testing-menu.webp"><img alt="#testing channel menu with Set Region Scope" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-13-testing-menu.webp" width="300" /></a></p>
 </li>
 <li>
-<p>If your label isn't listed, tap <strong>+</strong>, type it (for example <code>yow</code>) and tap the
-   <strong>checkmark</strong>.</p>
+<p>Add your region if it's missing.</p>
 <p><a href="../../assets/images/onqc-scopes/companion-15-add-yow.webp"><img alt="Add Region screen with yow typed in" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-15-add-yow.webp" width="300" /></a></p>
 </li>
 <li>
-<p>If you added one, you'll see <strong>Region has been added!</strong> Tap your label to
-   select it.</p>
+<p>Select your region.</p>
 <p><a href="../../assets/images/onqc-scopes/companion-16-yow-added.webp"><img alt="Select Region list with onqc and yow and a Region has been added message" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-16-yow-added.webp" width="300" /></a></p>
 </li>
 <li>
-<p>The header now shows <strong>Region: yow</strong>. Only repeaters with that label on their
-   region list pass this channel's messages on.</p>
+<p>Check the top of the chat.</p>
 <p><a href="../../assets/images/onqc-scopes/companion-17-testing-scoped.webp"><img alt="#testing channel header showing Region: yow" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-17-testing-scoped.webp" width="300" /></a></p>
 </li>
+</ol>
+</details>
+<details class="info">
+<summary>Why set a scope on Public?</summary>
+<p>When Ottawa, Montréal and Québec City shared one <code>Public</code> chat, it was
+hard to follow and repeaters spent more time transmitting. Each person
+sets their own channel scopes. Expect reminders on the mesh and on
+<a href="https://discord.gg/GBCP4xdgNv">Discord</a> starting in January 2027.</p>
+<p>A scope also takes a little space. In our tests, the message limit on
+<code>Public</code> went from 137 to 127 characters.</p>
+</details>
+<p><strong>Only messaging locally?</strong> You're done. <a href="#test-it">Test your companion</a>.</p>
+<h3 id="join-onqc">Join #onqc for public chat across Ontario and Québec<a class="headerlink" href="#join-onqc" title="Permanent link">&para;</a></h3>
+<p>Use <code>#onqc</code> to say hello to people in Montréal or Québec City. Anyone can join
+this channel. Keep <code>Public</code> set to your local region.</p>
+<ol>
+<li>In <strong>Channels</strong>, tap <strong>⋮</strong> at the top right → <strong>Add Channel</strong> →
+   <strong>Join a Hashtag Channel</strong>. Already joined? Skip to step 3.</li>
+<li>Enter <code>onqc</code> in lowercase. Check that the name shows <code>#onqc</code> with just
+   one <code>#</code>, then tap <strong>Join Channel</strong>.</li>
+<li>Open <code>#onqc</code>. Tap <strong>⋮</strong> → <strong>Set Region Scope</strong>.</li>
+<li>If <code>onqc</code> is missing, tap <strong>+</strong>, type <code>onqc</code> <strong>without the #</strong> and tap
+   the <strong>checkmark</strong>. Select <code>onqc</code> from the list.</li>
+<li>Check the top of the chat for <strong>#onqc</strong> and <strong>Region: onqc</strong>.
+   Send your public message here. Your friends should join and set the same scope to reply.</li>
+</ol>
+<p><strong>Only using channels and local direct messages?</strong> Leave <strong>Default Region Scope</strong>
+blank. <a href="#test-it">Test your companion</a>.</p>
+<h3 id="set-your-default-scope">Direct messages outside your local mesh (optional)<a class="headerlink" href="#set-your-default-scope" title="Permanent link">&para;</a></h3>
+<p>For a private message from Ottawa (<code>yow</code>) to a friend in Montréal or Québec City,
+<strong>both of you</strong> should set <strong>Default Region Scope</strong> to <code>onqc</code>. Your first
+message uses your default to find a path. The reply uses your friend's
+default to <a href="../../config/scopes/#route-discovery">find the way back</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Check Public before changing your default</p>
+<p>Any channel without its own scope will use <code>onqc</code> too.
+<a href="#scope-a-channel">Set Public and your other local channels to your region first</a>.</p>
+</div>
+<ol>
+<li>Tap the <strong>settings cog</strong> → <strong>Network Settings</strong> → <strong>Default Region Scope</strong>.</li>
+<li>If <code>onqc</code> is missing, tap <strong>Add Region</strong> or <strong>+</strong>, type <code>onqc</code> and tap
+   the <strong>checkmark</strong>.</li>
+<li>Select <code>onqc</code>. Tap the <strong>checkmark</strong> in Settings and wait for <strong>Settings Saved!</strong></li>
+<li>Open <strong>Contacts</strong>, choose your friend and send a direct message.</li>
+</ol>
+<details class="example">
+<summary>Show how to set the default for direct messages</summary>
+<ol>
 <li>
-<p>Now do the same for every other channel you're in.</p>
+<p>Open Settings.</p>
+<p><a href="../../assets/images/onqc-scopes/companion-01-connected.webp"><img alt="MeshCore app contacts list with the settings cog at the top right" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-01-connected.webp" width="300" /></a></p>
+</li>
+<li>
+<p>Tap <strong>Default Region Scope</strong>.</p>
+<p><a href="../../assets/images/onqc-scopes/companion-02-settings.webp"><img alt="Settings screen with Network Settings and Default Region Scope" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-02-settings.webp" width="300" /></a></p>
+</li>
+<li>
+<p>Tap <strong>Add Region</strong> if needed.</p>
+<p><a href="../../assets/images/onqc-scopes/companion-03-select-region.webp"><img alt="Select Region screen with no regions and an Add Region button" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-03-select-region.webp" width="300" /></a></p>
+</li>
+<li>
+<p>Enter <code>onqc</code> and save it.</p>
+<p><a href="../../assets/images/onqc-scopes/companion-04-add-region.webp"><img alt="Add Region screen with onqc typed in" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-04-add-region.webp" width="300" /></a></p>
+</li>
+<li>
+<p>Select <code>onqc</code>.</p>
+<p><a href="../../assets/images/onqc-scopes/companion-05-pick-onqc.webp"><img alt="Select Region screen with onqc listed" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-05-pick-onqc.webp" width="300" /></a></p>
+</li>
+<li>
+<p>Save your settings.</p>
+<p><a href="../../assets/images/onqc-scopes/companion-06-saved.webp"><img alt="Settings showing onqc as the default region scope and a Settings Saved message" height="652" loading="lazy" src="../../assets/images/onqc-scopes/companion-06-saved.webp" width="300" /></a></p>
 </li>
 </ol>
-<p><strong>Why keep channels local?</strong> With Ottawa, Montréal and Québec City all on one
-<code>Public</code>, conversations were impossible to follow and repeaters spent far more
-time transmitting. To talk beyond your region, use a wider channel such as
-<code>#onqc</code>.</p>
-<p>No channel has an admin, so nobody can set this for you. Scoping your channels
-is the final phase of the scopes rollout: from January 2027, expect reminders on the
-mesh and on <a href="https://discord.gg/GBCP4xdgNv">Discord</a>.</p>
-<p>Scoped messages are a little shorter: the app allows fewer characters per
-message. On <code>Public</code>, the limit dropped from 137 to 127 characters in our
-testing.</p>
+</details>
+<p>Outside Ontario and Québec, ask your community which scope it uses for direct
+messages between meshes. Leave the default blank for local use.</p>
 <h3 id="bots-and-meshmapper">Bots and MeshMapper<a class="headerlink" href="#bots-and-meshmapper" title="Permanent link">&para;</a></h3>
 <p>Bots and <a href="https://meshmapper.net/">MeshMapper</a> use their region's label, such as
 <code>ytr</code>, so their messages stay in their own area.</p>

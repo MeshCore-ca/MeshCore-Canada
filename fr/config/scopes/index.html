@@ -3172,9 +3172,9 @@
 
   
 <p>Cette page explique comment les messages restent locaux ou vont plus loin sur
-le réseau. Pour régler les portées de votre propre radio, suivez
-<a href="../../start/companion/#choisir-un-scope">Configurer un compagnon</a>; pour un
-répéteur, l’<a href="../">outil de configuration</a> vous donne les commandes.</p>
+le réseau. Pour les étapes dans l’application, consultez
+<a href="../../start/companion/#choisir-un-scope">Régler les portées de votre compagnon</a>.
+Pour un répéteur, l’<a href="../">outil de configuration</a> vous donne les commandes.</p>
 <p><strong>Une portée est une étiquette sur un message qui indique jusqu’où il doit aller.
 Une liste de régions, ce sont les étiquettes qu’un répéteur accepte de relayer.</strong></p>
 <p>C’est toute l’idée. Par exemple :</p>
@@ -3188,9 +3188,9 @@ Une liste de régions, ce sont les étiquettes qu’un répéteur accepte de rel
 <h2 id="un-code-deux-noms">Un code, deux noms<a class="headerlink" href="#un-code-deux-noms" title="Permanent link">&para;</a></h2>
 <p>Les mêmes codes courts apparaissent à deux endroits :</p>
 <ul>
-<li><strong>Sur un message, l’étiquette est une portée.</strong> Vous la réglez sur votre
-  appareil compagnon et sur chaque canal. L’application MeshCore l’appelle
-  <em>region scope</em>.</li>
+<li><strong>Sur un message, l’étiquette est une portée.</strong> Vous pouvez la régler par
+  canal et choisir une portée par défaut sur votre compagnon si nécessaire.
+  L’application MeshCore l’appelle <em>region scope</em>.</li>
 <li><strong>Sur un répéteur, les étiquettes qu’il relaie sont ses régions</strong>, gardées
   dans sa liste de régions.</li>
 </ul>
@@ -3276,9 +3276,9 @@ s’appliquent.</p>
 <li><strong>L’étiquette n’est pas dans sa liste :</strong> il ne le relaie pas.</li>
 <li><strong>Aucune étiquette :</strong> le message compte comme <code>*</code>, l’étoile qui veut dire
   « sans étiquette ». Il est relayé seulement si <code>*</code> est permis, ce que font les
-  répéteurs de ville et pas les répéteurs de bordure. Les anciennes applications
-  envoient des messages sans étiquette, tout comme un appareil compagnon sans
-  portée par défaut.</li>
+  répéteurs de ville et pas les répéteurs de bordure. Un message de canal n’a
+  pas d’étiquette si la portée du canal et la portée par défaut du compagnon
+  sont toutes les deux vides.</li>
 <li><strong>Trop de sauts :</strong> après 16 sauts, le message s’arrête, quelle que soit son
   étiquette.</li>
 </ul>
@@ -3361,8 +3361,8 @@ bordure entre les deux :</p>
   relaient. Belleville ne le relaie pas, donc il reste autour de Kingston.</li>
 <li><strong><code>on</code>, un canal de l’Ontario :</strong> les trois le relaient, donc il va partout en
   Ontario.</li>
-<li><strong><code>onqc</code>, la portée par défaut d’un compagnon :</strong> les trois le relaient, donc
-  il va partout en Ontario et au Québec.</li>
+<li><strong><code>onqc</code>, la portée du canal <code>#onqc</code> :</strong> les trois le relaient, même si la
+  portée par défaut de la personne qui l’envoie est vide.</li>
 </ul>
 <p>Cette liste montre quels répéteurs relaient un message, pas la couverture radio.
 Quiconque est à portée d’un répéteur entend quand même ce qu’il transmet, et un
@@ -3425,13 +3425,12 @@ connu, se répand dans le réseau avec votre <strong>portée par défaut</strong
 indique le chemin à votre appareil compagnon revient avec la portée par défaut
 <strong>de votre contact</strong>. Ensuite, les messages suivent le chemin enregistré et les
 étiquettes ne comptent plus.</p>
-<p>Les deux portées par défaut doivent donc être des étiquettes que les répéteurs
-entre les deux relaient. Les répéteurs configurés avec l’outil en Ontario et au
-Québec ont tous <code>onqc</code> : cette étiquette fonctionne entre Belleville et
-Montréal, dans les deux sens. Une étiquette de région comme <code>ytr</code> s’arrête au
-premier répéteur qui ne l’a pas, juste après Quinte West, et un message sans
-étiquette s’arrête au premier répéteur de bordure. C’est pourquoi les appareils compagnons ont une
-portée par défaut. Voir <a href="../../start/companion/#choisir-un-scope">Configurer un compagnon</a>.</p>
+<p>Les messages privés locaux peuvent passer sans portée par défaut. Un
+répéteur de bordure arrête toutefois un message sans étiquette. Pour un
+message privé entre Belleville et Montréal, les deux personnes peuvent
+utiliser <code>onqc</code> pour que les répéteurs relaient le premier message et la
+réponse. Une discussion publique sur <code>#onqc</code> utilise la portée du canal.
+Voir <a href="../../start/companion/#choisir-un-scope">Régler les portées de votre compagnon</a>.</p>
 <p>Il faut quand même les coordonnées de votre contact et des liaisons radio
 fonctionnelles entre vous. La
 <a href="https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#54-q-how-does-a-node-discover-a-path-to-its-destination-and-then-use-it-to-send-messages-in-the-future-instead-of-flooding-every-message-it-sends-like-meshtastic">FAQ de MeshCore (en anglais)</a>
