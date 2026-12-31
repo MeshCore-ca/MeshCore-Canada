@@ -434,14 +434,14 @@ test("the glossary points at the setup tool and defines the scope terms in the e
   // What each new entry says before its "See ..." link, pinned so a wording change is deliberate.
   const wording = {
     en: {
-      "Scope": "A scope is a label on a message saying how far it should travel. You set a default on your companion, and a channel can have its own.",
+      "Scope": "A scope is a label on a message saying how far it should travel. Each channel can have its own scope even if the companion's default is blank.",
       "Region": "The area a repeater serves, named after the nearest airport code. A region list is the labels a repeater agrees to pass on.",
       "Repeater observer": "A repeater that also reports what it hears to live.meshcore.ca, so everyone can see how the mesh is doing. It needs Wi-Fi, so it needs an ESP32 board.",
       "City repeater": "A repeater that passes on messages with no label, so people nearby who haven't set a scope are still heard. Every repeater that isn't an edge repeater is a city repeater.",
       "Edge repeater": "A repeater that regularly hears repeaters in another region, for example one between Belleville and Kingston. It doesn't pass on messages with no label, so they don't spill into the next region.",
     },
     fr: {
-      "Portée": "Une portée est une étiquette sur un message qui indique jusqu’où il doit aller. Vous réglez une portée par défaut sur votre appareil compagnon, et chaque canal peut avoir la sienne.",
+      "Portée": "Une portée est une étiquette sur un message qui indique jusqu’où il doit aller. Chaque canal peut avoir sa propre portée, même si la portée par défaut du compagnon est vide.",
       "Région": "Le secteur que dessert un répéteur, nommé d’après le code d’aéroport le plus proche. Une liste de régions, ce sont les étiquettes qu’un répéteur accepte de relayer.",
       "Répéteur observateur": "Un répéteur qui rapporte aussi ce qu’il entend à live.meshcore.ca, pour que tout le monde puisse voir l’état du réseau. Il lui faut le Wi-Fi, donc une carte ESP32.",
       "Répéteur de ville": "Un répéteur qui relaie les messages sans étiquette, pour que les gens des environs qui n’ont pas réglé de portée soient quand même entendus. Tout répéteur qui n’est pas de bordure est un répéteur de ville.",
@@ -482,8 +482,8 @@ test("the channel scope steps show each screenshot on both pages, as a link to t
   const alts = {};
   for (const [lang, path] of Object.entries(companionPages)) {
     const source = read(path);
-    const section = source.slice(source.search(/\{ ?#scope-a-channel ?\}/), source.search(/\{ ?#bots-and-meshmapper ?\}/));
-    assert.ok(section.length > 500, `${path} needs the companion section before the bots section`);
+    const section = source.slice(source.search(/\{ ?#scope-a-channel ?\}/), source.search(/\{#join-onqc\}/));
+    assert.ok(section.length > 500, `${path} needs the companion section before the #onqc section`);
     const shots = [...section.matchAll(/\[!\[([^\]]+)\]\(\.\.\/assets\/images\/onqc-scopes\/([^)\s]+)\)\{ loading=lazy width="300" height="652" \}\]\(\.\.\/assets\/images\/onqc-scopes\/([^)\s]+)\)/g)];
     assert.deepEqual(shots.map((shot) => shot[2]), channelShots, `${path}: the steps use these screenshots, in this order`);
     for (const [, alt, file, link] of shots) {

@@ -8,14 +8,15 @@ task: start-companion
 scope: canada-baseline
 status: verified
 owner: docs-ux
-last_reviewed: 2026-11-02
-review_by: 2026-12-31
+last_reviewed: 2026-12-31
+review_by: 2027-03-31
 tested_with:
   content_baseline: 7daceca
   review_method: bilingual content and navigation checks, not physical-device testing
 evidence:
   - https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md
   - https://github.com/meshcore-dev/MeshCore/issues/3302#issuecomment-5598886579
+  - https://www.qsl.net/ah6rh/am-radio/hawaii/meshcore-hawaii.html
   - Content and linked setup paths reviewed on 2026-10-29; radio and installation checks remain operator tasks.
 difficulty: beginner
 estimated_time: 20-30 minutes
@@ -99,132 +100,143 @@ Utilisez **Canada**, sauf si votre communauté indique d’autres paramètres. S
 Canada n’apparaît pas dans votre application, suivez les
 [consignes pour l’ancien préréglage](../provinces/index.md#canada-baseline).
 
-## 3. Régler vos portées {#choisir-un-scope}
+## 3. Régler les portées de votre compagnon {#choisir-un-scope}
 
-Votre appareil compagnon met une portée sur ce que vous envoyez. Chaque canal
-peut avoir la sienne, et tout le reste utilise votre **portée par défaut**.
-Réglez deux choses :
+!!! note "Laissez Default Region Scope vide pour les messages locaux et les discussions publiques"
+    Si ce champ est déjà vide, inutile d’ouvrir les réglages. Modifiez-le
+    seulement pour envoyer des **messages privés à une
+    personne hors de votre réseau local**. Vous pouvez discuter avec des gens
+    de Montréal sur `#onqc` même si ce champ est vide.
 
-1. **Votre portée par défaut**, pour que les messages privés passent d’une
-   ville à l’autre.
-2. **Votre région sur chaque canal**, pour que les échanges locaux restent
-   locaux.
+**À qui voulez-vous parler?** Prenons l’exemple d’Ottawa (`yow`).
 
-!!! note "Réglez dès maintenant votre portée par défaut"
-    Les répéteurs configurés avec l’[outil de configuration de meshcore.ca](../config/index.md)
-    relaient les messages selon leur portée. Les répéteurs de bordure ne
-    relaient pas les messages sans portée : sans portée par défaut, vos
-    messages risquent de ne pas dépasser votre secteur.
+- **À des gens du coin?** [Réglez Public sur yow](#scope-a-channel).
+  Les messages privés locaux ne demandent aucun réglage supplémentaire.
+- **À des gens de Montréal ou de Québec dans une discussion publique?**
+  [Joignez-vous à #onqc et réglez sa portée sur onqc](#join-onqc).
+- **À un ami à Montréal ou à Québec en privé?**
+  [Réglez la portée par défaut sur onqc pour les messages privés](#regler-votre-portee-par-defaut).
 
-    - **Ontario ou Québec :** utilisez `onqc`.
-    - **Ailleurs :** utilisez le code de votre province, comme `ns` ou `bc`,
-      sauf si votre communauté a convenu d’autre chose.
+La portée indique aux répéteurs jusqu’où relayer un message. La portée
+d’un canal a priorité sur **Default Region Scope**.
 
-### Régler votre portée par défaut {#regler-votre-portee-par-defaut}
+**Vous avez déjà réglé une portée par défaut dont vous n’avez pas besoin?**
+Dans **Settings** → **Network Settings**, touchez le **×** à côté de
+**Default Region Scope** et enregistrez avec le **crochet**. Les portées de
+vos canaux restent en vigueur.
 
-Les captures d’écran utilisent `onqc`; tapez votre propre portée si vous êtes
-ailleurs. Les cadres jaunes montrent où toucher.
+### Régler Public et les autres canaux locaux sur votre région {#scope-a-channel}
 
-1. Connectez votre appareil compagnon à l’application MeshCore et touchez la **roue des réglages** en haut à droite.
+À Ottawa, utilisez `yow`. Ailleurs, [trouvez le code de votre région](../config/map.md)
+et utilisez-le à la place de `yow`.
 
-    [![Liste des contacts de l’application MeshCore avec la roue des réglages en haut à droite](../assets/images/onqc-scopes/companion-01-connected.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-01-connected.webp)
+1. Dans l’application MeshCore, touchez **Channels** et ouvrez **Public**.
+2. Touchez **⋮** en haut à droite, puis **Set Region Scope**.
+3. Si `yow` manque, touchez **+**, tapez `yow` et touchez le **crochet**.
+4. Touchez `yow` dans la liste. Vérifiez que **Region: yow** s’affiche en haut du canal.
+5. Répétez ces étapes pour chaque canal local, y compris `#testing` et `#bots`.
 
-2. Descendez jusqu’à **Network Settings** et touchez **Default Region Scope**.
+??? example "Voir les réglages du canal dans l’application"
+    Les cadres jaunes indiquent où toucher. Après le premier écran, l’exemple
+    montre `#testing`. Les étapes sont les mêmes pour `Public`.
 
-    [![Écran Settings avec Network Settings et Default Region Scope](../assets/images/onqc-scopes/companion-02-settings.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-02-settings.webp)
+    1. Ouvrez le canal.
 
-3. Si votre portée n’est pas dans la liste, touchez **Add Region**, ou le **+** en haut à droite.
+        [![Liste des canaux avec Public en haut](../assets/images/onqc-scopes/companion-07-channels.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-07-channels.webp)
 
-    [![Écran Select Region sans région et bouton Add Region](../assets/images/onqc-scopes/companion-03-select-region.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-03-select-region.webp)
+    2. Choisissez **Set Region Scope**.
 
-4. Tapez votre portée, tout en minuscules, et touchez le **crochet** en haut à droite.
+        [![Menu du canal #testing avec Set Region Scope](../assets/images/onqc-scopes/companion-13-testing-menu.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-13-testing-menu.webp)
 
-    [![Écran Add Region avec onqc tapé](../assets/images/onqc-scopes/companion-04-add-region.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-04-add-region.webp)
+    3. Ajoutez votre région au besoin.
 
-5. Touchez votre portée pour la sélectionner.
+        [![Écran Add Region avec yow tapé](../assets/images/onqc-scopes/companion-15-add-yow.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-15-add-yow.webp)
 
-    [![Écran Select Region avec onqc dans la liste](../assets/images/onqc-scopes/companion-05-pick-onqc.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-05-pick-onqc.webp)
+    4. Sélectionnez votre région.
 
-6. Default Region Scope affiche maintenant votre portée. Touchez le **crochet** en haut à droite. Il tourne pendant l’enregistrement, puis **Settings Saved!** apparaît.
+        [![Liste Select Region avec onqc et yow et le message Region has been added](../assets/images/onqc-scopes/companion-16-yow-added.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-16-yow-added.webp)
 
-    [![Settings avec onqc comme portée par défaut et le message Settings Saved](../assets/images/onqc-scopes/companion-06-saved.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-06-saved.webp)
+    5. Vérifiez le haut du canal.
 
-**Pourquoi une portée par défaut large?** La portée par défaut sert aux
-messages privés : on ne peut pas donner sa propre portée à un seul d’entre eux.
-Le premier message à un contact utilise votre portée par défaut, et la réponse
-qui établit le chemin utilise celle de votre contact (voir
-[Comment les messages trouvent leur chemin d’une ville à l’autre](../config/scopes.md#route-discovery)).
-La portée par défaut doit donc être une étiquette relayée partout où vous
-voulez joindre quelqu’un.
+        [![En-tête du canal #testing affichant Region: yow](../assets/images/onqc-scopes/companion-17-testing-scoped.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-17-testing-scoped.webp)
 
-- **Ontario et Québec :** `onqc` est relayée dans les deux provinces : elle
-  fonctionne donc entre n’importe quelles villes de l’Ontario et du Québec.
-- **Ailleurs :** utilisez ce que votre communauté a décidé. C’est souvent le
-  code de votre province, et ce peut être `can`, `na` ou une autre étiquette que
-  votre réseau a convenu de relayer.
+??? info "Pourquoi régler la portée de Public?"
+    Quand Ottawa, Montréal et Québec partageaient le même canal `Public`,
+    les échanges étaient difficiles à suivre et les répéteurs passaient plus
+    de temps à émettre. Chaque personne règle la portée de ses canaux.
+    Des rappels sont prévus sur le réseau et sur
+    [Discord](https://discord.gg/GBCP4xdgNv) à partir de janvier 2027.
 
-### Régler chaque canal sur votre région {#scope-a-channel}
+    La portée prend un peu de place. Lors de nos essais sur `Public`, la
+    limite par message est passée de 137 à 127 caractères.
 
-!!! warning "Réglez ensuite Public et tous vos autres canaux sur votre région"
-    Un canal sans portée propre utilise votre portée par défaut. Vos messages
-    peuvent alors circuler dans toute la province ou, avec `onqc`, en Ontario et
-    au Québec. Dès que vous avez une portée par défaut,
-    donnez à chaque canal le code de votre région, par exemple `yow`.
+**Vous restez sur le réseau local?** C’est tout. [Testez votre compagnon](#tester-lappareil).
 
-Trouvez le code de votre région sur la page [Trouver votre zone](../config/map.md).
+### Rejoindre #onqc pour discuter en public en Ontario et au Québec {#join-onqc}
 
-Chaque canal reçoit le code de votre région, sauf s’il doit aller plus loin :
+Utilisez `#onqc` pour saluer des gens de Montréal ou de Québec. Tout le monde
+peut se joindre à ce canal. Gardez `Public` réglé sur votre région.
 
-| Canal | Portée |
-| --- | --- |
-| `Public` | Votre région, par exemple `yow` |
-| Tous les autres canaux, comme `#testing`, `#bots` ou les vôtres | Votre région |
-| `#onqc` | `onqc` : le canal pour échanger avec des gens de l’Ontario et du Québec |
-| Un autre canal qui doit aller plus loin | Votre province ou `onqc`, selon l’entente entre les personnes qui l’utilisent |
+1. Dans **Channels**, touchez **⋮** en haut à droite → **Add Channel** →
+   **Join a Hashtag Channel**. Si vous êtes déjà membre, passez à l’étape 3.
+2. Tapez `onqc` en minuscules. Vérifiez que le nom affiche `#onqc` avec
+   un seul `#`, puis touchez **Join Channel**.
+3. Ouvrez `#onqc`. Touchez **⋮** → **Set Region Scope**.
+4. Si `onqc` manque, touchez **+**, tapez `onqc` **sans le #** et touchez
+   le **crochet**. Sélectionnez `onqc` dans la liste.
+5. Vérifiez que **#onqc** et **Region: onqc** s’affichent en haut du canal.
+   Envoyez votre message public ici. Pour répondre, vos amis doivent aussi
+   se joindre au canal et choisir la même portée.
 
-Commencez par `Public`. Les captures d’écran suivantes ont été prises dans
-`#testing` avec la portée `yow` : les étapes sont les mêmes dans chaque canal,
-avec votre propre étiquette.
+**Vous utilisez seulement les canaux et les messages privés locaux?**
+Laissez **Default Region Scope** vide. [Testez votre compagnon](#tester-lappareil).
 
-1. Touchez **Channels** dans la barre du bas et ouvrez `Public`.
+### Messages privés hors de votre réseau local (facultatif) {#regler-votre-portee-par-defaut}
 
-    [![Liste des canaux avec Public en haut](../assets/images/onqc-scopes/companion-07-channels.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-07-channels.webp)
+Pour écrire en privé d’Ottawa (`yow`) à un ami à Montréal ou à Québec,
+réglez **tous les deux** le champ **Default Region Scope** sur `onqc`.
+Votre premier message utilise votre portée par défaut pour trouver un chemin.
+La réponse utilise celle de votre ami pour [trouver le chemin du retour](../config/scopes.md#route-discovery).
 
-2. Touchez **⋮** en haut à droite et choisissez **Set Region Scope**.
+!!! warning "Vérifiez Public avant de modifier la portée par défaut"
+    Tout canal sans portée propre utilisera aussi `onqc`.
+    [Réglez d’abord Public et vos autres canaux locaux sur votre région](#scope-a-channel).
 
-    [![Menu du canal #testing avec Set Region Scope](../assets/images/onqc-scopes/companion-13-testing-menu.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-13-testing-menu.webp)
+1. Touchez la **roue des réglages** → **Network Settings** → **Default Region Scope**.
+2. Si `onqc` manque, touchez **Add Region** ou **+**, tapez `onqc` et touchez
+   le **crochet**.
+3. Sélectionnez `onqc`. Touchez le **crochet** dans Settings et attendez
+   que **Settings Saved!** apparaisse.
+4. Ouvrez **Contacts**, choisissez votre ami et envoyez-lui un message privé.
 
-3. Si votre étiquette n’est pas dans la liste, touchez **+**, tapez-la (par
-   exemple `yow`) et touchez le **crochet**.
+??? example "Voir comment régler la portée par défaut pour les messages privés"
+    1. Ouvrez les réglages.
 
-    [![Écran Add Region avec yow tapé](../assets/images/onqc-scopes/companion-15-add-yow.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-15-add-yow.webp)
+        [![Liste des contacts de l’application MeshCore avec la roue des réglages en haut à droite](../assets/images/onqc-scopes/companion-01-connected.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-01-connected.webp)
 
-4. Si vous en avez ajouté une, vous verrez **Region has been added!** Touchez
-   votre étiquette pour la sélectionner.
+    2. Touchez **Default Region Scope**.
 
-    [![Liste Select Region avec onqc et yow et le message Region has been added](../assets/images/onqc-scopes/companion-16-yow-added.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-16-yow-added.webp)
+        [![Écran Settings avec Network Settings et Default Region Scope](../assets/images/onqc-scopes/companion-02-settings.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-02-settings.webp)
 
-5. L’en-tête affiche maintenant **Region: yow**. Seuls les répéteurs qui ont cette
-   étiquette dans leur liste de régions relaient les messages de ce canal.
+    3. Touchez **Add Region** au besoin.
 
-    [![En-tête du canal #testing affichant Region: yow](../assets/images/onqc-scopes/companion-17-testing-scoped.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-17-testing-scoped.webp)
+        [![Écran Select Region sans région et bouton Add Region](../assets/images/onqc-scopes/companion-03-select-region.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-03-select-region.webp)
 
-6. Faites maintenant la même chose pour tous les autres canaux dont vous faites
-   partie.
+    4. Tapez `onqc` et enregistrez.
 
-**Pourquoi garder les canaux locaux?** Avec Ottawa, Montréal et Québec sur un seul
-`Public`, les conversations étaient impossibles à suivre et les répéteurs
-passaient beaucoup plus de temps à émettre. Pour parler au-delà de votre région, utilisez un canal
-plus large, comme `#onqc`.
+        [![Écran Add Region avec onqc tapé](../assets/images/onqc-scopes/companion-04-add-region.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-04-add-region.webp)
 
-Aucun canal n’a d’administrateur : personne ne peut le régler à votre place.
-Donner une portée à vos canaux est la dernière phase du déploiement des portées :
-à partir de janvier 2027, attendez-vous à des rappels sur le réseau et sur
-[Discord](https://discord.gg/GBCP4xdgNv).
+    5. Sélectionnez `onqc`.
 
-Les messages avec portée sont un peu plus courts : l’application permet moins
-de caractères par message. Sur `Public`, la limite est passée de 137 à 127
-caractères lors de nos essais.
+        [![Écran Select Region avec onqc dans la liste](../assets/images/onqc-scopes/companion-05-pick-onqc.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-05-pick-onqc.webp)
+
+    6. Enregistrez les réglages.
+
+        [![Settings avec onqc comme portée par défaut et le message Settings Saved](../assets/images/onqc-scopes/companion-06-saved.webp){ loading=lazy width="300" height="652" }](../assets/images/onqc-scopes/companion-06-saved.webp)
+
+Ailleurs qu’en Ontario et au Québec, demandez à votre communauté quelle portée
+utiliser pour les messages privés entre réseaux. Pour les échanges locaux,
+laissez le champ vide.
 
 ### Robots et MeshMapper { #bots-and-meshmapper }
 
@@ -243,7 +255,7 @@ vérifiez donc que les répéteurs autour de vous ont été configurés avec ell
 [Portées et régions](../config/scopes.md) explique le fonctionnement des
 portées, avec des exemples. Les portées ne changent pas les réglages radio.
 
-## Tester l’appareil
+## Tester l’appareil {#tester-lappareil}
 
 1. Envoyez un message dans le canal **Public**.
 2. **Heard X Repeats** signifie qu’un répéteur l’a capté. Un simple **Sent** ne

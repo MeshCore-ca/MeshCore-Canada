@@ -126,8 +126,8 @@ the linked guides explain how to use each setting or device.
 ## S-W
 
 **Scope (region scope)**
-:   A scope is a label on a message saying how far it should travel. You set a
-    default on your companion, and a channel can have its own. See
+:   A scope is a label on a message saying how far it should travel. Each channel
+    can have its own scope even if the companion's default is blank. See
     [Scopes and regions](../config/scopes.md).
 
 **Signal-to-noise ratio (SNR)**

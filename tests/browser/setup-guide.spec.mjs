@@ -198,10 +198,10 @@ for (const lang of ["en", "fr"]) {
 
     test("the channel steps show their screenshots, each loaded, without sideways scrolling on a phone", async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
-      // The channel steps are on the companion page, after the default scope steps.
       await page.goto(siteRoute(pages[lang].companion), { waitUntil: "load" });
       const shots = page.locator("article ol img[src*='onqc-scopes/companion-07'], article ol img[src*='onqc-scopes/companion-1']");
       expect(await shots.count(), "the channel steps' screenshots").toBe(5);
+      await page.locator("article details").filter({ has: page.locator('img[src*="companion-07"]') }).locator("summary").click();
       for (let index = 0; index < 5; index += 1) {
         const shot = shots.nth(index);
         // They load lazily, so each is scrolled to before it is checked.

@@ -1,31 +1,30 @@
 import { expect, test } from "./site-fixtures.mjs";
 import { siteRoute } from "./site-route.mjs";
-import { expectStep, openLink, phoneLink, commandLines } from "./setup-helpers.mjs";
-
-// Source lines wrap, so let any run of whitespace stand for the single spaces.
-const sentence = text => new RegExp(text.trim().split(/\s+/).map(word => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+"));
+import { openLink, phoneLink, commandLines } from "./setup-helpers.mjs";
 
 for (const locale of ["", "fr/"]) {
   test.describe(`${locale || "en/"} companion scope guidance without JavaScript`, () => {
     test.use({ javaScriptEnabled: false });
-    test("all companion entry points tell people to set a default scope now", async ({ page }) => {
-      for (const path of ["start/companion/"]) {
-        await page.goto(siteRoute(`/${locale}${path}`));
-        const note = page.locator(".admonition.note").filter({ hasText: locale ? /portée par défaut/i : /set your default scope/i });
-        await expect(note).toBeVisible();
-        await expect(note).toContainText("onqc");
-        await expect(note).toContainText(locale ? /code de votre province/ : /your province['’]s code/);
-        await expect(note).toContainText(locale ? sentence("Les répéteurs de bordure ne relaient pas les messages sans portée") : /Edge repeaters don['’]t\s+pass on messages that have no\s+scope/);
-        await expect(page.locator("article")).not.toContainText(/Phase 2|phase 2/);
-        await expect(page.locator("article")).toContainText("Network Settings");
-        await expect(page.locator("article")).toContainText("Default Region Scope");
+    test("choose local chat, #onqc or direct messages without changing the default for channels", async ({ page }) => {
+      await page.goto(siteRoute(`/${locale}start/companion/`));
+      const note = page.locator("article .admonition.note").filter({ hasText: "Default Region Scope" });
+      await expect(note).toBeVisible();
+      await expect(note).toContainText(locale ? "Default Region Scope vide" : "Default Region Scope blank");
+      await expect(note).toContainText("#onqc");
+      const dm = locale ? "regler-votre-portee-par-defaut" : "set-your-default-scope";
+      for (const id of ["scope-a-channel", "join-onqc", dm]) {
+        await page.locator(`article li a[href="#${id}"]`).click();
+        await expect(page.locator(`h3#${id}`)).toBeInViewport();
       }
+      await expect(page.locator("#join-onqc + p + ol")).toContainText("Region: onqc");
     });
 
     test("the companion guide shows the default scope steps with working screenshots", async ({ page }) => {
       await page.goto(siteRoute(`/${locale}start/companion/`));
       const shots = page.locator('article img[src*="onqc-scopes/companion-0"]:not([src*="companion-07"])');
       await expect(shots).toHaveCount(6);
+      await page.locator("article details").filter({ has: page.locator('img[src*="companion-01"]') }).locator("summary").click();
+      await expect(shots.first()).toBeVisible();
       for (let index = 0; index < 6; index += 1) {
         const shot = shots.nth(index);
         await expect(shot).toHaveAttribute("alt", /.{20,}/);

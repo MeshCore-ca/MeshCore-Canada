@@ -25,9 +25,9 @@ page_scripts:
 # Portées et régions
 
 Cette page explique comment les messages restent locaux ou vont plus loin sur
-le réseau. Pour régler les portées de votre propre radio, suivez
-[Configurer un compagnon](../start/companion.md#choisir-un-scope); pour un
-répéteur, l’[outil de configuration](index.md) vous donne les commandes.
+le réseau. Pour les étapes dans l’application, consultez
+[Régler les portées de votre compagnon](../start/companion.md#choisir-un-scope).
+Pour un répéteur, l’[outil de configuration](index.md) vous donne les commandes.
 
 **Une portée est une étiquette sur un message qui indique jusqu’où il doit aller.
 Une liste de régions, ce sont les étiquettes qu’un répéteur accepte de relayer.**
@@ -44,9 +44,9 @@ C’est toute l’idée. Par exemple :
 
 Les mêmes codes courts apparaissent à deux endroits :
 
-- **Sur un message, l’étiquette est une portée.** Vous la réglez sur votre
-  appareil compagnon et sur chaque canal. L’application MeshCore l’appelle
-  *region scope*.
+- **Sur un message, l’étiquette est une portée.** Vous pouvez la régler par
+  canal et choisir une portée par défaut sur votre compagnon si nécessaire.
+  L’application MeshCore l’appelle *region scope*.
 - **Sur un répéteur, les étiquettes qu’il relaie sont ses régions**, gardées
   dans sa liste de régions.
 
@@ -112,9 +112,9 @@ Quand un message arrive à un répéteur, celui-ci compare son étiquette à sa 
 - **L’étiquette n’est pas dans sa liste :** il ne le relaie pas.
 - **Aucune étiquette :** le message compte comme `*`, l’étoile qui veut dire
   « sans étiquette ». Il est relayé seulement si `*` est permis, ce que font les
-  répéteurs de ville et pas les répéteurs de bordure. Les anciennes applications
-  envoient des messages sans étiquette, tout comme un appareil compagnon sans
-  portée par défaut.
+  répéteurs de ville et pas les répéteurs de bordure. Un message de canal n’a
+  pas d’étiquette si la portée du canal et la portée par défaut du compagnon
+  sont toutes les deux vides.
 - **Trop de sauts :** après 16 sauts, le message s’arrête, quelle que soit son
   étiquette.
 
@@ -172,8 +172,8 @@ Chaque répéteur relaie-t-il le message?
   relaient. Belleville ne le relaie pas, donc il reste autour de Kingston.
 - **`on`, un canal de l’Ontario :** les trois le relaient, donc il va partout en
   Ontario.
-- **`onqc`, la portée par défaut d’un compagnon :** les trois le relaient, donc
-  il va partout en Ontario et au Québec.
+- **`onqc`, la portée du canal `#onqc` :** les trois le relaient, même si la
+  portée par défaut de la personne qui l’envoie est vide.
 
 Cette liste montre quels répéteurs relaient un message, pas la couverture radio.
 Quiconque est à portée d’un répéteur entend quand même ce qu’il transmet, et un
@@ -249,13 +249,12 @@ indique le chemin à votre appareil compagnon revient avec la portée par défau
 **de votre contact**. Ensuite, les messages suivent le chemin enregistré et les
 étiquettes ne comptent plus.
 
-Les deux portées par défaut doivent donc être des étiquettes que les répéteurs
-entre les deux relaient. Les répéteurs configurés avec l’outil en Ontario et au
-Québec ont tous `onqc` : cette étiquette fonctionne entre Belleville et
-Montréal, dans les deux sens. Une étiquette de région comme `ytr` s’arrête au
-premier répéteur qui ne l’a pas, juste après Quinte West, et un message sans
-étiquette s’arrête au premier répéteur de bordure. C’est pourquoi les appareils compagnons ont une
-portée par défaut. Voir [Configurer un compagnon](../start/companion.md#choisir-un-scope).
+Les messages privés locaux peuvent passer sans portée par défaut. Un
+répéteur de bordure arrête toutefois un message sans étiquette. Pour un
+message privé entre Belleville et Montréal, les deux personnes peuvent
+utiliser `onqc` pour que les répéteurs relaient le premier message et la
+réponse. Une discussion publique sur `#onqc` utilise la portée du canal.
+Voir [Régler les portées de votre compagnon](../start/companion.md#choisir-un-scope).
 
 Il faut quand même les coordonnées de votre contact et des liaisons radio
 fonctionnelles entre vous. La

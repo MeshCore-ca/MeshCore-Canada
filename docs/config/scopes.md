@@ -25,8 +25,8 @@ page_scripts:
 # Scopes and regions
 
 This page explains how messages are kept local or sent further on the mesh.
-To set scopes on your own radio, follow [Set up a companion](../start/companion.md#choose-a-scope);
-for a repeater, the [setup tool](index.md) gives you the commands.
+For the app steps, see [Configure your companion scopes](../start/companion.md#choose-a-scope).
+For a repeater, the [setup tool](index.md) gives you the commands.
 
 **A scope is a label on a message saying how far it should travel. A region list
 is the labels a repeater agrees to pass on.**
@@ -43,8 +43,8 @@ That's the whole idea. For example:
 
 The same short codes show up in two places:
 
-- **On a message, the label is a scope.** You set it on your companion and on
-  each channel. The MeshCore app calls it a *region scope*.
+- **On a message, the label is a scope.** You can set it per channel and
+  optionally set a default on your companion. The MeshCore app calls it a *region scope*.
 - **On a repeater, the labels it passes on are its regions**, kept in its
   region list.
 
@@ -105,8 +105,8 @@ When a message reaches a repeater, the repeater compares its label with its list
 - **The label isn't on its list:** it doesn't.
 - **No label at all:** the message counts as `*`, the star that stands for "no
   label". It's passed on only if `*` is allowed, which city repeaters do and
-  edge repeaters don't. Older apps send messages with no label, and so does a
-  companion with no default scope.
+  edge repeaters don't. A channel message has no label when
+  both the channel scope and the companion's default are blank.
 - **Too many hops:** after 16 hops it stops, whatever its label.
 
 A Belleville city repeater's list is `*`, `ytr`, `on`, `onqc`, `can` and `na`. So:
@@ -154,8 +154,8 @@ Does each repeater pass the message on?
   Belleville doesn't, so it stays around Kingston.
 - **`on`, an Ontario channel:** all three pass it on, so it goes across
   Ontario.
-- **`onqc`, a companion's default:** all three pass it on, so it goes across
-  Ontario and Québec.
+- **`onqc`, the scope of the `#onqc` channel:** all three pass it on, even
+  when the sender's default scope is blank.
 
 This shows which repeaters pass a message on, not radio coverage. Anyone in
 range of a repeater still hears what it sends, and real meshes have more paths
@@ -226,12 +226,11 @@ spreads out through the mesh with your **default scope**. The reply that tells
 your companion the path comes back with **your contact's** default scope. After
 that, messages follow the saved path and labels no longer matter.
 
-So both default scopes have to be labels the repeaters in between pass on.
-Repeaters set up with the tool in Ontario and Québec all have `onqc`, so it works
-between Belleville and Montréal in both directions. A region label like `ytr`
-stops at the first repeater without it, just outside Quinte West, and a message
-with no label stops at the first edge repeater. That's why companions set a default scope: see
-[Set up a companion](../start/companion.md#choose-a-scope).
+Local direct messages can work with a blank default. An edge repeater stops
+an unlabelled message, though. For a direct message between Belleville and
+Montréal, both people can use `onqc` so the repeaters along the way can pass
+on the first message and the reply. A public chat on `#onqc` uses the channel's
+own scope instead. See [Configure your companion scopes](../start/companion.md#choose-a-scope).
 
 You still need your contact's details and working radio links between you. The
 [MeshCore FAQ](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#54-q-how-does-a-node-discover-a-path-to-its-destination-and-then-use-it-to-send-messages-in-the-future-instead-of-flooding-every-message-it-sends-like-meshtastic)

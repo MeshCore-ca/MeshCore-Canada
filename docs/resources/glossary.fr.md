@@ -96,8 +96,8 @@ utiliser chaque paramètre ou appareil.
 
 **Portée (region scope)**
 :   Une portée est une étiquette sur un message qui indique jusqu’où il doit
-    aller. Vous réglez une portée par défaut sur votre appareil compagnon, et
-    chaque canal peut avoir la sienne. Voir
+    aller. Chaque canal peut avoir sa propre portée, même si la portée
+    par défaut du compagnon est vide. Voir
     [Les portées et les régions](../config/scopes.md).
 
 **Préréglage**
