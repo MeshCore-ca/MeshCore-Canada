@@ -2,6 +2,7 @@
 title: Observer polling
 description: An observer polls a nearby repeater for battery and status when a Beacon user asks for it, and sends the answers to Beacon. Beta.
 audience:
+  - repeater-operator
   - observer-operators
 task: enable-observer-polling
 scope: canada-baseline
@@ -27,6 +28,32 @@ an hour, and sends them to Beacon over the internet.
 
 ![Two maps. Today, a question about a far-away repeater's battery is passed along by six repeaters and so is the answer. With Beacon, the observer nearest the repeater asks it over one short radio link and everything else travels over the internet.](../assets/images/observer-polling.png)
 
+## Request polling for your repeater { #request-polling }
+
+You can ask Beacon to have a volunteer observer poll your repeater. The
+observer needs to hear your repeater directly and have room to take requests.
+
+1. Open [Beacon Canada](https://live.meshcore.ca/) and choose **Settings** →
+   **Sign in**. If you need an account, choose **Create an account**, confirm
+   your email, then sign in.
+2. Open **Nodes**, find your repeater, and select it to open its details.
+3. Expand **Telemetry** and enter the repeater’s guest password. You can
+   leave the field empty if the repeater accepts a blank or `hello` guest
+   login. Keep your admin password private.
+4. Select **Request telemetry**. If Beacon says an observer it doesn’t manage
+   already polls your repeater, you can use the readings shown there or
+   confirm that you want Beacon to assign an additional poller.
+
+To check your request, open **Settings** → **Profile** and look under
+**Telemetry requests**. A request can wait until an observer that hears the
+repeater has a slot free. Once readings arrive, find them under **Telemetry**
+on the repeater’s page. If the repeater refuses the login, use **Telemetry
+requests** to enter the correct guest password. You can remove the request
+there too.
+
+If your repeater is also an observer, it reports its own readings. Open its
+**Observer** view to see them.
+
 ## Why it helps
 
 Today, to check the battery on a far-away repeater, you log in to it from home.
@@ -46,20 +73,12 @@ with the community on Beacon.
 
 1. An observer with polling turned on registers with Beacon.
 2. A repeater owner with a Beacon account asks Beacon to have their repeater
-   polled, and gives Beacon the repeater's guest password. The password is
-   stored encrypted and only sent to the observer that gets the job.
+   polled and can supply a guest password. Beacon encrypts the password it
+   stores and shares it with the assigned observers.
 3. Beacon looks at the polling observers that hear that repeater directly,
    picks the one with the strongest signal, and gives it the job.
 4. About once an hour, that observer asks the repeater for its battery,
    temperature and status, and uploads the answers to Beacon.
-
-What that means for you:
-
-- **If you run a repeater,** you don't need a polling observer of your own. One
-  nearby is enough: ask for your repeater to be polled in Beacon.
-- **If you run an observer,** turning polling on means it may poll a
-  neighbouring repeater for someone else. The rest of this page shows you how
-  to turn it on.
 
 Three limits are built in:
 

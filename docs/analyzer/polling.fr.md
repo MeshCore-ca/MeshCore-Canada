@@ -2,6 +2,7 @@
 title: Interrogation par l’observateur
 description: Un observateur interroge un répéteur voisin sur sa batterie et son état quand un utilisateur de Beacon le demande, puis envoie les réponses à Beacon. Bêta.
 audience:
+  - repeater-operator
   - observer-operators
 task: enable-observer-polling
 scope: canada-baseline
@@ -28,6 +29,36 @@ directement lui demande ces relevés environ une fois par heure, puis les envoie
 
 ![Deux cartes. Aujourd’hui, une question sur la batterie d’un répéteur éloigné est relayée par six répéteurs, et la réponse aussi. Avec Beacon, l’observateur le plus proche du répéteur l’interroge par un seul court lien radio, et tout le reste passe par Internet.](../assets/images/observer-polling.png)
 
+## Demander l’interrogation de votre répéteur { #request-polling }
+
+Vous pouvez demander à Beacon de faire interroger votre répéteur par un
+observateur bénévole. Cet observateur doit entendre votre répéteur directement
+et avoir une place libre pour accepter la demande.
+
+1. Ouvrez [Beacon Canada](https://live.meshcore.ca/) et choisissez **Réglages** →
+   **Se connecter**. Si vous avez besoin d’un compte, choisissez **Créer un
+   compte**, confirmez votre adresse courriel, puis connectez-vous.
+2. Ouvrez **Nœuds**, trouvez votre répéteur et sélectionnez-le pour afficher
+   ses détails.
+3. Dépliez **Télémétrie** et saisissez le mot de passe invité du répéteur.
+   Vous pouvez laisser le champ vide si le répéteur accepte une connexion
+   d’invité sans mot de passe ou avec `hello`. Gardez votre mot de passe
+   administrateur confidentiel.
+4. Sélectionnez **Demander la télémétrie**. Si Beacon indique qu’un
+   observateur qu’il ne gère pas interroge déjà votre répéteur, vous pouvez
+   consulter les relevés affichés ou confirmer que vous voulez que Beacon
+   charge un autre observateur de l’interroger.
+
+Pour suivre votre demande, ouvrez **Réglages** → **Profil**, puis consultez
+**Demandes de télémétrie**. Une demande peut rester en attente jusqu’à ce
+qu’un observateur qui entend le répéteur ait une place libre. Une fois les
+relevés reçus, ils s’affichent sous **Télémétrie** sur la page du répéteur. Si
+le répéteur refuse la connexion, saisissez le bon mot de passe invité dans
+**Demandes de télémétrie**. Vous pouvez aussi y supprimer la demande.
+
+Si votre répéteur est aussi un observateur, il transmet ses propres relevés.
+Ouvrez sa vue **Observateur** pour les consulter.
+
 ## Pourquoi c’est utile
 
 Aujourd’hui, pour vérifier la batterie d’un répéteur éloigné, vous vous y
@@ -50,22 +81,13 @@ avec la communauté dans Beacon.
 
 1. Un observateur dont l’interrogation est activée s’inscrit auprès de Beacon.
 2. Le propriétaire d’un répéteur, qui a un compte Beacon, demande à Beacon de
-   faire interroger son répéteur et lui donne le mot de passe invité du
-   répéteur. Le mot de passe est conservé chiffré et n’est envoyé qu’à
-   l’observateur chargé de la tâche.
+   faire interroger son répéteur. S’il fournit un mot de passe invité, Beacon
+   le conserve sous forme chiffrée et le transmet aux observateurs chargés de
+   l’interrogation.
 3. Beacon regarde quels observateurs entendent ce répéteur directement,
    choisit celui qui a le meilleur signal et lui confie la tâche.
 4. Environ une fois par heure, cet observateur demande au répéteur sa batterie,
    sa température et son état, puis envoie les réponses à Beacon.
-
-Ce que ça veut dire pour vous :
-
-- **Si vous avez un répéteur,** vous n’avez pas besoin de votre propre
-  observateur. Il suffit qu’il y en ait un à proximité : demandez dans Beacon
-  que votre répéteur soit interrogé.
-- **Si vous avez un observateur,** activer l’interrogation veut dire qu’il
-  peut interroger un répéteur voisin pour quelqu’un d’autre. Le reste de cette
-  page explique comment l’activer.
 
 Trois limites sont intégrées :
 

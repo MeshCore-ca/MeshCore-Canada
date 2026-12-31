@@ -87,7 +87,8 @@ une Station G3, une Heltec V4 ou une T-Beam S3 Supreme, il peut aussi
 interroger un répéteur voisin sur sa batterie et son état quand un utilisateur
 de Beacon le demande. C’est
 l’[interrogation par l’observateur](../analyzer/polling.md), qui est
-en version bêta.
+en version bêta. Si vous exploitez un répéteur, vous pouvez
+[demander son interrogation dans Beacon](../analyzer/polling.md#request-polling).
 
 Dans les deux cas, il rapporte ce qu’il entend. L’écoute seule est utile à
 l’intérieur ou près d’un autre répéteur, là où relayer ne ferait qu’ajouter du
