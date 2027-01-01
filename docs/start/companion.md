@@ -118,6 +118,15 @@ Your channel scopes still work.
 
 ### Set Public and other local channels to your region {#scope-a-channel}
 
+**You can say hello on Public before setting a scope.** If both the channel
+scope and **Default Region Scope** are blank, your message goes out unscoped.
+City repeaters pass it on. Edge repeaters stop it, so some people may miss it.
+
+**You don't need matching scopes.** Someone in Ottawa with `Public` set to
+`yow` can read your unscoped message if it reaches them. You can read their
+`yow` reply if it reaches you. Repeaters use the scope to decide what to
+forward. Your companion doesn't filter incoming messages by scope.
+
 Use `yow` for Ottawa. Elsewhere, [find your region code](../config/map.md)
 and use it in place of `yow`.
 

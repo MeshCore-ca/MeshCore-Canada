@@ -127,6 +127,17 @@ vos canaux restent en vigueur.
 
 ### Régler Public et les autres canaux locaux sur votre région {#scope-a-channel}
 
+**Vous pouvez dire bonjour sur Public avant de régler la portée.** Si la portée
+du canal et le champ **Default Region Scope** sont tous les deux vides, votre
+message part sans portée. Les répéteurs de ville le relaient. Les répéteurs de
+bordure l’arrêtent, donc certaines personnes pourraient ne pas le recevoir.
+
+**Vous pouvez échanger même si vos portées diffèrent.** À Ottawa, une personne
+qui a réglé `Public` sur `yow` peut lire votre message sans portée s’il lui
+parvient. Vous pouvez lire sa réponse avec la portée `yow` si elle vous parvient.
+Les répéteurs utilisent la portée pour décider quels messages relayer. Votre
+compagnon ne filtre pas les messages reçus selon leur portée.
+
 À Ottawa, utilisez `yow`. Ailleurs, [trouvez le code de votre région](../config/map.md)
 et utilisez-le à la place de `yow`.
 
