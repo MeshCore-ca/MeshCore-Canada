@@ -95,6 +95,8 @@
     
     
     
+      <link rel="stylesheet" href="../../../assets/setup/scope-letter.css?v=20270101-2">
+    
   
 
   </head>
@@ -3304,15 +3306,63 @@ plus, <a href="../get-help/">demandez de l’aide</a> avant d’essayer autre ch
 Canada n’apparaît pas dans votre application, suivez les
 <a href="../../provinces/#canada-baseline">consignes pour l’ancien préréglage</a>.</p>
 <h2 id="choisir-un-scope">3. Régler les portées de votre compagnon<a class="headerlink" href="#choisir-un-scope" title="Permanent link">&para;</a></h2>
-<p><strong>Vous pouvez dire bonjour sur Public avant de régler la portée.</strong> Si la portée
-du canal et le champ <strong>Default Region Scope</strong> sont tous les deux vides, votre
-message part sans portée. Les répéteurs de ville le relaient. Les répéteurs de
-bordure l’arrêtent, donc certaines personnes pourraient ne pas le recevoir.</p>
-<p><strong>Vous pouvez échanger même si vos portées diffèrent.</strong> À Ottawa, une personne
-qui a réglé <code>Public</code> sur <code>yow</code> peut lire votre message sans portée s’il lui
-parvient. Vous pouvez lire sa réponse avec la portée <code>yow</code> si elle vous parvient.
-Les répéteurs utilisent la portée pour décider quels messages relayer. Votre
-compagnon ne filtre pas les messages reçus selon leur portée.</p>
+<p><strong>Vous pouvez dire bonjour sur Public tout de suite.</strong> Imaginez que votre
+message est une lettre. La <strong>portée</strong>, c’est l’étiquette que vous collez
+sur l’enveloppe.</p>
+<p>Chaque répéteur peut relayer votre message si l’étiquette figure sur sa
+liste. À Ottawa, utilisez <code>yow</code>. Essayez les trois options pour voir
+jusqu’où va votre message sur ce trajet fictif.</p>
+<div class="scope-letter">
+  <fieldset>
+    <legend>Jusqu’où va votre message?</legend>
+    <label><input type="radio" name="sticker" value="none">Sans étiquette</label>
+    <label><input type="radio" name="sticker" value="yow" checked>yow</label>
+    <label><input type="radio" name="sticker" value="onqc">onqc</label>
+  </fieldset>
+  <div class="scope-letter__message">
+    <div class="scope-letter__envelope" aria-hidden="true">
+      <svg viewBox="0 0 90 52" fill="none" stroke="currentColor" stroke-width="2" preserveAspectRatio="none">
+        <path d="M0 0 41 30Q45 33 49 30L90 0M0 52 34 25M90 52 56 25"/>
+      </svg>
+      <b data-if="yow">yow</b><b data-if="onqc">onqc</b>
+    </div>
+    <div role="status">
+      <span data-if="none">Le répéteur de bordure exige une étiquette.</span>
+      <span data-if="yow">La liste du répéteur de Montréal ne contient pas <b>yow</b>.</span>
+      <span data-if="onqc">Les trois listes contiennent <b>onqc</b>.</span>
+    </div>
+  </div>
+  <div class="scope-letter__route">
+    <div>
+      <strong>Répéteur d’Ottawa</strong>
+      <span><i data-code="none">Aucune</i> <i data-code="yow">yow</i> <i data-code="onqc">onqc</i></span>
+      <b>✓ Relaie</b>
+    </div>
+    <div>
+      <strong>Répéteur de bordure</strong>
+      <span><i data-code="yow">yow</i> <i data-code="yul">yul</i> <i data-code="onqc">onqc</i></span>
+      <b data-if="yow onqc">✓ Relaie</b>
+      <b data-if="none" data-stop>✕ Arrêt ici</b>
+    </div>
+    <div>
+      <strong>Répéteur de Montréal</strong>
+      <span><i data-code="none">Aucune</i> <i data-code="yul">yul</i> <i data-code="onqc">onqc</i></span>
+      <b data-if="yow" data-stop>✕ Arrêt ici</b>
+      <b data-if="onqc">✓ Relaie</b>
+      <b data-if="none" data-idle>Non reçu</b>
+    </div>
+  </div>
+  <small>Trois répéteurs aux listes abrégées. La couverture radio réelle varie.</small>
+</div>
+
+<p><strong>Pas encore d’étiquette?</strong> Si la portée du canal et le champ <strong>Default Region
+Scope</strong> sont tous les deux vides, votre message part <em>sans portée</em>. Les
+répéteurs de ville le relaient. Les répéteurs de bordure l’arrêtent, donc
+moins de gens pourraient le recevoir.</p>
+<p><strong>Vous pouvez échanger même si vos portées diffèrent.</strong> Un ami qui reçoit
+votre bonjour sur <code>Public</code> peut vous répondre avec l’étiquette <code>yow</code>. Si sa
+réponse vous parvient, vous pouvez la lire. Votre compagnon ne filtre pas
+les messages reçus selon leur portée.</p>
 <p><a href="../../config/scopes/#comment-un-repeteur-decide">Voyez comment les répéteurs de ville et de bordure choisissent les messages à relayer</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Vous hésitez? Commencez par votre région</p>

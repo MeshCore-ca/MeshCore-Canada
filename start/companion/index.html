@@ -95,6 +95,8 @@
     
     
     
+      <link rel="stylesheet" href="../../assets/setup/scope-letter.css?v=20270101-2">
+    
   
 
   </head>
@@ -3297,13 +3299,60 @@ before trying anything else.</p>
 <p>Use <strong>Canada</strong> unless your community lists different settings. If Canada isn't
 in your app, follow the <a href="../../provinces/#canada-baseline">older-preset instructions</a>.</p>
 <h2 id="choose-a-scope">3. Configure your companion scopes<a class="headerlink" href="#choose-a-scope" title="Permanent link">&para;</a></h2>
-<p><strong>You can say hello on Public before setting a scope.</strong> If both the channel
-scope and <strong>Default Region Scope</strong> are blank, your message goes out unscoped.
-City repeaters pass it on. Edge repeaters stop it, so some people may miss it.</p>
-<p><strong>You don't need matching scopes.</strong> Someone in Ottawa with <code>Public</code> set to
-<code>yow</code> can read your unscoped message if it reaches them. You can read their
-<code>yow</code> reply if it reaches you. Repeaters use the scope to decide what to
-forward. Your companion doesn't filter incoming messages by scope.</p>
+<p><strong>You can say hello on Public right away.</strong> Think of your message as a letter.
+A <strong>scope</strong> is a sticker you put on the envelope.</p>
+<p>Each repeater can pass your message along if the sticker is on its list.
+Ottawa uses <code>yow</code>. Try all three options to see how far your message travels
+on this example route.</p>
+<div class="scope-letter">
+  <fieldset>
+    <legend>How far does your message go?</legend>
+    <label><input type="radio" name="sticker" value="none">No sticker</label>
+    <label><input type="radio" name="sticker" value="yow" checked>yow</label>
+    <label><input type="radio" name="sticker" value="onqc">onqc</label>
+  </fieldset>
+  <div class="scope-letter__message">
+    <div class="scope-letter__envelope" aria-hidden="true">
+      <svg viewBox="0 0 90 52" fill="none" stroke="currentColor" stroke-width="2" preserveAspectRatio="none">
+        <path d="M0 0 41 30Q45 33 49 30L90 0M0 52 34 25M90 52 56 25"/>
+      </svg>
+      <b data-if="yow">yow</b><b data-if="onqc">onqc</b>
+    </div>
+    <div role="status">
+      <span data-if="none">The edge repeater needs a sticker.</span>
+      <span data-if="yow">The Montréal repeater doesn’t have <b>yow</b> on its list.</span>
+      <span data-if="onqc">All three repeaters have <b>onqc</b> on their lists.</span>
+    </div>
+  </div>
+  <div class="scope-letter__route">
+    <div>
+      <strong>Ottawa city repeater</strong>
+      <span><i data-code="none">None</i> <i data-code="yow">yow</i> <i data-code="onqc">onqc</i></span>
+      <b>✓ Forwards</b>
+    </div>
+    <div>
+      <strong>Edge repeater</strong>
+      <span><i data-code="yow">yow</i> <i data-code="yul">yul</i> <i data-code="onqc">onqc</i></span>
+      <b data-if="yow onqc">✓ Forwards</b>
+      <b data-if="none" data-stop>✕ Stops here</b>
+    </div>
+    <div>
+      <strong>Montréal city repeater</strong>
+      <span><i data-code="none">None</i> <i data-code="yul">yul</i> <i data-code="onqc">onqc</i></span>
+      <b data-if="yow" data-stop>✕ Stops here</b>
+      <b data-if="onqc">✓ Forwards</b>
+      <b data-if="none" data-idle>Not reached</b>
+    </div>
+  </div>
+  <small>Three repeaters with shortened lists. Actual radio coverage varies.</small>
+</div>
+
+<p><strong>No sticker yet?</strong> If both the channel scope and <strong>Default Region Scope</strong>
+are blank, your message goes out <em>unscoped</em>. City repeaters pass it on.
+Edge repeaters stop it, so it may reach fewer people.</p>
+<p><strong>You don't need matching scopes.</strong> A friend who hears your hello on
+<code>Public</code> can reply with a <code>yow</code> sticker. If their reply reaches you,
+you can read it too. Your companion doesn't filter incoming messages by scope.</p>
 <p><a href="../../config/scopes/#how-a-repeater-decides">See how city and edge repeaters decide which messages to forward</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Unsure? Start with your local region</p>

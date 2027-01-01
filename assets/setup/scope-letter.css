@@ -1,0 +1,221 @@
+/* A message travels down a single example route. */
+.md-typeset .scope-letter {
+  --ink: var(--scp-city);
+  --paper: var(--scp-city-bg);
+  max-width: 25rem;
+  margin: 1.25rem auto;
+  text-align: center;
+  line-height: 1.4;
+  font-size: .875rem;
+  color: var(--mc-color-text);
+}
+
+.scope-letter fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.scope-letter legend {
+  width: 100%;
+  font-weight: 600;
+}
+
+.scope-letter label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  min-height: var(--mc-target-size);
+  min-width: 4.75em;
+  cursor: pointer;
+  font: bold 1em var(--mc-font-code);
+}
+
+.scope-letter input {
+  margin: 0;
+  width: 1.1em;
+  height: 1.1em;
+  accent-color: var(--ink);
+}
+
+.scope-letter label:has(:checked) {
+  color: var(--ink);
+}
+
+.scope-letter:has([value="onqc"]:checked) {
+  --ink: var(--scp-mesh);
+  --paper: var(--scp-mesh-bg);
+}
+
+.scope-letter label:first-of-type {
+  font-family: inherit;
+  margin-right: .5em;
+}
+
+.scope-letter:has([value="none"]:checked) {
+  --ink: var(--scp-any);
+  --paper: var(--scp-any-bg);
+}
+
+.scope-letter:has([value="none"]:checked) .scope-letter__route > div:last-child {
+  color: var(--mc-color-text-muted);
+}
+
+/* The sticker and the matching codes use the same colour. */
+.scope-letter__message {
+  display: grid;
+  grid-template-columns: 5.4em 1fr;
+  align-items: center;
+  text-align: left;
+}
+
+.scope-letter__message [role="status"] {
+  min-height: 2.8em;
+  display: grid;
+  align-items: center;
+}
+
+.scope-letter__envelope {
+  position: relative;
+  margin: .25rem 0 0 .25rem;
+  font-size: .85em;
+  box-sizing: border-box;
+  width: 4.8em;
+  height: 2.9em;
+  border: 2px solid var(--ink);
+  border-radius: .32em;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.scope-letter__envelope svg {
+  width: 100%;
+  height: 100%;
+}
+
+.scope-letter__envelope b {
+  position: absolute;
+  right: -.9em;
+  bottom: .15em;
+  transform: rotate(-7deg);
+  border: 2px solid white;
+  border-radius: .3em;
+  padding: .05em .5em .15em;
+  font: bold 1.06em var(--mc-font-code);
+  color: white;
+  background: #1458b0;
+}
+
+.scope-letter__envelope b:last-child {
+  background: #6b36a8;
+}
+
+/* The envelope and each tower share a centre line. */
+.scope-letter__route {
+  text-align: left;
+}
+
+.scope-letter__route > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .3em;
+  padding: 1.65em 0 0 5.4em;
+}
+
+.scope-letter__route > div::before,
+.scope-letter__route > div::after {
+  content: "";
+  position: absolute;
+  left: 2.3em;
+  transform: translateX(-50%);
+}
+
+.scope-letter__route > div::before {
+  bottom: .2em;
+  width: 2.5em;
+  height: 2.5em;
+  background: currentColor;
+  mask: url("scope-tower.svg") center / contain no-repeat;
+}
+
+.scope-letter__route > div::after {
+  top: .15em;
+  height: calc(100% - 3.2em);
+  width: .85em;
+  background: var(--ink);
+  clip-path: polygon(42% 0, 58% 0, 58% 62%, 100% 62%, 50% 100%, 0 62%, 42% 62%);
+}
+
+/* A stopped message never reaches the next tower. */
+.scope-letter:has([value="none"]:checked) .scope-letter__route > div:last-child::after {
+  display: none;
+}
+
+.scope-letter__route span {
+  grid-column: 1 / -1;
+  color: var(--mc-color-text-muted);
+  font-family: var(--mc-font-code);
+}
+
+.scope-letter__route i {
+  display: inline-block;
+  padding: .05em .3em;
+  border-radius: .25em;
+  font-style: normal;
+}
+
+.scope-letter:has([value="yow"]:checked) [data-code="yow"],
+.scope-letter:has([value="onqc"]:checked) [data-code="onqc"],
+.scope-letter:has([value="none"]:checked) .scope-letter__route > div:first-child [data-code="none"] {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: bold;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.scope-letter__route b {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--scp-ok);
+}
+
+.scope-letter__route b[data-stop] {
+  color: var(--scp-drop);
+}
+
+.scope-letter__route b[data-idle] {
+  color: var(--mc-color-text-muted);
+}
+
+/* With no selector support the initial yow example remains readable. */
+.scope-letter [data-if]:not([data-if~="yow"]) {
+  display: none;
+}
+
+.scope-letter:has([value="none"]:checked) [data-if],
+.scope-letter:has([value="onqc"]:checked) [data-if] {
+  display: none;
+}
+
+.scope-letter:has([value="none"]:checked) [data-if~="none"],
+.scope-letter:has([value="onqc"]:checked) [data-if~="onqc"] {
+  display: inline;
+}
+
+@supports not selector(:has(*)) {
+  .scope-letter fieldset {
+    display: none;
+  }
+}
+
+.md-typeset .scope-letter small {
+  display: block;
+  margin-top: .65rem;
+  color: var(--mc-color-text-muted);
+  opacity: 1;
+  font-size: .9em;
+}
