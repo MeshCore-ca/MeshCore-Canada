@@ -14,6 +14,10 @@ test("the companion guide reserves the onqc default for direct messages outside 
     assert.ok(0 <= start && start < local && local < shared && shared < direct && direct < bots, path);
 
     const choice = source.slice(start, local);
+    const intro = choice.split("!!! note")[0];
+    assert.match(intro, french
+      ? /dire bonjour sur Public.*sans portée.*ne filtre pas les messages reçus.*scopes\.md#comment-un-repeteur-decide/
+      : /say hello on Public.*unscoped.*doesn't filter incoming messages.*scopes\.md#how-a-repeater-decides/, path);
     assert.match(choice, french
       ? /Default Region Scope.*code de votre région.*Ottawa.*`yow`.*à tout moment/
       : /Default Region Scope.*local region code.*Ottawa.*`yow`.*at any time/, path);
@@ -23,7 +27,6 @@ test("the companion guide reserves the onqc default for direct messages outside 
 
     const publicChannel = source.slice(local, shared);
     assert.match(publicChannel, /Public.*Set Region Scope.*Region: yow/, path);
-    assert.match(publicChannel, french ? /sans portée.*ne filtre pas les messages reçus/ : /unscoped.*doesn't filter incoming messages/, path);
     assert.doesNotMatch(publicChannel, /`onqc`/, path);
     assert.match(publicChannel, french ? /janvier 2027/ : /January 2027/, path);
     const onqc = source.slice(shared, direct);

@@ -102,6 +102,19 @@ Canada n’apparaît pas dans votre application, suivez les
 
 ## 3. Régler les portées de votre compagnon {#choisir-un-scope}
 
+**Vous pouvez dire bonjour sur Public avant de régler la portée.** Si la portée
+du canal et le champ **Default Region Scope** sont tous les deux vides, votre
+message part sans portée. Les répéteurs de ville le relaient. Les répéteurs de
+bordure l’arrêtent, donc certaines personnes pourraient ne pas le recevoir.
+
+**Vous pouvez échanger même si vos portées diffèrent.** À Ottawa, une personne
+qui a réglé `Public` sur `yow` peut lire votre message sans portée s’il lui
+parvient. Vous pouvez lire sa réponse avec la portée `yow` si elle vous parvient.
+Les répéteurs utilisent la portée pour décider quels messages relayer. Votre
+compagnon ne filtre pas les messages reçus selon leur portée.
+
+[Voyez comment les répéteurs de ville et de bordure choisissent les messages à relayer](../config/scopes.md#comment-un-repeteur-decide).
+
 !!! note "Vous hésitez? Commencez par votre région"
     Réglez **Default Region Scope** sur le code de votre région. À Ottawa,
     utilisez **`yow`**. Ailleurs, [trouvez le code de votre région](../config/map.md).
@@ -131,17 +144,6 @@ canal conserve sa propre portée. Seuls les canaux sans portée utilisent
 la portée par défaut.
 
 ### Régler Public et les autres canaux locaux sur votre région {#scope-a-channel}
-
-**Vous pouvez dire bonjour sur Public avant de régler la portée.** Si la portée
-du canal et le champ **Default Region Scope** sont tous les deux vides, votre
-message part sans portée. Les répéteurs de ville le relaient. Les répéteurs de
-bordure l’arrêtent, donc certaines personnes pourraient ne pas le recevoir.
-
-**Vous pouvez échanger même si vos portées diffèrent.** À Ottawa, une personne
-qui a réglé `Public` sur `yow` peut lire votre message sans portée s’il lui
-parvient. Vous pouvez lire sa réponse avec la portée `yow` si elle vous parvient.
-Les répéteurs utilisent la portée pour décider quels messages relayer. Votre
-compagnon ne filtre pas les messages reçus selon leur portée.
 
 À Ottawa, utilisez `yow`. Ailleurs, [trouvez le code de votre région](../config/map.md)
 et utilisez-le à la place de `yow`.

@@ -95,6 +95,17 @@ in your app, follow the [older-preset instructions](../provinces/index.md#canada
 
 ## 3. Configure your companion scopes {#choose-a-scope}
 
+**You can say hello on Public before setting a scope.** If both the channel
+scope and **Default Region Scope** are blank, your message goes out unscoped.
+City repeaters pass it on. Edge repeaters stop it, so some people may miss it.
+
+**You don't need matching scopes.** Someone in Ottawa with `Public` set to
+`yow` can read your unscoped message if it reaches them. You can read their
+`yow` reply if it reaches you. Repeaters use the scope to decide what to
+forward. Your companion doesn't filter incoming messages by scope.
+
+[See how city and edge repeaters decide which messages to forward](../config/scopes.md#how-a-repeater-decides).
+
 !!! note "Unsure? Start with your local region"
     Set **Default Region Scope** to your local region code. In Ottawa, use
     **`yow`**. Elsewhere, [find your region code](../config/map.md).
@@ -121,15 +132,6 @@ Repeat these steps whenever you want to switch regions. Each channel keeps
 its own scope. Only channels without a scope use your default.
 
 ### Set Public and other local channels to your region {#scope-a-channel}
-
-**You can say hello on Public before setting a scope.** If both the channel
-scope and **Default Region Scope** are blank, your message goes out unscoped.
-City repeaters pass it on. Edge repeaters stop it, so some people may miss it.
-
-**You don't need matching scopes.** Someone in Ottawa with `Public` set to
-`yow` can read your unscoped message if it reaches them. You can read their
-`yow` reply if it reaches you. Repeaters use the scope to decide what to
-forward. Your companion doesn't filter incoming messages by scope.
 
 Use `yow` for Ottawa. Elsewhere, [find your region code](../config/map.md)
 and use it in place of `yow`.
