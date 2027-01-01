@@ -5,6 +5,13 @@ import { openLink, phoneLink, commandLines } from "./setup-helpers.mjs";
 for (const locale of ["", "fr/"]) {
   test.describe(`${locale || "en/"} companion scope guidance without JavaScript`, () => {
     test.use({ javaScriptEnabled: false });
+    test("the short mesh link opens the companion scope choices", async ({ page }) => {
+      const anchor = locale ? "choisir-un-scope" : "choose-a-scope";
+      await page.goto(siteRoute(`/${locale}scp`), { waitUntil: "commit" });
+      await expect(page).toHaveURL(new RegExp(`/${locale}start/companion/#${anchor}$`));
+      await expect(page.locator(`h2#${anchor}`)).toBeInViewport();
+    });
+
     test("choose local chat, #onqc or direct messages without changing the default for channels", async ({ page }) => {
       await page.goto(siteRoute(`/${locale}start/companion/`));
       const note = page.locator("article .admonition.note").filter({ hasText: "Default Region Scope" });

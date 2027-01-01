@@ -203,6 +203,7 @@ async function mirrorFrenchRedirects(siteRoot) {
       frenchStub,
       html
         .replace('<html lang="en">', '<html lang="fr">')
+        .replaceAll("companion/#choose-a-scope", "companion/#choisir-un-scope")
         .replace("<title>Redirecting...</title>", "<title>Redirection…</title>")
         .replace(/You're being redirected to a (<a [^>]*>)new destination<\/a>\./, "Cette page a déménagé : $1voir la nouvelle page</a>."),
       "utf8",
