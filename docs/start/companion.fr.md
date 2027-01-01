@@ -19,7 +19,7 @@ evidence:
   - https://www.qsl.net/ah6rh/am-radio/hawaii/meshcore-hawaii.html
   - Content and linked setup paths reviewed on 2026-10-29; radio and installation checks remain operator tasks.
 page_styles:
-  - assets/setup/scope-letter.css?v=20270101-1
+  - assets/setup/scope-letter.css?v=20270101-2
 difficulty: beginner
 estimated_time: 20-30 minutes
 destructive: true
@@ -109,34 +109,50 @@ message est une lettre. La **portée**, c’est l’étiquette que vous collez
 sur l’enveloppe.
 
 Chaque répéteur peut relayer votre message si l’étiquette figure sur sa
-liste. À Ottawa, utilisez `yow`. Essayez ensuite `onqc` pour voir ce qui change.
+liste. À Ottawa, utilisez `yow`. Essayez les trois options pour voir
+jusqu’où va votre message sur ce trajet fictif.
 
 <div class="scope-letter">
   <fieldset>
-    <legend>Quel répéteur peut relayer le message?</legend>
+    <legend>Jusqu’où va votre message?</legend>
+    <label><input type="radio" name="sticker" value="none">Sans étiquette</label>
     <label><input type="radio" name="sticker" value="yow" checked>yow</label>
     <label><input type="radio" name="sticker" value="onqc">onqc</label>
   </fieldset>
-  <div class="scope-letter__envelope" aria-hidden="true">
-    <svg viewBox="0 0 90 52" fill="none" stroke="currentColor" stroke-width="2" preserveAspectRatio="none">
-      <path d="M0 0 41 30Q45 33 49 30L90 0M0 52 34 25M90 52 56 25"/>
-    </svg>
-    <b data-if="yow">yow</b><b data-if="onqc">onqc</b>
-  </div>
-  <div class="scope-letter__paths" aria-live="polite" aria-atomic="true">
-    <div>
-      <strong>Ottawa</strong>
-      <span><i class="scope-letter__yow">yow</i> <i class="scope-letter__onqc">onqc</i></span>
-      <b>✓ Relaie le message</b>
+  <div class="scope-letter__message">
+    <div class="scope-letter__envelope" aria-hidden="true">
+      <svg viewBox="0 0 90 52" fill="none" stroke="currentColor" stroke-width="2" preserveAspectRatio="none">
+        <path d="M0 0 41 30Q45 33 49 30L90 0M0 52 34 25M90 52 56 25"/>
+      </svg>
+      <b data-if="yow">yow</b><b data-if="onqc">onqc</b>
     </div>
-    <div>
-      <strong>Montréal</strong>
-      <span><i>yul</i> <i class="scope-letter__onqc">onqc</i></span>
-      <b data-if="yow" data-stop>✕ Ne le relaie pas</b>
-      <b data-if="onqc">✓ Relaie le message</b>
+    <div role="status">
+      <span data-if="none">Le répéteur de bordure exige une étiquette.</span>
+      <span data-if="yow">La liste du répéteur de Montréal ne contient pas <b>yow</b>.</span>
+      <span data-if="onqc">Les trois listes contiennent <b>onqc</b>.</span>
     </div>
   </div>
-  <small>Supposons que les deux répéteurs entendent le message. Les listes sont abrégées.</small>
+  <div class="scope-letter__route">
+    <div>
+      <strong>Répéteur d’Ottawa</strong>
+      <span><i data-code="none">Aucune</i> <i data-code="yow">yow</i> <i data-code="onqc">onqc</i></span>
+      <b>✓ Relaie</b>
+    </div>
+    <div>
+      <strong>Répéteur de bordure</strong>
+      <span><i data-code="yow">yow</i> <i data-code="yul">yul</i> <i data-code="onqc">onqc</i></span>
+      <b data-if="yow onqc">✓ Relaie</b>
+      <b data-if="none" data-stop>✕ Arrêt ici</b>
+    </div>
+    <div>
+      <strong>Répéteur de Montréal</strong>
+      <span><i data-code="none">Aucune</i> <i data-code="yul">yul</i> <i data-code="onqc">onqc</i></span>
+      <b data-if="yow" data-stop>✕ Arrêt ici</b>
+      <b data-if="onqc">✓ Relaie</b>
+      <b data-if="none" data-idle>Non reçu</b>
+    </div>
+  </div>
+  <small>Trois répéteurs aux listes abrégées. La couverture radio réelle varie.</small>
 </div>
 
 **Pas encore d’étiquette?** Si la portée du canal et le champ **Default Region

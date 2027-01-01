@@ -18,15 +18,22 @@ for (const locale of ["", "fr/"]) {
       await page.setViewportSize({ width: 320, height: 700 });
       await page.goto(siteRoute(`/${locale}start/companion/`));
       const diagram = page.locator(".scope-letter");
-      const towns = diagram.locator(".scope-letter__paths > div");
-      const yes = locale ? "Relaie le message" : "Passes it on";
-      for (const code of ["yow", "onqc", "yow"]) {
-        await diagram.getByRole("radio", { name: code }).check();
-        await expect(diagram.locator(".scope-letter__envelope b:visible")).toHaveText(code);
-        await expect(towns.first().locator("b:visible")).toContainText(yes);
-        await expect(towns.last().locator("b:visible")).toContainText(
-          code === "onqc" ? yes : locale ? "Ne le relaie pas" : "Stops here"
-        );
+      const results = diagram.locator(".scope-letter__route b:visible");
+      const sticker = diagram.locator(".scope-letter__envelope b:visible");
+      const forward = locale ? "✓ Relaie" : "✓ Forwards";
+      const stop = locale ? "✕ Arrêt ici" : "✕ Stops here";
+      const idle = locale ? "Non reçu" : "Not reached";
+      const none = locale ? "Sans étiquette" : "No sticker";
+      for (const [name, expected] of [
+        ["yow", [forward, forward, stop]],
+        [none, [forward, stop, idle]],
+        ["onqc", [forward, forward, forward]],
+        ["yow", [forward, forward, stop]],
+      ]) {
+        await diagram.getByRole("radio", { name }).check();
+        if (name === none) await expect(sticker).toHaveCount(0);
+        else await expect(sticker).toHaveText(name);
+        await expect(results).toHaveText(expected);
         expect(await diagram.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
       }
     });

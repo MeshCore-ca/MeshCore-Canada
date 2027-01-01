@@ -19,7 +19,7 @@ evidence:
   - https://www.qsl.net/ah6rh/am-radio/hawaii/meshcore-hawaii.html
   - Content and linked setup paths reviewed on 2026-10-29; radio and installation checks remain operator tasks.
 page_styles:
-  - assets/setup/scope-letter.css?v=20270101-1
+  - assets/setup/scope-letter.css?v=20270101-2
 difficulty: beginner
 estimated_time: 20-30 minutes
 destructive: true
@@ -101,34 +101,50 @@ in your app, follow the [older-preset instructions](../provinces/index.md#canada
 A **scope** is a sticker you put on the envelope.
 
 Each repeater can pass your message along if the sticker is on its list.
-Ottawa uses `yow`. Try switching to `onqc` to see what changes.
+Ottawa uses `yow`. Try all three options to see how far your message travels
+on this example route.
 
 <div class="scope-letter">
   <fieldset>
-    <legend>Which repeater can pass it on?</legend>
+    <legend>How far does your message go?</legend>
+    <label><input type="radio" name="sticker" value="none">No sticker</label>
     <label><input type="radio" name="sticker" value="yow" checked>yow</label>
     <label><input type="radio" name="sticker" value="onqc">onqc</label>
   </fieldset>
-  <div class="scope-letter__envelope" aria-hidden="true">
-    <svg viewBox="0 0 90 52" fill="none" stroke="currentColor" stroke-width="2" preserveAspectRatio="none">
-      <path d="M0 0 41 30Q45 33 49 30L90 0M0 52 34 25M90 52 56 25"/>
-    </svg>
-    <b data-if="yow">yow</b><b data-if="onqc">onqc</b>
+  <div class="scope-letter__message">
+    <div class="scope-letter__envelope" aria-hidden="true">
+      <svg viewBox="0 0 90 52" fill="none" stroke="currentColor" stroke-width="2" preserveAspectRatio="none">
+        <path d="M0 0 41 30Q45 33 49 30L90 0M0 52 34 25M90 52 56 25"/>
+      </svg>
+      <b data-if="yow">yow</b><b data-if="onqc">onqc</b>
+    </div>
+    <div role="status">
+      <span data-if="none">The edge repeater needs a sticker.</span>
+      <span data-if="yow">The Montréal repeater doesn’t have <b>yow</b> on its list.</span>
+      <span data-if="onqc">All three repeaters have <b>onqc</b> on their lists.</span>
+    </div>
   </div>
-  <div class="scope-letter__paths" aria-live="polite" aria-atomic="true">
+  <div class="scope-letter__route">
     <div>
-      <strong>Ottawa</strong>
-      <span><i class="scope-letter__yow">yow</i> <i class="scope-letter__onqc">onqc</i></span>
-      <b>✓ Passes it on</b>
+      <strong>Ottawa city repeater</strong>
+      <span><i data-code="none">None</i> <i data-code="yow">yow</i> <i data-code="onqc">onqc</i></span>
+      <b>✓ Forwards</b>
     </div>
     <div>
-      <strong>Montréal</strong>
-      <span><i>yul</i> <i class="scope-letter__onqc">onqc</i></span>
+      <strong>Edge repeater</strong>
+      <span><i data-code="yow">yow</i> <i data-code="yul">yul</i> <i data-code="onqc">onqc</i></span>
+      <b data-if="yow onqc">✓ Forwards</b>
+      <b data-if="none" data-stop>✕ Stops here</b>
+    </div>
+    <div>
+      <strong>Montréal city repeater</strong>
+      <span><i data-code="none">None</i> <i data-code="yul">yul</i> <i data-code="onqc">onqc</i></span>
       <b data-if="yow" data-stop>✕ Stops here</b>
-      <b data-if="onqc">✓ Passes it on</b>
+      <b data-if="onqc">✓ Forwards</b>
+      <b data-if="none" data-idle>Not reached</b>
     </div>
   </div>
-  <small>Assume both repeaters hear the message. Only part of each list is shown.</small>
+  <small>Three repeaters with shortened lists. Actual radio coverage varies.</small>
 </div>
 
 **No sticker yet?** If both the channel scope and **Default Region Scope**
