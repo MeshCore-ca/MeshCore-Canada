@@ -3296,6 +3296,13 @@ scope takes priority over <strong>Default Region Scope</strong>.</p>
 tap the <strong>×</strong> beside <strong>Default Region Scope</strong> and save with the <strong>checkmark</strong>.
 Your channel scopes still work.</p>
 <h3 id="scope-a-channel">Set Public and other local channels to your region<a class="headerlink" href="#scope-a-channel" title="Permanent link">&para;</a></h3>
+<p><strong>You can say hello on Public before setting a scope.</strong> If both the channel
+scope and <strong>Default Region Scope</strong> are blank, your message goes out unscoped.
+City repeaters pass it on. Edge repeaters stop it, so some people may miss it.</p>
+<p><strong>You don't need matching scopes.</strong> Someone in Ottawa with <code>Public</code> set to
+<code>yow</code> can read your unscoped message if it reaches them. You can read their
+<code>yow</code> reply if it reaches you. Repeaters use the scope to decide what to
+forward. Your companion doesn't filter incoming messages by scope.</p>
 <p>Use <code>yow</code> for Ottawa. Elsewhere, <a href="../../config/map/">find your region code</a>
 and use it in place of <code>yow</code>.</p>
 <ol>

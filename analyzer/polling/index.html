@@ -2354,6 +2354,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#request-polling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request polling for your repeater
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#why-it-helps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2912,6 +2923,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#request-polling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request polling for your repeater
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#why-it-helps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3133,6 +3155,29 @@ Canada Beacon (live.meshcore.ca) without logging in to it over the mesh. An
 observer that hears the repeater directly asks it for those readings about once
 an hour, and sends them to Beacon over the internet.</p>
 <p><img alt="Two maps. Today, a question about a far-away repeater's battery is passed along by six repeaters and so is the answer. With Beacon, the observer nearest the repeater asks it over one short radio link and everything else travels over the internet." src="../../assets/images/observer-polling.png" /></p>
+<h2 id="request-polling">Request polling for your repeater<a class="headerlink" href="#request-polling" title="Permanent link">&para;</a></h2>
+<p>You can ask Beacon to have a volunteer observer poll your repeater. The
+observer needs to hear your repeater directly and have room to take requests.</p>
+<ol>
+<li>Open <a href="https://live.meshcore.ca/">Beacon Canada</a> and choose <strong>Settings</strong> →
+   <strong>Sign in</strong>. If you need an account, choose <strong>Create an account</strong>, confirm
+   your email, then sign in.</li>
+<li>Open <strong>Nodes</strong>, find your repeater, and select it to open its details.</li>
+<li>Expand <strong>Telemetry</strong> and enter the repeater’s guest password. You can
+   leave the field empty if the repeater accepts a blank or <code>hello</code> guest
+   login. Keep your admin password private.</li>
+<li>Select <strong>Request telemetry</strong>. If Beacon says an observer it doesn’t manage
+   already polls your repeater, you can use the readings shown there or
+   confirm that you want Beacon to assign an additional poller.</li>
+</ol>
+<p>To check your request, open <strong>Settings</strong> → <strong>Profile</strong> and look under
+<strong>Telemetry requests</strong>. A request can wait until an observer that hears the
+repeater has a slot free. Once readings arrive, find them under <strong>Telemetry</strong>
+on the repeater’s page. If the repeater refuses the login, use <strong>Telemetry
+requests</strong> to enter the correct guest password. You can remove the request
+there too.</p>
+<p>If your repeater is also an observer, it reports its own readings. Open its
+<strong>Observer</strong> view to see them.</p>
 <h2 id="why-it-helps">Why it helps<a class="headerlink" href="#why-it-helps" title="Permanent link">&para;</a></h2>
 <p>Today, to check the battery on a far-away repeater, you log in to it from home.
 Your companion first floods the mesh to find a path. Then your request is
@@ -3148,21 +3193,13 @@ with the community on Beacon.</p>
 <ol>
 <li>An observer with polling turned on registers with Beacon.</li>
 <li>A repeater owner with a Beacon account asks Beacon to have their repeater
-   polled, and gives Beacon the repeater's guest password. The password is
-   stored encrypted and only sent to the observer that gets the job.</li>
+   polled and can supply a guest password. Beacon encrypts the password it
+   stores and shares it with the assigned observers.</li>
 <li>Beacon looks at the polling observers that hear that repeater directly,
    picks the one with the strongest signal, and gives it the job.</li>
 <li>About once an hour, that observer asks the repeater for its battery,
    temperature and status, and uploads the answers to Beacon.</li>
 </ol>
-<p>What that means for you:</p>
-<ul>
-<li><strong>If you run a repeater,</strong> you don't need a polling observer of your own. One
-  nearby is enough: ask for your repeater to be polled in Beacon.</li>
-<li><strong>If you run an observer,</strong> turning polling on means it may poll a
-  neighbouring repeater for someone else. The rest of this page shows you how
-  to turn it on.</li>
-</ul>
 <p>Three limits are built in:</p>
 <ul>
 <li><strong>Guest passwords only.</strong> A guest password can read stats and change nothing.

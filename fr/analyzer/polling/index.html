@@ -2354,6 +2354,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#request-polling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demander l’interrogation de votre répéteur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pourquoi-cest-utile" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2912,6 +2923,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#request-polling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demander l’interrogation de votre répéteur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pourquoi-cest-utile" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3134,6 +3156,33 @@ connecter par le réseau maillé. Un observateur qui entend le répéteur
 directement lui demande ces relevés environ une fois par heure, puis les envoie
 à Beacon par Internet.</p>
 <p><img alt="Deux cartes. Aujourd’hui, une question sur la batterie d’un répéteur éloigné est relayée par six répéteurs, et la réponse aussi. Avec Beacon, l’observateur le plus proche du répéteur l’interroge par un seul court lien radio, et tout le reste passe par Internet." src="../../../assets/images/observer-polling.png" /></p>
+<h2 id="request-polling">Demander l’interrogation de votre répéteur<a class="headerlink" href="#request-polling" title="Permanent link">&para;</a></h2>
+<p>Vous pouvez demander à Beacon de faire interroger votre répéteur par un
+observateur bénévole. Cet observateur doit entendre votre répéteur directement
+et avoir une place libre pour accepter la demande.</p>
+<ol>
+<li>Ouvrez <a href="https://live.meshcore.ca/">Beacon Canada</a> et choisissez <strong>Réglages</strong> →
+   <strong>Se connecter</strong>. Si vous avez besoin d’un compte, choisissez <strong>Créer un
+   compte</strong>, confirmez votre adresse courriel, puis connectez-vous.</li>
+<li>Ouvrez <strong>Nœuds</strong>, trouvez votre répéteur et sélectionnez-le pour afficher
+   ses détails.</li>
+<li>Dépliez <strong>Télémétrie</strong> et saisissez le mot de passe invité du répéteur.
+   Vous pouvez laisser le champ vide si le répéteur accepte une connexion
+   d’invité sans mot de passe ou avec <code>hello</code>. Gardez votre mot de passe
+   administrateur confidentiel.</li>
+<li>Sélectionnez <strong>Demander la télémétrie</strong>. Si Beacon indique qu’un
+   observateur qu’il ne gère pas interroge déjà votre répéteur, vous pouvez
+   consulter les relevés affichés ou confirmer que vous voulez que Beacon
+   charge un autre observateur de l’interroger.</li>
+</ol>
+<p>Pour suivre votre demande, ouvrez <strong>Réglages</strong> → <strong>Profil</strong>, puis consultez
+<strong>Demandes de télémétrie</strong>. Une demande peut rester en attente jusqu’à ce
+qu’un observateur qui entend le répéteur ait une place libre. Une fois les
+relevés reçus, ils s’affichent sous <strong>Télémétrie</strong> sur la page du répéteur. Si
+le répéteur refuse la connexion, saisissez le bon mot de passe invité dans
+<strong>Demandes de télémétrie</strong>. Vous pouvez aussi y supprimer la demande.</p>
+<p>Si votre répéteur est aussi un observateur, il transmet ses propres relevés.
+Ouvrez sa vue <strong>Observateur</strong> pour les consulter.</p>
 <h2 id="pourquoi-cest-utile">Pourquoi c’est utile<a class="headerlink" href="#pourquoi-cest-utile" title="Permanent link">&para;</a></h2>
 <p>Aujourd’hui, pour vérifier la batterie d’un répéteur éloigné, vous vous y
 connectez depuis chez vous. Votre compagnon inonde d’abord le réseau maillé
@@ -3152,23 +3201,14 @@ avec la communauté dans Beacon.</p>
 <ol>
 <li>Un observateur dont l’interrogation est activée s’inscrit auprès de Beacon.</li>
 <li>Le propriétaire d’un répéteur, qui a un compte Beacon, demande à Beacon de
-   faire interroger son répéteur et lui donne le mot de passe invité du
-   répéteur. Le mot de passe est conservé chiffré et n’est envoyé qu’à
-   l’observateur chargé de la tâche.</li>
+   faire interroger son répéteur. S’il fournit un mot de passe invité, Beacon
+   le conserve sous forme chiffrée et le transmet aux observateurs chargés de
+   l’interrogation.</li>
 <li>Beacon regarde quels observateurs entendent ce répéteur directement,
    choisit celui qui a le meilleur signal et lui confie la tâche.</li>
 <li>Environ une fois par heure, cet observateur demande au répéteur sa batterie,
    sa température et son état, puis envoie les réponses à Beacon.</li>
 </ol>
-<p>Ce que ça veut dire pour vous :</p>
-<ul>
-<li><strong>Si vous avez un répéteur,</strong> vous n’avez pas besoin de votre propre
-  observateur. Il suffit qu’il y en ait un à proximité : demandez dans Beacon
-  que votre répéteur soit interrogé.</li>
-<li><strong>Si vous avez un observateur,</strong> activer l’interrogation veut dire qu’il
-  peut interroger un répéteur voisin pour quelqu’un d’autre. Le reste de cette
-  page explique comment l’activer.</li>
-</ul>
 <p>Trois limites sont intégrées :</p>
 <ul>
 <li><strong>Mots de passe invité seulement.</strong> Un mot de passe invité permet de lire les
