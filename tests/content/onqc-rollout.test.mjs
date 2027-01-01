@@ -16,8 +16,8 @@ test("the companion guide reserves the onqc default for direct messages outside 
     const choice = source.slice(start, local);
     const intro = choice.split("!!! note")[0];
     assert.match(intro, french
-      ? /dire bonjour sur Public.*étiquette.*Ottawa.*`yow`.*liste.*sans portée/
-      : /say hello on Public.*sticker.*Ottawa.*`yow`.*list.*unscoped/, path);
+      ? /dire bonjour sur Public.*étiquette.*liste.*Ottawa.*`yow`.*sans portée/
+      : /say hello on Public.*sticker.*list.*Ottawa.*`yow`.*unscoped/, path);
     assert.match(intro, french
       ? /ne filtre pas les messages reçus.*scopes\.md#comment-un-repeteur-decide/
       : /doesn't filter incoming messages.*scopes\.md#how-a-repeater-decides/, path);

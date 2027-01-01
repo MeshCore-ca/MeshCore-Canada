@@ -14,6 +14,23 @@ for (const locale of ["", "fr/"]) {
       });
     }
 
+    test("switching the sticker changes which example repeaters forward the message", async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 700 });
+      await page.goto(siteRoute(`/${locale}start/companion/`));
+      const diagram = page.locator(".scope-letter");
+      const towns = diagram.locator(".scope-letter__paths > div");
+      const yes = locale ? "Relaie le message" : "Passes it on";
+      for (const code of ["yow", "onqc", "yow"]) {
+        await diagram.getByRole("radio", { name: code }).check();
+        await expect(diagram.locator(".scope-letter__envelope b:visible")).toHaveText(code);
+        await expect(towns.first().locator("b:visible")).toContainText(yes);
+        await expect(towns.last().locator("b:visible")).toContainText(
+          code === "onqc" ? yes : locale ? "Ne le relaie pas" : "Stops here"
+        );
+        expect(await diagram.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+      }
+    });
+
     test("choose local chat, #onqc or direct messages without changing the default for channels", async ({ page }) => {
       await page.goto(siteRoute(`/${locale}start/companion/`));
       const note = page.locator("article .admonition.note").filter({ hasText: "Default Region Scope" });

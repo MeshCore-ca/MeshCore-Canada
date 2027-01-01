@@ -8,7 +8,7 @@ task: start-companion
 scope: canada-baseline
 status: verified
 owner: docs-ux
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 review_by: 2027-03-31
 tested_with:
   content_baseline: 7daceca
@@ -18,6 +18,8 @@ evidence:
   - https://github.com/meshcore-dev/MeshCore/issues/3302#issuecomment-5598886579
   - https://www.qsl.net/ah6rh/am-radio/hawaii/meshcore-hawaii.html
   - Content and linked setup paths reviewed on 2026-10-29; radio and installation checks remain operator tasks.
+page_styles:
+  - assets/setup/scope-letter.css?v=20270101-1
 difficulty: beginner
 estimated_time: 20-30 minutes
 destructive: true
@@ -98,9 +100,36 @@ in your app, follow the [older-preset instructions](../provinces/index.md#canada
 **You can say hello on Public right away.** Think of your message as a letter.
 A **scope** is a sticker you put on the envelope.
 
-**In Ottawa, use the `yow` sticker.** Each repeater checks its list of
-stickers. If `yow` is on the list, it can pass your message along.
-If `yow` is missing, it won't forward the message.
+Each repeater can pass your message along if the sticker is on its list.
+Ottawa uses `yow`. Try switching to `onqc` to see what changes.
+
+<div class="scope-letter">
+  <fieldset>
+    <legend>Which repeater can pass it on?</legend>
+    <label><input type="radio" name="sticker" value="yow" checked>yow</label>
+    <label><input type="radio" name="sticker" value="onqc">onqc</label>
+  </fieldset>
+  <div class="scope-letter__envelope" aria-hidden="true">
+    <svg viewBox="0 0 90 52" fill="none" stroke="currentColor" stroke-width="2" preserveAspectRatio="none">
+      <path d="M0 0 41 30Q45 33 49 30L90 0M0 52 34 25M90 52 56 25"/>
+    </svg>
+    <b data-if="yow">yow</b><b data-if="onqc">onqc</b>
+  </div>
+  <div class="scope-letter__paths" aria-live="polite" aria-atomic="true">
+    <div>
+      <strong>Ottawa</strong>
+      <span><i class="scope-letter__yow">yow</i> <i class="scope-letter__onqc">onqc</i></span>
+      <b>✓ Passes it on</b>
+    </div>
+    <div>
+      <strong>Montréal</strong>
+      <span><i>yul</i> <i class="scope-letter__onqc">onqc</i></span>
+      <b data-if="yow" data-stop>✕ Stops here</b>
+      <b data-if="onqc">✓ Passes it on</b>
+    </div>
+  </div>
+  <small>Assume both repeaters hear the message. Only part of each list is shown.</small>
+</div>
 
 **No sticker yet?** If both the channel scope and **Default Region Scope**
 are blank, your message goes out *unscoped*. City repeaters pass it on.

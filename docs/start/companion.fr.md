@@ -8,7 +8,7 @@ task: start-companion
 scope: canada-baseline
 status: verified
 owner: docs-ux
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 review_by: 2027-03-31
 tested_with:
   content_baseline: 7daceca
@@ -18,6 +18,8 @@ evidence:
   - https://github.com/meshcore-dev/MeshCore/issues/3302#issuecomment-5598886579
   - https://www.qsl.net/ah6rh/am-radio/hawaii/meshcore-hawaii.html
   - Content and linked setup paths reviewed on 2026-10-29; radio and installation checks remain operator tasks.
+page_styles:
+  - assets/setup/scope-letter.css?v=20270101-1
 difficulty: beginner
 estimated_time: 20-30 minutes
 destructive: true
@@ -106,9 +108,36 @@ Canada n’apparaît pas dans votre application, suivez les
 message est une lettre. La **portée**, c’est l’étiquette que vous collez
 sur l’enveloppe.
 
-**À Ottawa, utilisez l’étiquette `yow`.** Chaque répéteur consulte sa liste
-d’étiquettes. Si `yow` y figure, il peut relayer votre message. Sinon,
-il ne le relaie pas.
+Chaque répéteur peut relayer votre message si l’étiquette figure sur sa
+liste. À Ottawa, utilisez `yow`. Essayez ensuite `onqc` pour voir ce qui change.
+
+<div class="scope-letter">
+  <fieldset>
+    <legend>Quel répéteur peut relayer le message?</legend>
+    <label><input type="radio" name="sticker" value="yow" checked>yow</label>
+    <label><input type="radio" name="sticker" value="onqc">onqc</label>
+  </fieldset>
+  <div class="scope-letter__envelope" aria-hidden="true">
+    <svg viewBox="0 0 90 52" fill="none" stroke="currentColor" stroke-width="2" preserveAspectRatio="none">
+      <path d="M0 0 41 30Q45 33 49 30L90 0M0 52 34 25M90 52 56 25"/>
+    </svg>
+    <b data-if="yow">yow</b><b data-if="onqc">onqc</b>
+  </div>
+  <div class="scope-letter__paths" aria-live="polite" aria-atomic="true">
+    <div>
+      <strong>Ottawa</strong>
+      <span><i class="scope-letter__yow">yow</i> <i class="scope-letter__onqc">onqc</i></span>
+      <b>✓ Relaie le message</b>
+    </div>
+    <div>
+      <strong>Montréal</strong>
+      <span><i>yul</i> <i class="scope-letter__onqc">onqc</i></span>
+      <b data-if="yow" data-stop>✕ Ne le relaie pas</b>
+      <b data-if="onqc">✓ Relaie le message</b>
+    </div>
+  </div>
+  <small>Supposons que les deux répéteurs entendent le message. Les listes sont abrégées.</small>
+</div>
 
 **Pas encore d’étiquette?** Si la portée du canal et le champ **Default Region
 Scope** sont tous les deux vides, votre message part *sans portée*. Les

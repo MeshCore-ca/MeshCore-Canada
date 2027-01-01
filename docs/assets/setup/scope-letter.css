@@ -1,0 +1,182 @@
+/* A paper envelope branches to two independent repeater examples. */
+.md-typeset .scope-letter {
+  --ink: var(--scp-city);
+  --paper: var(--scp-city-bg);
+  max-width: 28rem;
+  margin: 1.25rem auto;
+  text-align: center;
+  line-height: 1.4;
+  font-size: .875rem;
+  color: var(--mc-color-text);
+}
+
+.scope-letter fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.scope-letter legend {
+  width: 100%;
+  font-weight: 600;
+}
+
+.scope-letter label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  min-height: var(--mc-target-size);
+  min-width: 6em;
+  cursor: pointer;
+  font: bold 1em var(--mc-font-code);
+}
+
+.scope-letter input {
+  margin: 0;
+  width: 1.1em;
+  height: 1.1em;
+  accent-color: var(--ink);
+}
+
+.scope-letter label:has(:checked) {
+  color: var(--ink);
+}
+
+.scope-letter:has([value="onqc"]:checked) {
+  --ink: var(--scp-mesh);
+  --paper: var(--scp-mesh-bg);
+}
+
+/* Both labels share one envelope. The selected sticker matches the highlighted codes. */
+.scope-letter__envelope {
+  position: relative;
+  margin: .15rem auto 0;
+  width: 6em;
+  height: 3.6em;
+  border: 2px solid var(--ink);
+  border-radius: .32em;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.scope-letter__envelope svg {
+  width: 100%;
+  height: 100%;
+}
+
+.scope-letter__envelope b {
+  position: absolute;
+  right: -.9em;
+  bottom: .15em;
+  transform: rotate(-7deg);
+  border: 2px solid white;
+  border-radius: .3em;
+  padding: .05em .5em .15em;
+  font: bold 1.06em var(--mc-font-code);
+  color: white;
+  background: #1458b0;
+}
+
+.scope-letter__envelope b:last-child {
+  background: #6b36a8;
+}
+
+.scope-letter__paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  padding-top: 1.65rem;
+}
+
+.scope-letter__paths::before,
+.scope-letter__paths::after {
+  content: "";
+  position: absolute;
+  border: solid var(--mc-color-text-muted);
+}
+
+.scope-letter__paths::before {
+  left: 50%;
+  height: .65rem;
+  border-width: 0 0 0 1.5px;
+}
+
+.scope-letter__paths::after {
+  top: .65rem;
+  left: 25%;
+  width: 50%;
+  height: .85rem;
+  border-width: 1.5px 1.5px 0;
+  border-radius: .5em .5em 0 0;
+}
+
+.scope-letter__paths strong {
+  display: block;
+}
+
+.scope-letter__paths strong::before {
+  content: "";
+  display: block;
+  width: 2.35em;
+  height: 2.35em;
+  margin: 0 auto .15em;
+  background: currentColor;
+  mask: url("scope-tower.svg") center / contain no-repeat;
+}
+
+.scope-letter__paths span {
+  display: block;
+  margin: .35em 0;
+  color: var(--mc-color-text-muted);
+  font-family: var(--mc-font-code);
+}
+
+.scope-letter__paths i {
+  padding: .1em .3em;
+  border-radius: .25em;
+  font-style: normal;
+}
+
+.scope-letter:has([value="yow"]:checked) .scope-letter__yow,
+.scope-letter:has([value="onqc"]:checked) .scope-letter__onqc {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: bold;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.scope-letter__paths b {
+  color: var(--scp-ok);
+}
+
+.scope-letter__paths b[data-stop] {
+  color: var(--scp-drop);
+}
+
+.scope-letter [data-if="onqc"] {
+  display: none;
+}
+
+.scope-letter:has([value="onqc"]:checked) [data-if="onqc"] {
+  display: inline;
+}
+
+.scope-letter:has([value="onqc"]:checked) [data-if="yow"] {
+  display: none;
+}
+
+@supports not selector(:has(*)) {
+  .scope-letter fieldset {
+    display: none;
+  }
+}
+
+.md-typeset .scope-letter small {
+  display: block;
+  margin-top: .65rem;
+  color: var(--mc-color-text-muted);
+  opacity: 1;
+  font-size: .9em;
+}
