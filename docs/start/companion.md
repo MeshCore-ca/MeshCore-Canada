@@ -95,14 +95,20 @@ in your app, follow the [older-preset instructions](../provinces/index.md#canada
 
 ## 3. Configure your companion scopes {#choose-a-scope}
 
-**You can say hello on Public before setting a scope.** If both the channel
-scope and **Default Region Scope** are blank, your message goes out unscoped.
-City repeaters pass it on. Edge repeaters stop it, so some people may miss it.
+**You can say hello on Public right away.** Think of your message as a letter.
+A **scope** is a sticker you put on the envelope.
 
-**You don't need matching scopes.** Someone in Ottawa with `Public` set to
-`yow` can read your unscoped message if it reaches them. You can read their
-`yow` reply if it reaches you. Repeaters use the scope to decide what to
-forward. Your companion doesn't filter incoming messages by scope.
+**In Ottawa, use the `yow` sticker.** Each repeater checks its list of
+stickers. If `yow` is on the list, it can pass your message along.
+If `yow` is missing, it won't forward the message.
+
+**No sticker yet?** If both the channel scope and **Default Region Scope**
+are blank, your message goes out *unscoped*. City repeaters pass it on.
+Edge repeaters stop it, so it may reach fewer people.
+
+**You don't need matching scopes.** A friend who hears your hello on
+`Public` can reply with a `yow` sticker. If their reply reaches you,
+you can read it too. Your companion doesn't filter incoming messages by scope.
 
 [See how city and edge repeaters decide which messages to forward](../config/scopes.md#how-a-repeater-decides).
 

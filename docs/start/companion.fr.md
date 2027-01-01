@@ -102,16 +102,23 @@ Canada n’apparaît pas dans votre application, suivez les
 
 ## 3. Régler les portées de votre compagnon {#choisir-un-scope}
 
-**Vous pouvez dire bonjour sur Public avant de régler la portée.** Si la portée
-du canal et le champ **Default Region Scope** sont tous les deux vides, votre
-message part sans portée. Les répéteurs de ville le relaient. Les répéteurs de
-bordure l’arrêtent, donc certaines personnes pourraient ne pas le recevoir.
+**Vous pouvez dire bonjour sur Public tout de suite.** Imaginez que votre
+message est une lettre. La **portée**, c’est l’étiquette que vous collez
+sur l’enveloppe.
 
-**Vous pouvez échanger même si vos portées diffèrent.** À Ottawa, une personne
-qui a réglé `Public` sur `yow` peut lire votre message sans portée s’il lui
-parvient. Vous pouvez lire sa réponse avec la portée `yow` si elle vous parvient.
-Les répéteurs utilisent la portée pour décider quels messages relayer. Votre
-compagnon ne filtre pas les messages reçus selon leur portée.
+**À Ottawa, utilisez l’étiquette `yow`.** Chaque répéteur consulte sa liste
+d’étiquettes. Si `yow` y figure, il peut relayer votre message. Sinon,
+il ne le relaie pas.
+
+**Pas encore d’étiquette?** Si la portée du canal et le champ **Default Region
+Scope** sont tous les deux vides, votre message part *sans portée*. Les
+répéteurs de ville le relaient. Les répéteurs de bordure l’arrêtent, donc
+moins de gens pourraient le recevoir.
+
+**Vous pouvez échanger même si vos portées diffèrent.** Un ami qui reçoit
+votre bonjour sur `Public` peut vous répondre avec l’étiquette `yow`. Si sa
+réponse vous parvient, vous pouvez la lire. Votre compagnon ne filtre pas
+les messages reçus selon leur portée.
 
 [Voyez comment les répéteurs de ville et de bordure choisissent les messages à relayer](../config/scopes.md#comment-un-repeteur-decide).
 
