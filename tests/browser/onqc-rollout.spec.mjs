@@ -5,21 +5,23 @@ import { openLink, phoneLink, commandLines } from "./setup-helpers.mjs";
 for (const locale of ["", "fr/"]) {
   test.describe(`${locale || "en/"} companion scope guidance without JavaScript`, () => {
     test.use({ javaScriptEnabled: false });
-    test("the short mesh link opens the companion scope choices", async ({ page }) => {
-      const anchor = locale ? "choisir-un-scope" : "choose-a-scope";
-      await page.goto(siteRoute(`/${locale}scp`), { waitUntil: "commit" });
-      await expect(page).toHaveURL(new RegExp(`/${locale}start/companion/#${anchor}$`));
-      await expect(page.locator(`h2#${anchor}`)).toBeInViewport();
-    });
+    for (const path of ["scope", "scp"]) {
+      test(`the short mesh link /${path} opens the companion scope choices`, async ({ page }) => {
+        const anchor = locale ? "choisir-un-scope" : "choose-a-scope";
+        await page.goto(siteRoute(`/${locale}${path}`), { waitUntil: "commit" });
+        await expect(page).toHaveURL(new RegExp(`/${locale}start/companion/#${anchor}$`));
+        await expect(page.locator(`h2#${anchor}`)).toBeInViewport();
+      });
+    }
 
     test("choose local chat, #onqc or direct messages without changing the default for channels", async ({ page }) => {
       await page.goto(siteRoute(`/${locale}start/companion/`));
       const note = page.locator("article .admonition.note").filter({ hasText: "Default Region Scope" });
       await expect(note).toBeVisible();
-      await expect(note).toContainText(locale ? "Default Region Scope vide" : "Default Region Scope blank");
-      await expect(note).toContainText("#onqc");
+      await expect(note).toContainText("yow");
+      await expect(note).toContainText(locale ? "à tout moment" : "at any time");
       const dm = locale ? "regler-votre-portee-par-defaut" : "set-your-default-scope";
-      for (const id of ["scope-a-channel", "join-onqc", dm]) {
+      for (const id of ["local-default", "scope-a-channel", "join-onqc", dm]) {
         await page.locator(`article li a[href="#${id}"]`).click();
         await expect(page.locator(`h3#${id}`)).toBeInViewport();
       }
