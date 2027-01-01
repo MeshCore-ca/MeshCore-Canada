@@ -821,6 +821,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#local-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set or change your default region
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#scope-a-channel" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3059,6 +3070,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#local-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set or change your default region
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#scope-a-channel" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3276,25 +3298,30 @@ before trying anything else.</p>
 in your app, follow the <a href="../../provinces/#canada-baseline">older-preset instructions</a>.</p>
 <h2 id="choose-a-scope">3. Configure your companion scopes<a class="headerlink" href="#choose-a-scope" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
-<p class="admonition-title">Leave Default Region Scope blank for local messages and public chat</p>
-<p>If it's already blank, skip Settings. Only change it for <strong>direct messages
-to someone outside your local mesh</strong>. Public chat with Montréal on <code>#onqc</code>
-works with a blank default.</p>
+<p class="admonition-title">Unsure? Start with your local region</p>
+<p>Set <strong>Default Region Scope</strong> to your local region code. In Ottawa, use
+<strong><code>yow</code></strong>. Elsewhere, <a href="../../config/map/">find your region code</a>.
+<strong>You can change it at any time.</strong></p>
 </div>
 <p><strong>Who do you want to talk to?</strong> Here's how it works from Ottawa (<code>yow</code>).</p>
 <ul>
-<li><strong>Chatting locally?</strong> <a href="#scope-a-channel">Set Public to yow</a>.
-  Local direct messages need no extra setup.</li>
+<li><strong>Chatting locally?</strong> Use <code>yow</code> for <a href="#local-default">your default</a>
+  and <a href="#scope-a-channel">Public</a>. This covers local direct messages too.</li>
 <li><strong>Chatting publicly with people in Montréal or Québec City?</strong>
-  <a href="#join-onqc">Join #onqc and set its scope to onqc</a>.</li>
+  <a href="#join-onqc">Join #onqc and set its scope to onqc</a>. Keep your default at <code>yow</code>.</li>
 <li><strong>Sending a private message to a friend in Montréal or Québec City?</strong>
   <a href="#set-your-default-scope">Set your default to onqc for direct messages</a>.</li>
 </ul>
-<p>A scope tells repeaters how far a message should travel. A channel's own
-scope takes priority over <strong>Default Region Scope</strong>.</p>
-<p><strong>Already set a default you don't need?</strong> In <strong>Settings</strong> → <strong>Network Settings</strong>,
-tap the <strong>×</strong> beside <strong>Default Region Scope</strong> and save with the <strong>checkmark</strong>.
-Your channel scopes still work.</p>
+<h3 id="local-default">Set or change your default region<a class="headerlink" href="#local-default" title="Permanent link">&para;</a></h3>
+<ol>
+<li>In the MeshCore app, tap the <strong>settings cog</strong> → <strong>Network Settings</strong> →
+   <strong>Default Region Scope</strong>.</li>
+<li>If your region is missing, tap <strong>Add Region</strong> or <strong>+</strong>, type your code
+   in lowercase (for example, <code>yow</code>) and tap the <strong>checkmark</strong>.</li>
+<li>Select your region. Tap the <strong>checkmark</strong> in Settings and wait for <strong>Settings Saved!</strong></li>
+</ol>
+<p>Repeat these steps whenever you want to switch regions. Each channel keeps
+its own scope. Only channels without a scope use your default.</p>
 <h3 id="scope-a-channel">Set Public and other local channels to your region<a class="headerlink" href="#scope-a-channel" title="Permanent link">&para;</a></h3>
 <p><strong>You can say hello on Public before setting a scope.</strong> If both the channel
 scope and <strong>Default Region Scope</strong> are blank, your message goes out unscoped.
@@ -3363,8 +3390,8 @@ this channel. Keep <code>Public</code> set to your local region.</p>
 <li>Check the top of the chat for <strong>#onqc</strong> and <strong>Region: onqc</strong>.
    Send your public message here. Your friends should join and set the same scope to reply.</li>
 </ol>
-<p><strong>Only using channels and local direct messages?</strong> Leave <strong>Default Region Scope</strong>
-blank. <a href="#test-it">Test your companion</a>.</p>
+<p><strong>Only using channels and local direct messages?</strong> Keep your local default
+(<code>yow</code> in Ottawa). <a href="#test-it">Test your companion</a>.</p>
 <h3 id="set-your-default-scope">Direct messages outside your local mesh (optional)<a class="headerlink" href="#set-your-default-scope" title="Permanent link">&para;</a></h3>
 <p>For a private message from Ottawa (<code>yow</code>) to a friend in Montréal or Québec City,
 <strong>both of you</strong> should set <strong>Default Region Scope</strong> to <code>onqc</code>. Your first
@@ -3411,8 +3438,9 @@ default to <a href="../../config/scopes/#route-discovery">find the way back</a>.
 </li>
 </ol>
 </details>
-<p>Outside Ontario and Québec, ask your community which scope it uses for direct
-messages between meshes. Leave the default blank for local use.</p>
+<p>You can <a href="#local-default">switch back to your local region</a> at any time.
+Outside Ontario and Québec, ask your community which scope it uses for
+direct messages between meshes.</p>
 <h3 id="bots-and-meshmapper">Bots and MeshMapper<a class="headerlink" href="#bots-and-meshmapper" title="Permanent link">&para;</a></h3>
 <p>Bots and <a href="https://meshmapper.net/">MeshMapper</a> use their region's label, such as
 <code>ytr</code>, so their messages stay in their own area.</p>

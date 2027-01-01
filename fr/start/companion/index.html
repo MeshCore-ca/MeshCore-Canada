@@ -821,6 +821,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#local-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Régler ou modifier votre région par défaut
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#scope-a-channel" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3059,6 +3070,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#local-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Régler ou modifier votre région par défaut
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#scope-a-channel" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3283,27 +3305,33 @@ Canada n’apparaît pas dans votre application, suivez les
 <a href="../../provinces/#canada-baseline">consignes pour l’ancien préréglage</a>.</p>
 <h2 id="choisir-un-scope">3. Régler les portées de votre compagnon<a class="headerlink" href="#choisir-un-scope" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
-<p class="admonition-title">Laissez Default Region Scope vide pour les messages locaux et les discussions publiques</p>
-<p>Si ce champ est déjà vide, inutile d’ouvrir les réglages. Modifiez-le
-seulement pour envoyer des <strong>messages privés à une
-personne hors de votre réseau local</strong>. Vous pouvez discuter avec des gens
-de Montréal sur <code>#onqc</code> même si ce champ est vide.</p>
+<p class="admonition-title">Vous hésitez? Commencez par votre région</p>
+<p>Réglez <strong>Default Region Scope</strong> sur le code de votre région. À Ottawa,
+utilisez <strong><code>yow</code></strong>. Ailleurs, <a href="../../config/map/">trouvez le code de votre région</a>.
+<strong>Vous pouvez modifier ce réglage à tout moment.</strong></p>
 </div>
 <p><strong>À qui voulez-vous parler?</strong> Prenons l’exemple d’Ottawa (<code>yow</code>).</p>
 <ul>
-<li><strong>À des gens du coin?</strong> <a href="#scope-a-channel">Réglez Public sur yow</a>.
-  Les messages privés locaux ne demandent aucun réglage supplémentaire.</li>
+<li><strong>À des gens du coin?</strong> Utilisez <code>yow</code> pour <a href="#local-default">la portée par défaut</a>
+  et <a href="#scope-a-channel">Public</a>. Cela couvre aussi les messages privés locaux.</li>
 <li><strong>À des gens de Montréal ou de Québec dans une discussion publique?</strong>
-  <a href="#join-onqc">Joignez-vous à #onqc et réglez sa portée sur onqc</a>.</li>
+  <a href="#join-onqc">Joignez-vous à #onqc et réglez sa portée sur onqc</a>.
+  Gardez <code>yow</code> comme portée par défaut.</li>
 <li><strong>À un ami à Montréal ou à Québec en privé?</strong>
   <a href="#regler-votre-portee-par-defaut">Réglez la portée par défaut sur onqc pour les messages privés</a>.</li>
 </ul>
-<p>La portée indique aux répéteurs jusqu’où relayer un message. La portée
-d’un canal a priorité sur <strong>Default Region Scope</strong>.</p>
-<p><strong>Vous avez déjà réglé une portée par défaut dont vous n’avez pas besoin?</strong>
-Dans <strong>Settings</strong> → <strong>Network Settings</strong>, touchez le <strong>×</strong> à côté de
-<strong>Default Region Scope</strong> et enregistrez avec le <strong>crochet</strong>. Les portées de
-vos canaux restent en vigueur.</p>
+<h3 id="local-default">Régler ou modifier votre région par défaut<a class="headerlink" href="#local-default" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Dans l’application MeshCore, touchez la <strong>roue des réglages</strong> →
+   <strong>Network Settings</strong> → <strong>Default Region Scope</strong>.</li>
+<li>Si votre région manque, touchez <strong>Add Region</strong> ou <strong>+</strong>, tapez votre code
+   en minuscules (par exemple <code>yow</code>) et touchez le <strong>crochet</strong>.</li>
+<li>Sélectionnez votre région. Touchez le <strong>crochet</strong> dans Settings et attendez
+   que <strong>Settings Saved!</strong> apparaisse.</li>
+</ol>
+<p>Répétez ces étapes pour changer de région quand vous le souhaitez. Chaque
+canal conserve sa propre portée. Seuls les canaux sans portée utilisent
+la portée par défaut.</p>
 <h3 id="scope-a-channel">Régler Public et les autres canaux locaux sur votre région<a class="headerlink" href="#scope-a-channel" title="Permanent link">&para;</a></h3>
 <p><strong>Vous pouvez dire bonjour sur Public avant de régler la portée.</strong> Si la portée
 du canal et le champ <strong>Default Region Scope</strong> sont tous les deux vides, votre
@@ -3377,7 +3405,7 @@ peut se joindre à ce canal. Gardez <code>Public</code> réglé sur votre régio
    se joindre au canal et choisir la même portée.</li>
 </ol>
 <p><strong>Vous utilisez seulement les canaux et les messages privés locaux?</strong>
-Laissez <strong>Default Region Scope</strong> vide. <a href="#tester-lappareil">Testez votre compagnon</a>.</p>
+Gardez votre région par défaut (<code>yow</code> à Ottawa). <a href="#tester-lappareil">Testez votre compagnon</a>.</p>
 <h3 id="regler-votre-portee-par-defaut">Messages privés hors de votre réseau local (facultatif)<a class="headerlink" href="#regler-votre-portee-par-defaut" title="Permanent link">&para;</a></h3>
 <p>Pour écrire en privé d’Ottawa (<code>yow</code>) à un ami à Montréal ou à Québec,
 réglez <strong>tous les deux</strong> le champ <strong>Default Region Scope</strong> sur <code>onqc</code>.
@@ -3425,9 +3453,9 @@ La réponse utilise celle de votre ami pour <a href="../../config/scopes/#route-
 </li>
 </ol>
 </details>
-<p>Ailleurs qu’en Ontario et au Québec, demandez à votre communauté quelle portée
-utiliser pour les messages privés entre réseaux. Pour les échanges locaux,
-laissez le champ vide.</p>
+<p>Vous pouvez <a href="#local-default">revenir à votre région</a> à tout moment.
+Ailleurs qu’en Ontario et au Québec, demandez à votre communauté quelle
+portée utiliser pour les messages privés entre réseaux.</p>
 <h3 id="bots-and-meshmapper">Robots et MeshMapper<a class="headerlink" href="#bots-and-meshmapper" title="Permanent link">&para;</a></h3>
 <p>Les robots et <a href="https://meshmapper.net/">MeshMapper</a> utilisent l’étiquette de
 leur région, comme <code>ytr</code>, pour que leurs messages restent dans leur secteur.</p>
