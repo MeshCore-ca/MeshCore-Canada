@@ -182,16 +182,17 @@ you can read it too. Your companion doesn't filter incoming messages by scope.
 Repeat these steps whenever you want to switch regions. Each channel keeps
 its own scope. Only channels without a scope use your default.
 
-### Set Public and other local channels to your region {#scope-a-channel}
+### Set a scope for every channel {#scope-a-channel}
 
-Use `yow` for Ottawa. Elsewhere, [find your region code](../config/map.md)
+Start with `Public`. Use `yow` in Ottawa. Elsewhere, [find your region code](../config/map.md)
 and use it in place of `yow`.
 
 1. In the MeshCore app, tap **Channels** and open **Public**.
 2. Tap **⋮** in the top right, then **Set Region Scope**.
 3. If `yow` is missing, tap **+**, type `yow` and tap the **checkmark**.
 4. Tap `yow` in the list. Check that the top of the chat says **Region: yow**.
-5. Repeat for each local channel, including `#testing` and `#bots`.
+5. Repeat for **every channel in your list**, including `#testing` and `#bots`.
+   Use your region code for local channels. For `#onqc`, choose `onqc`.
 
 ??? example "Show the channel settings in the app"
     The yellow boxes show where to tap. After the first screen, the example

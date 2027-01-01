@@ -195,16 +195,17 @@ Répétez ces étapes pour changer de région quand vous le souhaitez. Chaque
 canal conserve sa propre portée. Seuls les canaux sans portée utilisent
 la portée par défaut.
 
-### Régler Public et les autres canaux locaux sur votre région {#scope-a-channel}
+### Régler la portée de chaque canal {#scope-a-channel}
 
-À Ottawa, utilisez `yow`. Ailleurs, [trouvez le code de votre région](../config/map.md)
-et utilisez-le à la place de `yow`.
+Commencez par `Public`. À Ottawa, utilisez `yow`. Ailleurs,
+[trouvez le code de votre région](../config/map.md) et utilisez-le à la place de `yow`.
 
 1. Dans l’application MeshCore, touchez **Channels** et ouvrez **Public**.
 2. Touchez **⋮** en haut à droite, puis **Set Region Scope**.
 3. Si `yow` manque, touchez **+**, tapez `yow` et touchez le **crochet**.
 4. Touchez `yow` dans la liste. Vérifiez que **Region: yow** s’affiche en haut du canal.
-5. Répétez ces étapes pour chaque canal local, y compris `#testing` et `#bots`.
+5. Répétez ces étapes pour **chaque canal de votre liste**, y compris `#testing` et `#bots`.
+   Utilisez le code de votre région pour les canaux locaux. Pour `#onqc`, choisissez `onqc`.
 
 ??? example "Voir les réglages du canal dans l’application"
     Les cadres jaunes indiquent où toucher. Après le premier écran, l’exemple

@@ -30,7 +30,11 @@ test("the companion guide reserves the onqc default for direct messages outside 
 
     const publicChannel = source.slice(local, shared);
     assert.match(publicChannel, /Public.*Set Region Scope.*Region: yow/, path);
-    assert.doesNotMatch(publicChannel, /`onqc`/, path);
+    const [publicSteps, repeat] = publicChannel.split(" 5. ", 2);
+    assert.doesNotMatch(publicSteps, /`onqc`/, path);
+    assert.match(repeat, french
+      ? /chaque canal de votre liste.*`#testing`.*`#bots`.*Pour `#onqc`, choisissez `onqc`/
+      : /every channel in your list.*`#testing`.*`#bots`.*For `#onqc`, choose `onqc`/, path);
     assert.match(publicChannel, french ? /janvier 2027/ : /January 2027/, path);
     const onqc = source.slice(shared, direct);
     assert.match(onqc, /Add Channel.*Join a Hashtag Channel.*#onqc.*Join Channel.*Set Region Scope.*`onqc`.*Region: onqc/, path);
